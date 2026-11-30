@@ -174,6 +174,30 @@ for (let w = 0; w < WEEKS.length; w++) {
   });
 }
 
+// —— v241：每天恰好 30 个"真实动作"（家长 2026-11-30：「每天固定在 30 道，
+// 不要多不要少」）。这条断言以前**缺失**，v237 才能把 W10 写到 39/48 道而
+// 一路绿灯上线 —— 现在把它钉死，任何一周任何一天不是 30 都直接失败。——
+function splitSentencesEN(t) {
+  // 与 verify-v153/154/155 完全一致的简单正则口径（30/天红线历史基准）
+  return String(t || '').replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+["']?(?=\s|$)/g) || [String(t)];
+}
+function dayUnits(day) {
+  let n = 0;
+  (day.modules || []).forEach(m => {
+    if (m.words) n += m.words.length;
+    if (m.questions) n += m.questions.length;
+    if (m.blanks) n += m.blanks.length;
+    if (m.passage) n += 2 * splitSentencesEN(m.passage).length;
+    if (m.type === 'writing_template') n += splitSentencesEN((m && m.full_text) || '').length;
+    if (m.type === 'writing_drill') n += splitSentencesEN((m && m.full_text) || '').length;
+  });
+  return n;
+}
+WEEKS.forEach((wk, w) => wk.forEach((d, di) => {
+  const u = dayUnits(d);
+  ok(u === 30, '★ W' + (w + 1) + ' ' + (di + 1) + ' 恰好 30 个真实动作，实际 ' + u);
+}));
+
 // —— 文章长度（家长 2026-10-27：难度不再逐周/逐天上升，只记录不强制递增）——
 // v157 起取消「逐周递增」断言：W5 的句子全面砍短，之后每周文章长度应大体持平。
 for (let w = 0; w < WEEKS.length; w++) {

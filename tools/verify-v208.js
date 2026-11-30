@@ -73,7 +73,7 @@ console.log('\n[3] 真跑：设备 UA 解析（家长给的 nova 14 + 头条浏�
 // api.js 顶层只有定义，给足 stub 就能整份加载，不用把函数抠出来。
 const apiGlobals = {
   navigator: { userAgent: 'node', userAgentData: null, language: 'zh-CN', standalone: false },
-  window: { screen: { width: 1080, height: 2400 }, devicePixelRatio: 3,
+  window: { screen: { width: 1080, height: 2410 }, devicePixelRatio: 3,
             matchMedia: () => ({ matches: false }), ontouchstart: null,
             addEventListener() {}, location: { search: '', href: '' } },
   document: { querySelector: () => null, addEventListener() {}, getElementById: () => null },
@@ -111,7 +111,7 @@ if (Api) {
   ok(nova14.is_stock === 0, '判定「不是自带浏览器」');
   ok(/否/.test(nova14.stock_text), '文案写明是自己下载的：' + nova14.stock_text);
   ok(nova14.os.indexOf('Android 14') === 0, '系统版本读到：' + nova14.os);
-  ok(nova14.screen === '1080x2400', '屏幕尺寸读到');
+  ok(nova14.screen === '1080x2410', '屏幕尺寸读到');
 
   const huaweiStock = probe(
     'Mozilla/5.0 (Linux; Android 12; NOVA-14 Build/HUAWEINOVA-14) AppleWebKit/537.36 ' +

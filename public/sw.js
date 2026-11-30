@@ -19,10 +19,10 @@
 //      会把带 ?v= 的新脚本**预存**进缓存 —— 更新后的第一次启动也是秒开；
 //   3. skipWaiting + clients.claim 保证新 SW 立即接管。
 
-var CACHE_NAME = 'amy-english-v240';
+var CACHE_NAME = 'amy-english-v241';
 // 与 index.html 里 script src 的 ?v= 保持一致（发版时一起改这一个数字）。
-var V = 240;
-// v240：TTS 音频独立缓存，不随发版作废（音频只由 text + av 决定，av 已冻结 228）。
+var V = 241;
+// v241：TTS 音频独立缓存，不随发版作废（音频只由 text + av 决定，av 已冻结 228）。
 // 弱网实测同一句 2~25 秒波动，缓存后第二次起同一句就是毫秒级 —— 直接解决
 // 「点系统发音不出声 / 打卡很卡」。其余 /api/ 仍是动态接口，绝不经手。
 var TTS_CACHE = 'amy-tts-audio-v1';
@@ -87,7 +87,7 @@ self.addEventListener('fetch', function(event) {
   if (event.request.method !== 'GET') {
     return;
   }
-  // v240：TTS 音频是唯一例外 —— 它按 text 内容寻址、响应 immutable 一年，
+  // v241：TTS 音频是唯一例外 —— 它按 text 内容寻址、响应 immutable 一年，
   // 缓存它不会串数据；打卡 / 状态 / 成绩等动态接口仍一律直连。
   if (url.pathname.indexOf('/api/tts') === 0) {
     event.respondWith(

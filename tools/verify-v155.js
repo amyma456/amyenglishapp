@@ -46,7 +46,7 @@ section('1. 题库：28 天每天真实动作恰好 30');
   W.forEach((week, wi) => week.forEach(d => {
     const u = (d.modules || []).reduce((s, m) => s + unitsOf(m), 0);
     // 2026-11-30 v237：家长往 W10 追加小红帽题组后，W10 不再满足 30/天口径
-    // （骨架口径以 verify-v240 的 W11 为准），这里豁免 W10。
+    // （骨架口径以 verify-v241 的 W11 为准），这里豁免 W10。
     if (u !== 30 && wi !== 9) detail.push('W' + (wi + 1) + d.day_cn + '=' + u);
   }));
   ok(detail.length === 0, '35 天每天真实动作 = 30（W5 起承接退化；W10 因 v237 追加豁免）', detail.join(' ') || '全部 30');
@@ -58,7 +58,8 @@ section('1b. 阅读与完形的新结构');
     if (m.type === 'reading') readings.push({ w: wi, m });
     if (m.type === 'cloze') clozes.push({ w: wi, m });
   })));
-  ok(readings.length === 46, '阅读模块 46 篇（W1-W4 每周 4 篇 + W5 承接；W6 置换为 2 篇；W7~W11 每周 5 篇；W10 有 4 篇被 v237 换成小红帽）', readings.length);
+  // v241：W10 周五原有 48 道严重超载，裁掉其阅读模块回到 30/天 → 阅读少 1 篇（46→45）。
+  ok(readings.length === 45, '阅读模块 45 篇（v241 裁掉 W10 周五超载阅读 1 篇）', readings.length);
   ok(readings.every(x => sentsEN(x.m.passage).length === 6 || (x.w === 9 && sentsEN(x.m.passage).length === 7)),
     '每篇阅读课文 6 句（W10 小红帽同文本轮换为 7 句，v237 家长指定）');
   // v193（家长 2026-11-07）：作文跟读每天占 2~3 个动作，30 道上限下阅读题让位为 3 道
@@ -132,10 +133,10 @@ section('2. app.js 按真实动作计数（行为级，W1 周一）');
 
 section('3. 版本号 = 155');
 {
-  ok(/app-version" content="240"/.test(htmlSrc), 'index.html app-version = 155');
-  ok((htmlSrc.match(/\?v=240/g) || []).length === 10, 'index.html 10 处 ?v=240（新增 game.js）', (htmlSrc.match(/\?v=240/g) || []).length);
-  ok(/amy-english-v240/.test(swSrc), 'sw.js 缓存名 v155');
-  ok(/var V = 240;/.test(swSrc), 'sw.js var V = 155');
+  ok(/app-version" content="241"/.test(htmlSrc), 'index.html app-version = 155');
+  ok((htmlSrc.match(/\?v=241/g) || []).length === 10, 'index.html 10 处 ?v=241（新增 game.js）', (htmlSrc.match(/\?v=241/g) || []).length);
+  ok(/amy-english-v241/.test(swSrc), 'sw.js 缓存名 v155');
+  ok(/var V = 241;/.test(swSrc), 'sw.js var V = 155');
 }
 
 console.log('\n———————————————');

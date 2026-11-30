@@ -15,15 +15,19 @@
 #   bash tools/deploy-cf.sh            # 正式发布
 #   bash tools/deploy-cf.sh --dry-run  # 只校验配置，不上传
 #
-# v240：发版前强制跑发音门禁（guard-tts.js）。
-#   2026-11-30 事故：换题组后漏生成静态音频，学生全线报「系统不出声」，
-#   但发版流程没有任何检查能拦住。门禁会逐句核对题库里每一句朗读文本都有
-#   本地音频 + 兜底链 / 缓存 / 版本都完好，缺一项就拒绝部署。
-#   —— 这是"无论怎么更新，读句子都不能坏"的机制保障，别绕过它。
+# v240/v241：发版前强制跑四道门禁，任何一道失败都拒绝部署。
+#   2026-11-30 家长反复报三类事故（"一更新就复发"）：
+#     ① 系统不出声 ② 做到 32 题退回第 2/6 题 ③ 只选不读就放行 ④ 每天题量变 39。
+#   根因都是"发版流程没有任何检查能拦住"。现在四道门禁把行为钉死：
+#     guard-tts.js          发音：题库每句都有本地音频 + 兜底链 + 缓存
+#     verify-progress-lock  进度：只前进不后退（名单同步/换周不回退）
+#     verify-read-lock      门控：没读不能下一题（持久化已读记录）
+#     verify-weeks          题量：每天恰好 30（含全量题库结构）
+#   —— 这是"无论怎么更新都不能坏"的机制保障，别绕过它。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-echo "🔒 发版前发音门禁：校验题库朗读文本覆盖率 + 兜底链 + 缓存 + 版本…"
+echo "🔒 发版前门禁 1/4：发音（音频覆盖率 + 兜底链 + 缓存 + 版本）…"
 if ! node tools/guard-tts.js; then
   echo ""
   echo "❌ 发音门禁未通过，已拒绝发版。修好后再跑本脚本。"
@@ -31,7 +35,23 @@ if ! node tools/guard-tts.js; then
   echo "   set -a; . ~/.workbuddy/secrets/azure.env; set +a; node tools/pregen-tts.js --engine=azure"
   exit 1
 fi
-echo "✅ 发音门禁通过，继续部署。"
+
+echo "🔒 发版前门禁 2/4：进度只前进不后退…"
+if ! node tools/verify-progress-lock.js; then
+  echo "❌ 进度门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "🔒 发版前门禁 3/4：没读不能下一题…"
+if ! node tools/verify-read-lock.js; then
+  echo "❌ 朗读门控门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "🔒 发版前门禁 4/4：每天恰好 30 道（含题库结构全量校验）…"
+if ! node tools/verify-weeks.js; then
+  echo "❌ 题量门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "✅ 四道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"

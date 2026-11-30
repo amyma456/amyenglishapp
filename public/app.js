@@ -594,9 +594,70 @@ const App = {
     return this._posStoreCache;
   },
 
-  // 按「学生 + 第几周 + 第几天」分段：换周、换天都是另一份进度。
+  // v241（家长 2026-11-30「做到 32 题，点别处退回来就变第 2/6 题」）：
+  // 位置键只认**手机号 + 第几天**，不再掺 roster id / 周号。
+  // 名单同步会把 _myStudentId() 从 's<phone>' 换成名册 id，周一换周会改
+  // _weekTag()；任何一个变了旧键就"读不到"，只能退回按答题记录反推 ——
+  // 那正是"第一个没答的题"，也就是家长看到的第 2 题 / 第 6 题。
+  // 手机号从登录到退出永不变，用它做锚；_getPos 还会扫描本机所有同学生
+  // 同天的旧键（含老 id 形式 + 各周号）取 stepIdx 最大者，
+  // 保证位置**只前进、不后退** —— 这就是"从哪里停就从哪里开始"的保险。
+  _posAnchor() {
+    return 'p' + (this.state.phone || '');
+  },
   _posKey(dayIdx) {
-    return this._myStudentId() + this._weekTag() + '_d' + dayIdx;
+    return this._posAnchor() + '_d' + dayIdx;
+  },
+  // 某个键的头是不是"本学生"（兼容老的 s<phone> / roster id / 各周号形式）。
+  _posOwns(head) {
+    const phone = this.state.phone || '';
+    const ids = ['p' + phone, 's' + phone, this._myStudentId()];
+    for (let i = 0; i < ids.length; i++) {
+      if (head === ids[i] || head.indexOf(ids[i] + '_w') === 0) return true;
+    }
+    return false;
+  },
+
+  // ===== v241 朗读通过记录（持久化）=======================================
+  // 家长 2026-11-30：「好几个题没有读，或者只是进行了选择、没有读，
+  // 下一题的选项也是开的」。根因是选择题"答对过就直接放行"，且跟读通过
+  // 记录 _spPassed 只在内存、刷新就丢。这里把"这题真的跟读通过"落到本机，
+  // 刷新 / 更新 / 退出重进后依然认，作为"没读就不能下一题"的持久判据。
+  _READ_KEY: 'amy-read-v1',
+  _readStore() {
+    if (!this._readStoreCache) {
+      try { this._readStoreCache = JSON.parse(localStorage.getItem(this._READ_KEY) || '{}') || {}; }
+      catch (e) { this._readStoreCache = {}; }
+    }
+    return this._readStoreCache;
+  },
+  _readKey(dayIdx, mi, qi) {
+    return this._posAnchor() + '_d' + dayIdx + '_m' + mi + '_q' + qi;
+  },
+  // 记一笔"这道题跟读通过了"。含旧键兜底读，避免名单同步后丢记录。
+  _saveReadPass(dayIdx, mi, qi) {
+    if (!this.state.phone) return;
+    const store = this._readStore();
+    store[this._readKey(dayIdx, mi, qi)] = Date.now();
+    try { localStorage.setItem(this._READ_KEY, JSON.stringify(store)); } catch (e) {}
+  },
+  // 这道题是否曾经跟读通过（本次会话内存，或本机持久记录）。
+  _readPassed(dayIdx, mi, qi) {
+    if (this._spPassed && this._spPassed[dayIdx + '-' + mi + '-' + qi]) return true;
+    if (!this.state.phone) return false;
+    return !!this._readStore()[this._readKey(dayIdx, mi, qi)];
+  },
+  // 启动时把本机"已读"记录灌回 _spPassed，让状态门刷新后也认。
+  _loadReadPasses() {
+    if (!this.state.phone) return;
+    const store = this._readStore();
+    if (!this._spPassed) this._spPassed = {};
+    Object.keys(store).forEach((k) => {
+      const m = k.match(/_d(\d+)_m(\d+)_q(\d+)$/);
+      if (!m) return;
+      const dk = m[1] + '-' + m[2] + '-' + m[3];
+      if (!this._spPassed[dk]) this._spPassed[dk] = 60;
+    });
   },
 
   // ===== 打卡记录同步（v120）===============================================
@@ -921,20 +982,42 @@ const App = {
   _getPos(dayIdx) {
     if (this.isTeacher() || !this.state.phone) return null;
     if (dayIdx === undefined || dayIdx === null) return null;
-    const rec = this._posStore()[this._posKey(dayIdx)];
-    if (!rec || typeof rec !== 'object') return null;
-    if (typeof rec.stepIdx !== 'number' || !isFinite(rec.stepIdx) || rec.stepIdx < 0) return null;
-    return rec;
+    const store = this._posStore();
+    const suffix = '_d' + dayIdx;
+    // v241：先取稳定键，再扫描所有"本学生 + 同一天"的旧键（含换周/名单
+    // 同步前的历史形式），取 stepIdx 最大者 —— 任何一次 key 变化都不会
+    // 让进度倒退。这是防"退回第 2/6 题"的核心保险。
+    let best = null;
+    Object.keys(store).forEach((k) => {
+      if (k.slice(-suffix.length) !== suffix) return;        // 只要这一天
+      if (!this._posOwns(k.slice(0, -suffix.length))) return; // 只要本学生
+      const rec = store[k];
+      if (!rec || typeof rec !== 'object') return;
+      if (typeof rec.stepIdx !== 'number' || !isFinite(rec.stepIdx) || rec.stepIdx < 0) return;
+      // 位置靠后的优先；同位置取时间戳更新的（词汇内部坐标更完整）
+      if (!best || rec.stepIdx > best.stepIdx
+          || (rec.stepIdx === best.stepIdx && (rec.at || 0) > (best.at || 0))) best = rec;
+    });
+    return best;
   },
 
   // 写当前坐标。步骤下标 + 词汇闯关的内部坐标（词序/阶段/分数/昨日复习）。
+  // v241 单调保险：任何时刻都不允许把已记住的 stepIdx 写小 ——
+  // 学生从别处切回来、旧计时器回调、名单同步那一瞬，state.stepIdx 可能
+  // 短暂是旧值；若照写就会把 32 覆盖回 2，这正是家长报的回退现象。
   _savePos(dayIdx) {
     if (this.isTeacher() || !this.state.phone) return;
     if (dayIdx === undefined || dayIdx === null) return;
     const store = this._posStore();
     const k = this._posKey(dayIdx);
     const rec = (store[k] && typeof store[k] === 'object') ? store[k] : {};
-    rec.stepIdx = this.state.stepIdx;
+    // 取历史最大值（含旧键形式），禁止回写更小的位置
+    const prev = this._getPos(dayIdx);
+    if (prev && typeof prev.stepIdx === 'number') {
+      rec.stepIdx = Math.max(prev.stepIdx, this.state.stepIdx);
+    } else {
+      rec.stepIdx = this.state.stepIdx;
+    }
     rec.vocab = {
       mi: this.state.vocabMi,
       wordIdx: this.state.vocabWordIdx,
@@ -2043,6 +2126,8 @@ const App = {
       this.state.previewWeek = pv.w;
       this.state.currentDay = pv.d;
     }
+    // v241：先把本机"跟读通过"记录灌回内存，下面恢复进度和门控都要用。
+    if (!this.isTeacher()) this._loadReadPasses();
     // 学生：接着上次做到的地方继续，不从第一题重来（重新登录、更新
     // 自动刷新后同样生效）。老师保持第 0 步。
     this.state.stepIdx = this.isTeacher()
@@ -7647,6 +7732,8 @@ const App = {
       // 打完分才回来的回调会把孩子正看着的下一题也点亮（就是这么"虚"的）。
       this._spPassed = this._spPassed || {};
       this._spPassed[dayIdx + '-' + mi + '-' + qi] = hasScore ? score : 60;
+      // v241：同步落盘，刷新/换设备后仍认得"这题读过了"（防没读就放行）
+      this._saveReadPass(dayIdx, mi, qi);
       if (this._stepBelongsTo(mi, qi)) {
         const next = document.getElementById('stage-next-btn');
         if (next) { next.disabled = false; next.classList.add('nudge'); }
@@ -9534,7 +9621,21 @@ const App = {
   // 里的 disabled 检查兜着（v136 起已在 215 屏上逐屏验过）。
   _stepGateOpen(step, dayIdx) {
     if (!step) return true;
-    if (step.kind === 'speaking') return this._speakingGateOpen(step.mi, step.qi, dayIdx);
+    const di = (dayIdx === undefined || dayIdx === null) ? this.state.currentDay : dayIdx;
+    if (step.kind === 'speaking') return this._speakingGateOpen(step.mi, step.qi, di);
+    // v241：选择题/阅读题只要"有跟读句子"，就必须真的跟读通过才放行 ——
+    // 家长反复报"只选了、没读，下一题却是开的"。判据只认持久的 _readPassed，
+    // 不认 DOM 按钮，也不认"答对过"（答对≠读过）。填空题没有跟读入口，
+    // 走它自己的"写对"判据，不受此限。
+    if (step.kind === 'question') {
+      const day = HOMEWORK_DATA[di];
+      const m = day && day.modules && day.modules[step.mi];
+      const q = m && m.questions && m.questions[step.qi];
+      if (!q) return true;
+      const blanked = !q.options;                     // 填空：没有跟读入口
+      const qHasRead = !!this._buildReadSentence(m, q);
+      if (!blanked && qHasRead && !this._readPassed(di, step.mi, step.qi)) return false;
+    }
     return true;
   },
 
@@ -13089,11 +13190,13 @@ const App = {
       const blanked = !q.options;
       const qHasRead = !!this._buildReadSentence(m, q);
       const solved = blanked && this._questionSolved(step.mi, step.qi, dayIdx);
-      // v141：选择题（含阅读理解）做对过的也不许再锁 —— 以前只要题目能跟读
-      // 就一律锁死，孩子做完一题切走再切回来（或隔天重进），下一题又变灰，
-      // 得把已经读过的话再读一遍才能走（家长 2026-10-18：「做对了……下一题
-      // 仍然是灰色的」）。做对过 = 答案记录里 correct，直接放行。
-      const solvedChoice = !blanked && this._questionSolved(step.mi, step.qi, dayIdx);
+      // v241：选择题"做对过"不再自动放行 —— 家长反复报「只是选了、没读，
+      // 下一题也是开的」。现在必须"做对 + 跟读通过"才开门；只有持久化
+      // 的 _readPassed 记录才算数（刷新/退回来都认，不会让孩子重读已经
+      // 读过的题）。填空题仍只看"写对"。
+      const solvedChoice = !blanked
+        && this._questionSolved(step.mi, step.qi, dayIdx)
+        && this._readPassed(dayIdx, step.mi, step.qi);
       // v138：老师预览同样照锁（见 _applyStepLock 的说明）。
       if (blanked ? !solved : (qHasRead && !solvedChoice)) this._lockNextOnRender = true;
       const self = this;

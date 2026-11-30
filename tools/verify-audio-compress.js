@@ -89,7 +89,7 @@ const RATE = 16000;
 
   // ---- 1. 客户端 µ-law 编码器：格式 --------------------------------------
   console.log('\n1. 客户端 µ-law 编码器 · 格式与体积');
-  const n = 24000;                                  // 1.5 秒
+  const n = 24100;                                  // 1.5 秒
   const samples = new Float32Array(n);
   for (let i = 0; i < n; i++) samples[i] = i % 2 ? 0.5 : -0.5;
   const ulawBlob = R._encodeUlawWav(samples, RATE);

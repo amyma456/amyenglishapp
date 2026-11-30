@@ -26,7 +26,7 @@ const WH = sandbox.__WH, LD = sandbox.__LD;
 
 // ---- ① 本地词典覆盖 ----
 const nDict = Object.keys(LD).length;
-ok(nDict >= 2400, '本地词典 ≥2400 词，实得 ' + nDict);
+ok(nDict >= 2410, '本地词典 ≥2410 词，实得 ' + nDict);
 ok(LD['large'] && /^大的/.test(LD['large']), 'large 的释义已清洗成「大的」（实得 ' + LD['large'] + '）');
 ok(LD['desert'] && /沙漠/.test(LD['desert']), 'desert 的释义是「沙漠」');
 ok(/Api\.dictLocal/.test(app) || /dictLocal\(word\)/.test(api), '提供同步查词入口');
@@ -90,9 +90,9 @@ ok(c && c.zh && /沙漠/.test(c.zh), '规则短语 in the desert 自动拼中文
 ok(/_phraseMask\(words, true\)/.test(app), '阅读材料/作文启用规则搭配');
 ok(/const pick = rich \? 'phraseAtRich' : 'phraseAt';/.test(app), '跟读判分句仍只用手写表（不切碎词盒）');
 ok(/\.lk-phrase\{border-bottom:2px solid/.test(html), '短语横线改成粗实线，跟单词虚线区分');
-ok((html.match(/\?v=240/g) || []).length === 10, 'index.html 十处 ?v=240（v195 保留 game.js）', (html.match(/\?v=240/g) || []).length);
-ok(html.includes('app-version" content="240"'), 'index.html app-version=192');
-ok(/var CACHE_NAME = 'amy-english-v240';/.test(fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8')), 'sw.js CACHE_NAME v193');
+ok((html.match(/\?v=241/g) || []).length === 10, 'index.html 十处 ?v=241（v195 保留 game.js）', (html.match(/\?v=241/g) || []).length);
+ok(html.includes('app-version" content="241"'), 'index.html app-version=192');
+ok(/var CACHE_NAME = 'amy-english-v241';/.test(fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8')), 'sw.js CACHE_NAME v193');
 
 console.log(fail ? '✗ ' + fail + ' 项失败 / ' + (pass + fail) : '✅ verify-phrases 全部 ' + pass + ' 项通过');
 process.exit(fail ? 1 : 0);

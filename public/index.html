@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Amy英语打卡">
-<meta name="app-version" content="240">
+<meta name="app-version" content="241">
 <link rel="manifest" href="manifest.json">
 <!-- v135：登录第一步就是调 api.amyeng.top 验手机号。提前把 DNS + TLS
      握手做掉，接口首调能省几百毫秒 —— 手机弱网下这几百毫秒很显眼。 -->
@@ -17,9 +17,9 @@
      解析到文档末尾的 <script defer> 才发现它们（那时 180KB 的 HTML 已经
      解析完了），白白晚了几百毫秒到一秒。preload 只提前取、不执行，顺序
      仍由 defer 保证，不会改变任何依赖关系。 -->
-<link rel="preload" as="script" href="data.js?v=240">
-<link rel="preload" as="script" href="api.js?v=240">
-<link rel="preload" as="script" href="app.js?v=240">
+<link rel="preload" as="script" href="data.js?v=241">
+<link rel="preload" as="script" href="api.js?v=241">
+<link rel="preload" as="script" href="app.js?v=241">
 <!-- iOS 的"添加到主屏幕"不认 SVG（装出来是白板/网页截图），必须给 PNG。
      图标与启动图由 tools/gen-pwa-icons.js 生成，别手改。 -->
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
@@ -96,7 +96,7 @@
 }
 /* 笔记本 / 台式：屏幕大、观看距离更远，字再大一点，容器也放宽 */
 @media(min-width:1280px){
-  :root{--fs:1.32; --fs-min:16px; --container:1240px}
+  :root{--fs:1.32; --fs-min:16px; --container:1241px}
 }
 @media(min-width:1600px){
   :root{--fs:1.38; --fs-min:17px; --container:1360px}
@@ -138,18 +138,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
   /* 灰白底 + 橘色圆，向外渐变到透明。
      scroll（非 fixed）：长页面往下滚时圆会留在顶部区域，不会一路跟着视口跑。 */
   background:
-    radial-gradient(circle 620px at 50% 380px, rgba(240,112,0,.12), rgba(240,112,0,0) 70%) no-repeat,
+    radial-gradient(circle 620px at 50% 380px, rgba(241,112,0,.12), rgba(241,112,0,0) 70%) no-repeat,
     var(--canvas);
   min-height:100vh}
 /* 不滚动的页面（登录页、一屏一题）把圆放在视口正中 */
 /* v193：拆开写，:has() 不被支持时不至于整条丢掉 */
 body.stage-mode{
   background:
-    radial-gradient(circle 620px at 50% 50%, rgba(240,112,0,.12), rgba(240,112,0,0) 70%) no-repeat fixed,
+    radial-gradient(circle 620px at 50% 50%, rgba(241,112,0,.12), rgba(241,112,0,0) 70%) no-repeat fixed,
     var(--canvas)}
 body:has(.login-page:not(.hidden)){
   background:
-    radial-gradient(circle 620px at 50% 50%, rgba(240,112,0,.12), rgba(240,112,0,0) 70%) no-repeat fixed,
+    radial-gradient(circle 620px at 50% 50%, rgba(241,112,0,.12), rgba(241,112,0,0) 70%) no-repeat fixed,
     var(--canvas)}
 button{cursor:pointer;border:none;font-family:inherit;transition:.2s}
 /* 手机浏览器误滑防护：禁止横向过滚触发系统的"后退/前进"导航手势 */
@@ -427,7 +427,7 @@ input,textarea,select{font-family:inherit;font-size:max(calc(14px*var(--fs)),var
 .repair-word.repair-locked{border-style:dashed;border-color:#E79C93}
 .repair-word.repair-done{border-color:#1F9D55;color:#1F9D55;background:#EDFFF4}
 /* 点了判分结果里那个红词 → 对应的芯片亮一圈，孩子一眼知道该按哪一颗 */
-.repair-word.repair-focus{border-color:var(--orange);box-shadow:0 0 0 5px rgba(240,112,0,.18)}
+.repair-word.repair-focus{border-color:var(--orange);box-shadow:0 0 0 5px rgba(241,112,0,.18)}
 .repair-word.repair-shake{animation:gateShake .42s cubic-bezier(.36,.07,.19,.97)}
 .repair-hint{margin-top:10px;font-size:max(calc(13px*var(--fs-sm)),var(--fs-sm-min));color:var(--ink-2);min-height:18px;
   text-align:center;line-height:1.5}
@@ -575,8 +575,8 @@ body.preview-mode .stage{height:calc(100vh - var(--nav-h) - var(--pv-h) - var(--
 /* 读完一句后提示「该点这里了」——不是装饰，是给等着不动的孩子一个指向 */
 .btn-ghost.nudge{color:#fff;background:var(--orange);animation:nudge 1.4s var(--ease) infinite}
 @keyframes nudge{
-  0%,100%{transform:translateX(0);box-shadow:0 0 0 0 rgba(240,112,0,.45)}
-  50%{transform:translateX(4px);box-shadow:0 0 0 7px rgba(240,112,0,0)}
+  0%,100%{transform:translateX(0);box-shadow:0 0 0 0 rgba(241,112,0,.45)}
+  50%{transform:translateX(4px);box-shadow:0 0 0 7px rgba(241,112,0,0)}
 }
 @media(prefers-reduced-motion:reduce){
   .btn-ghost.nudge{animation:none}
@@ -857,9 +857,9 @@ body.wf-typing .writing-banner{display:none}
 #wr-blank-msg .wr-blank-warn{color:var(--bad,#d9480f);font-weight:600}
 .wr-blank-warn{animation:wrBlankShake .4s}
 @keyframes wrBlankShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.wr-item.lead-cur{border-color:var(--orange);box-shadow:0 0 0 2px rgba(240,112,0,.14);background:#fff}
+.wr-item.lead-cur{border-color:var(--orange);box-shadow:0 0 0 2px rgba(241,112,0,.14);background:#fff}
 /* v219：五六个句子按顺序读，把「现在该读哪一句」亮出来，不漏读 */
-.wr-item.wr-now{border-color:var(--orange);box-shadow:0 0 0 2px rgba(240,112,0,.18);background:#fff}
+.wr-item.wr-now{border-color:var(--orange);box-shadow:0 0 0 2px rgba(241,112,0,.18);background:#fff}
 .wr-item.wr-now::before{content:'👉 现在读这一句';display:block;margin-bottom:6px;
   font-size:max(calc(12px*var(--fs-sm)),var(--fs-sm-min));font-weight:700;color:var(--orange-press)}
 .wr-cn-line{display:flex;gap:8px;font-size:max(calc(14px*var(--fs)),var(--fs-min));line-height:1.85;margin:2px 0}
@@ -2350,9 +2350,9 @@ button,.q-option,.gate-listen,.hold-btn,.tap-btn,.speak-btn{
 </div>
 
 <script>window.__appReady = false;</script>
-<script defer src="cloud.js?v=240"></script>
-<script defer src="data.js?v=240"></script>
-<script defer src="data-shuffle.js?v=240"></script>
+<script defer src="cloud.js?v=241"></script>
+<script defer src="data.js?v=241"></script>
+<script defer src="data-shuffle.js?v=241"></script>
 <!-- api.js must load before app.js: app.js calls Api at init. -->
 <!--
   ?v= 必须跟着版本号走（v124 修正）。
@@ -2362,13 +2362,13 @@ button,.q-option,.gate-listen,.hold-btn,.tap-btn,.speak-btn{
   这个坑很隐蔽：代码明明改了、也部署上去了，手机上跑的还是几个月前的逻辑。
   以后每次发版，这里跟着 app-version 一起改。
 -->
-<script defer src="recorder.js?v=240"></script>
-<script defer src="api.js?v=240"></script>
+<script defer src="recorder.js?v=241"></script>
+<script defer src="api.js?v=241"></script>
 <!-- v194：小游戏独立成文件，不塞进已经 800KB 的 app.js。必须排在 app.js
      **前面**：app.js 顶层有同步初始化，登录回来若正好停在「单词乐园」，
      渲染时 WordGame 得已经存在。game.js 只在被点击/渲染时才读 window.App。 -->
-<script defer src="game.js?v=240"></script>
-<script defer src="app.js?v=240"></script>
+<script defer src="game.js?v=241"></script>
+<script defer src="app.js?v=241"></script>
 <script>
 // Register Service Worker for PWA
 if ('serviceWorker' in navigator) {

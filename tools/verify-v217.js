@@ -31,7 +31,7 @@ console.log('\n[1] 真跑 deviceInfo：iPad（桌面版网页 UA）');
 const apiGlobals = {
   navigator: { userAgent: 'node', userAgentData: null, language: 'zh-CN',
                standalone: false, maxTouchPoints: 0 },
-  window: { screen: { width: 1080, height: 2400 }, devicePixelRatio: 3,
+  window: { screen: { width: 1080, height: 2410 }, devicePixelRatio: 3,
             matchMedia: () => ({ matches: false }), ontouchstart: null,
             addEventListener() {}, location: { search: '', href: '' } },
   document: { querySelector: () => null, addEventListener() {}, getElementById: () => null },

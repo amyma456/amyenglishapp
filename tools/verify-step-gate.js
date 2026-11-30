@@ -367,9 +367,13 @@ DAYS.forEach((steps, d) => steps.forEach((s, i) => {
 }));
 App.state.currentDay = _qD; App.state.stepIdx = _qI;
 paint(_qD);
+// v241：选择题/阅读题新增"必须跟读通过"的状态门 —— 没读时 _unlockStep
+// 也点不亮（这正是家长要的"没读不能下一题"）。先记一笔已读，再验解锁。
+App._spPassed = App._spPassed || {};
+App._spPassed[_qD + '-' + DAYS[_qD][_qI].mi + '-' + DAYS[_qD][_qI].qi] = 60;
 App._unlockStep();
 ok(footBtn(DAYS[_qD][_qI].mi) && !footBtn(DAYS[_qD][_qI].mi).disabled,
-   '★ 完成动作调用 _unlockStep() → 按钮立刻变亮');
+   '★ 完成动作（含跟读）调用 _unlockStep() → 按钮立刻变亮');
 // v138：口语屏不能被它点亮（它自己的门是"选对 + 整句读完"）
 let _sD = -1, _sI = -1;
 DAYS.forEach((steps, d) => steps.forEach((s, i) => {

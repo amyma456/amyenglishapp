@@ -272,13 +272,20 @@ console.log('\n=== 6. 选择题不受影响：选对也要跟读 ≥60 分才解
   ok(html.indexOf('qr-follow-' + GMI + '-' + CQI) >= 0, '选择题有跟读区（有地方可通过）');
   ok(App._lockNextOnRender === true, '选择题仍然先锁住，跟读过了才放行（老门槛没动）');
 
-  // 选对了 → 不再锁（v141 家长 2026-10-18：「做对了……下一题仍然是灰色的」。
-  // 做对过的题切走再切回不得重新锁死，孩子不用把读过的话再读一遍）。
+  // v241：选对了但没读 → 仍然锁（家长 2026-11-30：「只是选了、没读，
+  // 下一题也是开的」）。做对不等于读过，必须再跟读通过才放行。
   App.state.answers[Api.answerKey(SID, DAY, GMI, CQI)] = { value: 1, correct: true };
+  App._spPassed = {};
+  App._lockNextOnRender = false;
+  App.renderStage(DAY);
+  ok(App._lockNextOnRender === true,
+     '★ 选择题只选对没读 → 仍然锁住（v241：没读不能下一题）');
+  // 读过之后（含从持久化记录恢复）→ 放行，不让孩子重读已读过的题。
+  App._spPassed[DAY + '-' + GMI + '-' + CQI] = 60;
   App._lockNextOnRender = false;
   App.renderStage(DAY);
   ok(App._lockNextOnRender === false,
-     '选择题做对过 → 重渲染不再锁下一题（v141：老行为"做对了也锁"是家长报的 bug）');
+     '选择题做对 + 跟读通过 → 重渲染不再锁下一题');
 }
 
 // ===========================================================================
@@ -326,8 +333,8 @@ console.log('\n=== 8. 静态检查：新写法在位 ===');
   }
   ok(bareOk, '学生路径上不再有"只显示正确、不给下一步"的写法（老师端预览保留原样）');
 
-  ok(/name="app-version" content="240"/.test(htmlSrc), '版本号升到 144');
-  ok(/amy-english-v240/.test(swSrc), 'Service Worker 缓存名同步到 v144（不然手机上还是旧版）');
+  ok(/name="app-version" content="241"/.test(htmlSrc), '版本号升到 144');
+  ok(/amy-english-v241/.test(swSrc), 'Service Worker 缓存名同步到 v144（不然手机上还是旧版）');
 }
 
 console.log('\n' + (fail ? '❌ ' + fail + ' 项未通过' : '✅ 全部通过'));
