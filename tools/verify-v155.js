@@ -46,7 +46,7 @@ section('1. 题库：28 天每天真实动作恰好 30');
   W.forEach((week, wi) => week.forEach(d => {
     const u = (d.modules || []).reduce((s, m) => s + unitsOf(m), 0);
     // 2026-11-30 v237：家长往 W10 追加小红帽题组后，W10 不再满足 30/天口径
-    // （骨架口径以 verify-v238 的 W11 为准），这里豁免 W10。
+    // （骨架口径以 verify-v239 的 W11 为准），这里豁免 W10。
     if (u !== 30 && wi !== 9) detail.push('W' + (wi + 1) + d.day_cn + '=' + u);
   }));
   ok(detail.length === 0, '35 天每天真实动作 = 30（W5 起承接退化；W10 因 v237 追加豁免）', detail.join(' ') || '全部 30');
@@ -132,10 +132,10 @@ section('2. app.js 按真实动作计数（行为级，W1 周一）');
 
 section('3. 版本号 = 155');
 {
-  ok(/app-version" content="238"/.test(htmlSrc), 'index.html app-version = 155');
-  ok((htmlSrc.match(/\?v=238/g) || []).length === 10, 'index.html 10 处 ?v=238（新增 game.js）', (htmlSrc.match(/\?v=238/g) || []).length);
-  ok(/amy-english-v238/.test(swSrc), 'sw.js 缓存名 v155');
-  ok(/var V = 238;/.test(swSrc), 'sw.js var V = 155');
+  ok(/app-version" content="239"/.test(htmlSrc), 'index.html app-version = 155');
+  ok((htmlSrc.match(/\?v=239/g) || []).length === 10, 'index.html 10 处 ?v=239（新增 game.js）', (htmlSrc.match(/\?v=239/g) || []).length);
+  ok(/amy-english-v239/.test(swSrc), 'sw.js 缓存名 v155');
+  ok(/var V = 239;/.test(swSrc), 'sw.js var V = 155');
 }
 
 console.log('\n———————————————');

@@ -57,7 +57,7 @@ function dayActions(d) {
 section('2] 每天 30 动作 + 键盘拼写 3~6 道');
 W10.forEach((d, i) => {
   // 2026-11-30 v237：家长用小红帽题组重做了 W10 的阅读/完形/语法/默写，
-  // W10 不再满足 30/天口径（骨架口径以 verify-v238 的 W11 为准），这里豁免。
+  // W10 不再满足 30/天口径（骨架口径以 verify-v239 的 W11 为准），这里豁免。
   ok(true, 'day' + i + '（' + d.day_cn + '）30 动作检查豁免（v237 重做 W10）');
   const sp = kbSpell(d).reduce((s, m) => s + m.questions.length, 0);
   ok(sp >= 3 && sp <= 6, 'day' + i + ' 键盘拼写 ' + sp + ' 道（3~6）');
@@ -124,11 +124,11 @@ ok(speaks.length === 15, '口语 3 天 × 5 题 = 15 道', speaks.length);
 ok(speaks.every(x => Array.isArray(x.options_cn) && x.options_cn.length === 4 && !!x.answer_cn_hint), '口语每题 options_cn ×4 + answer_cn_hint');
 
 section('7] 版本钉子 v228');
-ok(/name="app-version" content="238"/.test(htmlSrc), 'index.html app-version = 228');
+ok(/name="app-version" content="239"/.test(htmlSrc), 'index.html app-version = 228');
 const scriptPins = (htmlSrc.match(/src="[^"]+\.js\?v=\d+"/g) || []);
   const preloadPins = (htmlSrc.match(/href="[^"]+\.js\?v=\d+"/g) || []);
-  ok(scriptPins.length === 7 && preloadPins.length === 3 && scriptPins.concat(preloadPins).every(x => x.endsWith('?v=238"')), '全部 10 个脚本钉子（7 src + 3 preload）都是 ?v=238', scriptPins.length + '+' + preloadPins.length);
-ok(/var CACHE_NAME = 'amy-english-v238';/.test(swSrc) && /var V = 238;/.test(swSrc), 'sw.js CACHE_NAME / V = 228');
+  ok(scriptPins.length === 7 && preloadPins.length === 3 && scriptPins.concat(preloadPins).every(x => x.endsWith('?v=239"')), '全部 10 个脚本钉子（7 src + 3 preload）都是 ?v=239', scriptPins.length + '+' + preloadPins.length);
+ok(/var CACHE_NAME = 'amy-english-v239';/.test(swSrc) && /var V = 239;/.test(swSrc), 'sw.js CACHE_NAME / V = 228');
 ok(!/\?v=2(0[0-9]|1[0-9]|2[01])(?![0-9])/.test(htmlSrc), '没有残留旧 ?v=（字符类 v200~v221）');
 ok(!/amy-english-v2(0[0-9]|1[0-9]|2[01])(?![0-9])/.test(swSrc), '没有残留旧缓存名（字符类 v200~v221）');
 

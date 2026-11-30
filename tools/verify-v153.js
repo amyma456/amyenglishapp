@@ -91,7 +91,7 @@ function part2() {
         if (m.type === 'writing_drill') n += sentsEN(m.full_text || '').length; // v177 作文跟读 // 朗读作文逐句
       });
       // 2026-11-30 v237：家长往 W10 追加小红帽题组后，W10 不再满足 30/天口径
-      // （骨架口径以 verify-v238 的 W11 为准），这里豁免 W10。
+      // （骨架口径以 verify-v239 的 W11 为准），这里豁免 W10。
       if (n !== 30 && wi !== 9) { allOk = false; detail.push('W' + (wi + 1) + d.day_cn + '=' + n); }
     }));
     ok(allOk, '35 天每天真实动作（读/译/题/词）都是 30（W5 起承接退化；W10 因 v237 追加豁免）', detail.join(' '));
@@ -192,9 +192,9 @@ function part2() {
 
   console.log('\n== 6. 版本号 = 153 ==');
   {
-    ok(/app-version" content="238"/.test(htmlSrc), 'index.html meta = 153');
-    ok((htmlSrc.match(/\?v=238/g) || []).length >= 5, '脚本引用 ?v=238（' + (htmlSrc.match(/\?v=238/g) || []).length + ' 处）');
-    ok(/amy-english-v238/.test(swSrc) && /var V = 238;/.test(swSrc), 'sw.js 缓存名与 V = 153');
+    ok(/app-version" content="239"/.test(htmlSrc), 'index.html meta = 153');
+    ok((htmlSrc.match(/\?v=239/g) || []).length >= 5, '脚本引用 ?v=239（' + (htmlSrc.match(/\?v=239/g) || []).length + ' 处）');
+    ok(/amy-english-v239/.test(swSrc) && /var V = 239;/.test(swSrc), 'sw.js 缓存名与 V = 153');
   }
 
   console.log('');

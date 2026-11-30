@@ -90,10 +90,10 @@ section('[4] 页签放大铺满 + 顶栏拉满固定 + 学生端不受影响');
 
 section('[5] 版本号 234');
 {
-  ok(/app-version" content="238"/.test(htmlSrc), 'index.html app-version=234');
-  ok((htmlSrc.match(/\?v=238/g) || []).length >= 1, '静态资源 ?v=238 已刷');
+  ok(/app-version" content="239"/.test(htmlSrc), 'index.html app-version=234');
+  ok((htmlSrc.match(/\?v=239/g) || []).length >= 1, '静态资源 ?v=239 已刷');
   ok(/amy_boot_recover_v\d+/.test(htmlSrc), '自愈键存在（key 随版滚动，v237 为当前值）');
-  ok(/amy-english-v238/.test(swSrc) && /var V = 238;/.test(swSrc), 'sw.js 缓存版本 v234');
+  ok(/amy-english-v239/.test(swSrc) && /var V = 239;/.test(swSrc), 'sw.js 缓存版本 v234');
   ok(!/app-version" content="23[0-7]"/.test(htmlSrc), '无残留 233');
 }
 

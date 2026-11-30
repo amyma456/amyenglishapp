@@ -92,9 +92,9 @@ console.log('== 5. 草稿三重存储（localStorage + sessionStorage + cookie�
 
 console.log('== 6. 版本号 147 三处同步 ==');
 {
-  ok(/app-version" content="238"/.test(htmlSrc), 'index.html meta = 145');
-  ok((htmlSrc.match(/\?v=238/g) || []).length >= 5, '脚本引用 ?v=238（' + (htmlSrc.match(/\?v=238/g) || []).length + ' 处）');
-  ok(/amy-english-v238/.test(swSrc) && /var V = 238;/.test(swSrc), 'sw.js 缓存名与 V = 145');
+  ok(/app-version" content="239"/.test(htmlSrc), 'index.html meta = 145');
+  ok((htmlSrc.match(/\?v=239/g) || []).length >= 5, '脚本引用 ?v=239（' + (htmlSrc.match(/\?v=239/g) || []).length + ' 处）');
+  ok(/amy-english-v239/.test(swSrc) && /var V = 239;/.test(swSrc), 'sw.js 缓存名与 V = 145');
 }
 
 console.log(fail === 0 ? '\n全部通过 ✅' : '\n有 ' + fail + ' 项失败 ❌');

@@ -2899,7 +2899,12 @@ const App = {
         if (self._ttsDone || self._audioStarted || myToken !== self._speakToken) return;
         var loading = false;
         try { loading = audioEl.networkState === 1 || audioEl.networkState === 2; } catch (e) {}
-        if (loading && safetyTries++ < 1) {
+        // v239：家长实测同源音频在网络波动时会到 10~25 秒（Gary / Harvey
+        // 都卡在"点了没声"）。原来只多等一轮（累计 5 秒）就切百度，
+        // 而百度域名在微信 / UC 常被整个拦掉 —— 等于彻底静默。
+        // 改为最多多等三轮（累计 10 秒），期间只要还在加载就继续等；
+        // 配合 SW 对 /api/tts 的独立缓存，第二次起同一句就是毫秒级。
+        if (loading && safetyTries++ < 3) {
           timeoutId = setTimeout(safetyCheck, 2500);
           return;
         }
@@ -2916,9 +2921,9 @@ const App = {
     // 本地 blob，不再挡住这一次出声；刷新清掉内存缓存也不再拖慢首播。
     startPlayback();
 
-    // Absolute timeout: no matter what, stop indicator after 7 seconds.
-    // If NOTHING ever started playing (all TTS sources failed), tell the
-    // user instead of failing silently.
+    // v239：绝对超时 7 → 12 秒。家长实测弱网下同源静态音频也要 10 秒以上，
+    // 7 秒就 finishTTS() 会把"其实还在下载"的播放判成失败并弹🔇，
+    // 孩子看到的就是"系统不出声音"。给足链路时间，最坏仍会明确提示。
     absoluteTimeout = setTimeout(function() {
       if (!self._ttsDone && myToken === self._speakToken) {
         if (!self._audioStarted) {
@@ -2926,7 +2931,7 @@ const App = {
         }
         finishTTS();
       }
-    }, 7000);
+    }, 12000);
   },
 
   _stopCurrentAudio() {
