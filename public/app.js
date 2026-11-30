@@ -2922,15 +2922,20 @@ const App = {
     startPlayback();
 
     // v239：绝对超时 7 → 12 秒。家长实测弱网下同源静态音频也要 10 秒以上，
-    // 7 秒就 finishTTS() 会把"其实还在下载"的播放判成失败并弹🔇，
-    // 孩子看到的就是"系统不出声音"。给足链路时间，最坏仍会明确提示。
+    // 7 秒就 finishTTS() 会把"其实还在下载"的播放判成失败并弹🔇。
+    // v240：加最后一道保险 —— 12 秒还没出声，说明网络音源（同源 / 百度）
+    // 全挂了，此时强制走浏览器本地合成（断网也能读），保证学生**总能听到**。
+    // 只有连本地合成都试过仍无声，才明确提示失败，绝不静默收场。
     absoluteTimeout = setTimeout(function() {
-      if (!self._ttsDone && myToken === self._speakToken) {
-        if (!self._audioStarted) {
-          self.showToast('🔇 语音播放失败，可点击🔊按钮重试', 'warn');
+      if (self._ttsDone || myToken !== self._speakToken) return;
+      if (!self._audioStarted) {
+        if (!synthFallbackCalled) {
+          trySynthFallback();   // 内部转 _speakWithSynthesis，由它管理结束与回调
+          return;
         }
-        finishTTS();
+        self.showToast('🔇 语音播放失败，可点击🔊按钮重试', 'warn');
       }
+      finishTTS();
     }, 12000);
   },
 

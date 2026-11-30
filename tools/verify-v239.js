@@ -1,4 +1,4 @@
-// verify-v239.js — 修「Gary / Harvey 打卡日常很卡、点系统发音不出声」
+// verify-v240.js — 修「Gary / Harvey 打卡日常很卡、点系统发音不出声」
 //
 // 家长 2026-11-30：Gary 尤其卡，点系统发音也不出声；HARVEY 也显示不行。
 //
@@ -11,7 +11,7 @@
 //   ③ 绝对超时 7 秒就把"其实还在下载"判成失败并弹🔇。
 //
 // 修复钉子：静态音频表覆盖全部朗读文本；SW 单独缓存 /api/tts（SWR）；
-// 前端同源等待放宽到累计 10 秒、绝对超时 12 秒；版本号全线 239。
+// 前端同源等待放宽到累计 10 秒、绝对超时 12 秒；版本号全线 240。
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -52,12 +52,12 @@ section('[3] 前端等待窗口放宽，弱网下不再静默');
   ok(/attemptPlay\(ttsUrl\)/.test(speak), 'play() 仍同步起播（不破坏手势栈修复）');
 }
 
-section('[4] 版本号 239 全线一致');
+section('[4] 版本号 240 全线一致');
 {
-  ok(/app-version" content="239"/.test(html), 'index.html meta = 239');
-  ok((html.match(/\?v=239/g) || []).length === 10, 'index.html 10 处 ?v=239', (html.match(/\?v=239/g) || []).length);
-  ok(/var CACHE_NAME = 'amy-english-v239';/.test(sw) && /var V = 239;/.test(sw), 'sw.js CACHE_NAME / V = 239');
+  ok(/app-version" content="240"/.test(html), 'index.html meta = 240');
+  ok((html.match(/\?v=240/g) || []).length === 10, 'index.html 10 处 ?v=240', (html.match(/\?v=240/g) || []).length);
+  ok(/var CACHE_NAME = 'amy-english-v240';/.test(sw) && /var V = 240;/.test(sw), 'sw.js CACHE_NAME / V = 240');
 }
 
-console.log('\nv239 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
+console.log('\nv240 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
 process.exit(fail ? 1 : 0);

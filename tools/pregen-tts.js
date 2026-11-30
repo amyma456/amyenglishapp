@@ -716,4 +716,11 @@ async function main() {
   }
 }
 
-main().catch((e) => { console.error('生成失败：', e); process.exit(1); });
+// v240：暴露纯函数给发版门禁（tools/guard-tts.js）复用。
+// 关键：门禁和生成必须用**同一套**枚举逻辑，否则门禁会误判覆盖率。
+// 被 require 时不跑 main()，保持命令行行为完全不变。
+module.exports = { loadApp, enumerate, PROBE_TEXT, PUBLIC_DIR, MANIFEST_FILE, WORKER_MANIFEST };
+
+if (require.main === module) {
+  main().catch((e) => { console.error('生成失败：', e); process.exit(1); });
+}

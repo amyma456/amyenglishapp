@@ -202,10 +202,10 @@ console.log('\n--- F. 功能级：真调 _fillReadSentence 扫全库 ---');
   }
 
   console.log('\n--- G. 版本钉 v181 ---');
-  ok(/content="239"/.test(idxSrc), 'index.html meta content="239"');
-  ok((idxSrc.match(/\?v=239/g) || []).length >= 5, 'index.html ?v=239 资源钉 ≥5 处');
-  ok(/var CACHE_NAME = 'amy-english-v239'/.test(swSrc), 'sw.js CACHE_NAME v181');
-  ok(/var V = 239;/.test(swSrc), 'sw.js var V = 181');
+  ok(/content="240"/.test(idxSrc), 'index.html meta content="240"');
+  ok((idxSrc.match(/\?v=240/g) || []).length >= 5, 'index.html ?v=240 资源钉 ≥5 处');
+  ok(/var CACHE_NAME = 'amy-english-v240'/.test(swSrc), 'sw.js CACHE_NAME v181');
+  ok(/var V = 240;/.test(swSrc), 'sw.js var V = 181');
 
   console.log('\n' + (fail ? '✗ ' : '✓ ') + 'v181 校验：' + pass + ' 通过 / ' + fail + ' 失败');
   process.exit(fail ? 1 : 0);

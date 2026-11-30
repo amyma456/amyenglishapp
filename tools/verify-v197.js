@@ -126,12 +126,12 @@ function assertNoInternal(out, label) {
 
 // -------------------------------------------------------------- 版本钉子
 ok('版本钉子一致（meta / 7 处 ?v= / SW / game.js 预缓存）', () => {
-  assert(/<meta name="app-version" content="239">/.test(html), 'index.html meta 没升');
+  assert(/<meta name="app-version" content="240">/.test(html), 'index.html meta 没升');
   const vs = html.match(/<script defer src="[^"]+\?v=(\d+)"/g) || [];
   assert.strictEqual(vs.length, 7, '脚本引用应是 7 处，实际 ' + vs.length);
-  vs.forEach(s => assert(/\?v=239"/.test(s), '还有旧版本：' + s));
-  assert(/var CACHE_NAME = 'amy-english-v239'/.test(sw), 'SW CACHE_NAME 没升');
-  assert(/var V = 239;/.test(sw), 'SW V 没升');
+  vs.forEach(s => assert(/\?v=240"/.test(s), '还有旧版本：' + s));
+  assert(/var CACHE_NAME = 'amy-english-v240'/.test(sw), 'SW CACHE_NAME 没升');
+  assert(/var V = 240;/.test(sw), 'SW V 没升');
   assert(/\.\/game\.js\?v=' \+ V/.test(sw), 'SW 没预缓存 game.js');
 });
 
