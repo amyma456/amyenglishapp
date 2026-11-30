@@ -36,15 +36,15 @@ const section = (t) => console.log('\n' + t);
 section('[1] 版本号 228 四处一致（平板必须拿到新代码）');
 {
   const ver = (htmlSrc.match(/name="app-version" content="(\d+)"/) || [])[1];
-  ok(Number(ver) === 228, 'app-version = 228（当前 ' + ver + '）');
+  ok(Number(ver) === 238, 'app-version = 238（当前 ' + ver + '）');
   const pins = htmlSrc.match(/\.js\?v=(\d+)/g) || [];
-  ok(pins.length >= 10 && pins.every(x => x === '.js?v=228'),
-    '全部 10 个脚本钉子都是 ?v=228', pins.join(','));
-  ok((htmlSrc.match(/href="[^"]+\?v=228"/g) || []).length === 3,
+  ok(pins.length >= 10 && pins.every(x => x === '.js?v=238'),
+    '全部 10 个脚本钉子都是 ?v=238', pins.join(','));
+  ok((htmlSrc.match(/href="[^"]+\?v=238"/g) || []).length === 3,
     '3 个 preload 也跟到 228');
-  ok(/var CACHE_NAME = 'amy-english-v228';/.test(swSrc) && /var V = 228;/.test(swSrc),
+  ok(/var CACHE_NAME = 'amy-english-v238';/.test(swSrc) && /var V = 238;/.test(swSrc),
     'sw CACHE_NAME / V = 228');
-  ok(!/\.js\?v=220|amy-english-v220\b/.test(htmlSrc + swSrc), '没有 220 残留');
+  ok(!/\.js\?v=23[0-7]|amy-english-v23[0-7]\b/.test(htmlSrc + swSrc), '没有 220/23x 旧版本残留');
 }
 
 section('[2] 逐句翻译不再「不到 60 分就永远锁死」');

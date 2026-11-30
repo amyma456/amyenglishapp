@@ -56,12 +56,12 @@ section('2. 字号与高度');
 // ---------------------------------------------------------------------------
 section('3. 版本钉子 = 168');
 {
-  ok(/name="app-version" content="228"/.test(htmlSrc), 'index.html app-version = 168');
-  ok((htmlSrc.match(/\?v=228/g) || []).length === 10, 'index.html 10 处 ?v=228', (htmlSrc.match(/\?v=228/g) || []).length);
-  ok(!/\?v=16[0-7]\b/.test(htmlSrc), 'index.html 没有残留旧 ?v=');
-  ok(/var V = 228;/.test(swSrc), 'sw.js var V = 168');
-  ok(/amy-english-v228/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v228');
-  ok(!/amy-english-v16[0-7]\b/.test(swSrc), 'sw.js 没有残留旧缓存名');
+  ok(/name="app-version" content="238"/.test(htmlSrc), 'index.html app-version = 168');
+  ok((htmlSrc.match(/\?v=238/g) || []).length === 10, 'index.html 10 处 ?v=238', (htmlSrc.match(/\?v=238/g) || []).length);
+  ok(!/\?v=23[0-7]\b/.test(htmlSrc), 'index.html 没有残留旧 ?v=');
+  ok(/var V = 238;/.test(swSrc), 'sw.js var V = 168');
+  ok(/amy-english-v238/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v238');
+  ok(!/amy-english-v23[0-7]\b/.test(swSrc), 'sw.js 没有残留旧缓存名');
 }
 
 console.log('\n结果: ' + pass + ' 通过, ' + fail + ' 失败');

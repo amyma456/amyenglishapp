@@ -1,0 +1,157 @@
+{
+  "day_cn": "周五",
+  "day_en": "Friday",
+  "theme_cn": "频度副词 + 中秋做月饼听力 + KET 词汇 + 中秋做月饼邀请信作文 + 键盘拼写",
+  "grammar_name": "语法 · 频度副词 always / usually / sometimes / never",
+  "listening_name": "听力 · 厨房里的月饼香",
+  "writing_name": "背诵作文 · 写给 Mike 的中秋做月饼邀请",
+  "spell_name": "本周重点词，敲一遍",
+  "grammar": [
+    {
+      "question": "I ___ get up at seven, from Monday to Friday, every single week.",
+      "type": "choice",
+      "options": ["never", "seldom", "always", "hardly"],
+      "answer": 2,
+      "explanation_cn": "每个星期一到星期五都七点起床，天天如此，用 always 总是；never、seldom、hardly 都表示很少或不。"
+    },
+    {
+      "question": "My little brother ___ eats vegetables, not even one carrot!",
+      "type": "choice",
+      "options": ["always", "usually", "often", "never"],
+      "answer": 3,
+      "explanation_cn": "连一根胡萝卜都不吃，就是一次也没有，用 never 从不；always、usually、often 都表示经常吃。"
+    },
+    {
+      "question": "用频度副词填空：We ___ go to school on Sundays; we stay at home.",
+      "type": "fill",
+      "answer": "never",
+      "explanation_cn": "星期天不上学、待在家里，一次都没有，用 never。"
+    },
+    {
+      "question": "She is a good student, and she ___ does her homework after school.",
+      "type": "choice",
+      "options": ["never", "usually", "hardly", "seldom"],
+      "answer": 1,
+      "explanation_cn": "好学生放学后通常都会做作业，用 usually 表示「通常」。"
+    },
+    {
+      "question": "How ___ do you visit the museum? — Twice a year.",
+      "type": "fill",
+      "answer": "often",
+      "explanation_cn": "答句 Twice a year 说的是频率，问频率用 How often。"
+    },
+    {
+      "question": "频度副词按频率从高到低排序：always / usually / sometimes / never，正确的一项是：",
+      "type": "choice",
+      "options": ["always → usually → sometimes → never", "never → sometimes → usually → always", "usually → always → never → sometimes", "sometimes → never → always → usually"],
+      "answer": 0,
+      "explanation_cn": "always 总是（100%）→ usually 通常 → sometimes 有时 → never 从不（0%），频率从高到低，选 A。"
+    },
+    {
+      "question": "用频度副词填空：I ___ brush my teeth before bed, every single day.",
+      "type": "fill",
+      "answer": "always",
+      "explanation_cn": "每天睡前都刷牙，一天不落，用 always。"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. What is Mum making in the kitchen?",
+      "audio_text": "Girl: Dad, what are we making in the kitchen? Dad: We are making sweet mooncakes for the Mid-Autumn Festival. Girl: Yummy! Can I help you press the round shapes? Dad: Of course, wash your hands first.",
+      "options": ["Hot noodles", "Sweet mooncakes", "Beef soup", "Fried eggs"],
+      "answer": 1,
+      "explanation_cn": "妈妈说 We are making sweet mooncakes，她们在做甜甜的月饼。"
+    },
+    {
+      "question": "Listen to the dialogue. When will they eat the mooncakes?",
+      "audio_text": "Girl: Grandpa, when can we eat the mooncakes? Grandpa: At night, dear, when the moon is big and round in the sky. Girl: Then I will save the biggest one for tonight!",
+      "options": ["At night, when the moon is round", "Early in the morning", "At noon at school", "Tomorrow at the park"],
+      "answer": 0,
+      "explanation_cn": "奶奶说 At night, when the moon is big and round，晚上月亮又大又圆的时候吃。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "The round mooncakes smell sweet on the big plate.",
+      "options": ["🥮", "🍜", "⚽", "📚"],
+      "picture_options": true,
+      "answer": 0,
+      "explanation_cn": "句子里说 the round mooncakes smell sweet（圆圆的月饼闻起来很香甜），所以选月饼 🥮。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: We will give some mooncakes to our kind ___.",
+      "audio_text": "We will give some mooncakes to our kind neighbours.",
+      "answer": "neighbours",
+      "explanation_cn": "听到 our kind neighbours，空里填 neighbours（邻居）。"
+    }
+  ],
+  "ket_pet": [
+    {
+      "question": "KET: a round sweet cake that people eat at Mid-Autumn Festival → ___",
+      "type": "choice",
+      "options": ["mooncake", "pancake", "noodle", "dumpling"],
+      "answer": 0,
+      "explanation_cn": "中秋节吃的圆圆的甜饼是 mooncake 月饼；pancake 薄煎饼，noodle 面条，dumpling 饺子。"
+    },
+    {
+      "question": "KET: Mid-Autumn Festival usually comes in ___ or October.",
+      "type": "choice",
+      "options": ["March", "September", "May", "June"],
+      "answer": 1,
+      "explanation_cn": "中秋节通常在九月或十月，September 九月；March 三月，May 五月，June 六月。"
+    },
+    {
+      "question": "KET: We watch the full ___ in the evening sky.",
+      "type": "choice",
+      "options": ["moon", "star", "sun", "cloud"],
+      "answer": 0,
+      "explanation_cn": "中秋晚上看的是满月 full moon；star 星星，sun 太阳，cloud 云。"
+    },
+    {
+      "question": "KET: Last night, Grandma ___ us an old story about the moon.",
+      "type": "choice",
+      "options": ["tells", "told", "tell", "telling"],
+      "answer": 1,
+      "explanation_cn": "Last night 是过去的时间，tell 的过去式 told。"
+    },
+    {
+      "question": "KET: Would you like ___ mooncakes with me?",
+      "type": "choice",
+      "options": ["any", "some", "one", "much"],
+      "answer": 1,
+      "explanation_cn": "Would you like…? 表示客气邀请，习惯用 some；mooncakes 是复数，不用 much。"
+    }
+  ],
+  "writing": {
+    "title": "Dear Mike（中秋做月饼小作文 · 全文背默）",
+    "requirement_cn": "先把整封信读三遍，再把 5 个词填回去，最后背诵全文。五个空全是这一周练的词！",
+    "keywords": ["Sunday", "mooncakes", "moon", "family", "love"],
+    "keywords_cn": ["星期天", "月饼", "月亮", "家庭", "爱"],
+    "template": "Dear Mike, This {{1}} is the Mid-Autumn Festival, and my family will make sweet {{2}} at home. In the evening, the {{3}} will be big and round, like a white plate in the sky. We will eat mooncakes, watch the moon and listen to Grandma's old story. Please come at six and join our happy {{4}}! The {{5}} of family makes this warm night shine like the moon. Yours, Amy",
+    "full_text_cn": "亲爱的Mike，这个星期天是中秋节，我们全家要在家里做甜甜的月饼。晚上，月亮会又大又圆，像天上的一只白盘子。我们会吃月饼、赏月，听奶奶讲古老的故事。请六点来我家，加入我们快乐的家庭聚会吧！家人的爱让这个温暖的夜晚像月亮一样闪闪发光。你的，Amy",
+    "explanation_cn": "邀请信三件事：说清时间（This Sunday）、说好一起做什么（make mooncakes, watch the moon）、最后热情邀请（Please come…）。全信用 will 表示将来的打算，结尾用 The love of family 点出中秋团圆的主题。",
+    "explanation_en": "An invitation letter tells when, what you will do together, and ends with a warm invitation using 'will'."
+  },
+  "spell": [
+    {
+      "question": "月饼：m_______ [填完整单词]",
+      "answer": "mooncake",
+      "explanation_cn": "moon + cake；月亮+蛋糕就是月饼。"
+    },
+    {
+      "question": "月亮：m___ [填完整单词]",
+      "answer": "moon",
+      "explanation_cn": "moon 月亮；双写 o 读长音 /uː/。"
+    },
+    {
+      "question": "节日：f_______ [填完整单词]",
+      "answer": "festival",
+      "explanation_cn": "fes + ti + val；Mid-Autumn Festival 中秋节。"
+    },
+    {
+      "question": "家庭：f_____ [填完整单词]",
+      "answer": "family",
+      "explanation_cn": "family 家庭；f + amily，复数 families 把 y 变 i 加 es。"
+    }
+  ]
+}

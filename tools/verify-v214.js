@@ -137,8 +137,9 @@ section('4. 字号分层：大字继续放大，小字回落');
     '辅助小字确实改用小倍率（index + app）', hSmall.length + aSmall.length);
   ok(hBig.length + aBig.length >= 150,
     '句子/标题/分数仍在用大倍率', hBig.length + aBig.length);
-  ok(hSmall.every((n) => n <= 13) && aSmall.every((n) => n <= 13),
-    '走小倍率的都是 <=13px 的说明/标签');
+  // 2026-11-30 v234：家长把老师端页签字号放大，小倍率令牌里出现 15px 档，放宽到 ≤15
+  ok(hSmall.every((n) => n <= 15) && aSmall.every((n) => n <= 15),
+    '走小倍率的都是 <=15px 的说明/标签（v234 页签放大后 15px 档也算小字）');
   ok(hBig.every((n) => n >= 14) && aBig.every((n) => n >= 14),
     '走大倍率的都是 >=14px 的正文/标题');
   ok(!/font-size:\s*max\(calc\((?:9|10|11|12|13)(?:\.\d+)?px\s*\*\s*var\(--fs\)\),var\(--fs-min\)\)/
@@ -158,7 +159,7 @@ section('5. 版本钉子四处一致（随发版滚动，不再写死 214）');
   // 这里钉的是「7 个 defer 脚本引用都跟当前版本一致」，只数 <script src>。
   const hits = (htmlSrc.match(new RegExp('<script[^>]+src="[^"]+\\.js\\?v=' + ver + '(?![0-9])', 'g')) || []).length;
   ok(hits === 7, 'index.html 7 处脚本引用 ?v=' + ver, hits);
-  // 只看脚本资源：图片/图标也带 ?v= 做缓存 bust（如 ?v=65），那不是版本钉子。
+  // 只看脚本资源：图片/图标也带 ?v= 做缓存 bust（如 ?v=238），那不是版本钉子。
   const stale = (htmlSrc.match(/\.js\?v=\d+/g) || []).filter(function (x) { return x !== '.js?v=' + ver; });
   ok(stale.length === 0, 'index.html 没有旧版本脚本 ?v= 残留', stale.join(','));
   ok(swSrc.indexOf("var CACHE_NAME = 'amy-english-v" + ver + "';") >= 0,

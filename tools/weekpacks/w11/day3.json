@@ -1,0 +1,137 @@
+{
+  "day_cn": "周四",
+  "day_en": "Thursday",
+  "theme_cn": "鄱阳湖候鸟湿地 阅读 + some/any 语法 + 湿地观鸟听力 + 键盘拼写",
+  "reading_name": "阅读理解 · 鄱阳湖的白鹤客人",
+  "grammar_name": "语法 · some 和 any",
+  "listening_name": "听力 · 湿地观鸟日",
+  "spell_name": "阅读重点词，敲一遍",
+  "reading": {
+    "passage": "Poyang Lake is the biggest freshwater lake in China, and it sits in Jiangxi. Every autumn, thousands of birds fly a long way from the cold north to this warm wetland. The white cranes are the most famous guests, and people call them birds of good luck. They stay all winter, finding fish and grass roots in the shallow water. In spring, they fly back north with their new babies. Now rangers count the birds every year and keep the wetland safe for them.",
+    "passage_cn": "鄱阳湖是中国最大的淡水湖，坐落在江西。每年秋天，成千上万的鸟从寒冷的北方飞很远，来到这片温暖的湿地。白鹤是最有名的客人，人们叫它们吉祥鸟。它们整个冬天都待在这里，在浅水里找鱼和草根吃。春天，它们带着新出生的宝宝飞回北方。现在，巡护员每年都要数一数鸟的数量，为它们守护这片湿地的安全。",
+    "questions": [
+      {
+        "question": "Where do the birds fly from in autumn?",
+        "qtype_cn": "细节定位",
+        "options": ["From the warm south", "From the cold north", "From the deep sea", "From big cities"],
+        "answer": 1,
+        "explanation_cn": "细节定位：第二句 from the cold north 给出出发地，选 B。A 方向相反；C、D 文中没有说。方法：方向题圈出 from 后面的词。"
+      },
+      {
+        "question": "Which birds are the most famous guests at Poyang Lake?",
+        "qtype_cn": "细节定位",
+        "options": ["Black crows", "Little ducks", "White cranes", "Big eagles"],
+        "answer": 2,
+        "explanation_cn": "细节定位：第三句 The white cranes are the most famous guests，白鹤是最有名的客人，选 C。A、B、D 都不是文中的主角。方法：most famous 对应第三句开头。"
+      },
+      {
+        "question": "In 'they stay all winter, finding fish and grass roots', what does 'shallow' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["Very deep", "Not deep, easy to find food in", "Full of big rocks", "Covered with ice"],
+        "answer": 1,
+        "explanation_cn": "词义猜测：鹤能在浅水里找到鱼和草根，说明水不深，shallow 是「浅的」，选 B。A 很深就不容易找食物了；C、D 与找鱼无关。方法：跟着找食物的动作猜词义。"
+      },
+      {
+        "question": "What do the rangers do every year?",
+        "qtype_cn": "细节定位",
+        "options": ["They teach the cranes to sing", "They build tall hotels for the birds", "They count the birds and keep the wetland safe", "They feed the fish to the visitors"],
+        "answer": 2,
+        "explanation_cn": "细节定位：最后一句 rangers count the birds every year and keep the wetland safe，巡护员数鸟并守护湿地，选 C。A、B、D 都是编造的。方法：问句里的 every year 直接定位最后一句。"
+      }
+    ]
+  },
+  "grammar": [
+    {
+      "question": "There is ___ water in the lake, so the birds can drink it.",
+      "type": "choice",
+      "options": ["any", "some", "many", "a"],
+      "answer": 1,
+      "explanation_cn": "肯定句里表示「一些水」用 some；any 一般用在疑问句和否定句里。"
+    },
+    {
+      "question": "Are there ___ cranes on the lake in winter?",
+      "type": "choice",
+      "options": ["some", "much", "any", "a"],
+      "answer": 2,
+      "explanation_cn": "一般疑问句里表示「一些」用 any；much 修饰不可数名词，不能修饰复数的 cranes。"
+    },
+    {
+      "question": "用 some 或 any 填空：I can see ___ white birds near the shore.",
+      "type": "fill",
+      "answer": "some",
+      "explanation_cn": "这是肯定句，表示「一些白色的鸟」用 some。"
+    },
+    {
+      "question": "用 some 或 any 填空：We don't have ___ bread for the birds.",
+      "type": "fill",
+      "answer": "any",
+      "explanation_cn": "don't 是否定句，否定句里用 any。"
+    },
+    {
+      "question": "Would you like ___ hot tea, Grandma?",
+      "type": "choice",
+      "options": ["any", "some", "many", "much"],
+      "answer": 1,
+      "explanation_cn": "Would you like…? 是客气地询问、希望对方答应，虽然是一般疑问句，习惯上用 some。"
+    },
+    {
+      "question": "用 some 或 any 填空：There aren't ___ fish in this small pond.",
+      "type": "fill",
+      "answer": "any",
+      "explanation_cn": "aren't 是否定句，否定句里用 any。"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. What birds are flying over the lake?",
+      "audio_text": "Girl: Grandpa, what are those white birds over the lake? Grandpa: They are cranes, dear. They fly here from the cold north every winter. Girl: They look like dancers in white skirts!",
+      "options": ["Black crows", "Little penguins", "Cranes in white", "Green parrots"],
+      "answer": 2,
+      "explanation_cn": "爷爷说 They are cranes，湖上飞的是白鹤。"
+    },
+    {
+      "question": "Listen to the dialogue. Why do the birds come to Poyang Lake?",
+      "audio_text": "Boy: Mum, why do the birds come to Poyang Lake? Woman: Because it is warm here and they can find lots of fish, Mingming. Boy: Then the lake is like a warm hotel for birds!",
+      "options": ["Because they like to skate on the lake", "Because it is warm and full of fish", "Because they want to see the city", "Because the lake has no water"],
+      "answer": 1,
+      "explanation_cn": "妈妈说 Because it is warm here and they can find lots of fish，这里暖和又有许多鱼吃。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "Thousands of white birds are flying over the quiet lake.",
+      "options": ["🐟", "🐦", "🚲", "🌙"],
+      "picture_options": true,
+      "answer": 1,
+      "explanation_cn": "句子里说 white birds are flying over the lake（白色的鸟在湖上飞），所以选鸟 🐦。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: The cranes fly to the warm ___ in winter.",
+      "audio_text": "The cranes fly to the warm south in winter.",
+      "answer": "south",
+      "explanation_cn": "听到 fly to the warm south，空里填 south。"
+    }
+  ],
+  "spell": [
+    {
+      "question": "鹤：c____ [填完整单词]",
+      "answer": "crane",
+      "explanation_cn": "crane 鹤；cr 读 /kr/，词尾 e 不发音。"
+    },
+    {
+      "question": "湿地：w______ [填完整单词]",
+      "answer": "wetland",
+      "explanation_cn": "wet + land；湿湿的土地就是湿地。"
+    },
+    {
+      "question": "冬天：w_____ [填完整单词]",
+      "answer": "winter",
+      "explanation_cn": "winter 冬天；in winter 在冬天。"
+    },
+    {
+      "question": "北方：n____ [填完整单词]",
+      "answer": "north",
+      "explanation_cn": "north 北方；th 在词尾读 /θ/，要咬舌尖。"
+    }
+  ]
+}

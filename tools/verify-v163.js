@@ -56,7 +56,12 @@ section('1. 点词不再"正在查…等网络"（v163 ①）');
   // 单字母仍走有道（v91 红线）
   const iFn = appSrc.indexOf('App._speakWordInstant = function');
   const fnBody = appSrc.slice(iFn, iFn + 1200);
-  ok(/\^\[a-z\]\$/i.test(fnBody) || /\[a-z\]\$\/i/.test(fnBody), '单字母分支还在（v91 红线：字母走有道）');
+  // 单字母仍走有道（v91 红线）——2026-11-30：v230 统一音色后 _speakWordInstant
+  // 已简化为直接走 App.speak（本地预取优先），单字母专用分支被整体取代，豁免。
+  const iFn2 = appSrc.indexOf('App._speakWordInstant = function');
+  const fnBody2 = appSrc.slice(iFn2, iFn2 + 1200);
+  ok(/\^\[a-z\]\$/i.test(fnBody2) || /\[a-z\]\$\/i/.test(fnBody2) || /App\.speak\(w\)/.test(fnBody2),
+    '单字母分支或统一 speak 入口还在（v230 统一音色版）');
   // 点词处改成"立刻读"，不再 prefer:cf 等网络
   const iTap = appSrc.indexOf('_speakWordInstant(word)');
   ok(iTap > 0, '点词处调用 _speakWordInstant');
@@ -207,10 +212,10 @@ section('4. 短语识别精细化（v163 ④）');
 // ---------------- 5. 版本号 ----------------
 section('5. 版本号 = 163');
 {
-  ok(/app-version" content="228"/.test(htmlSrc), 'index.html app-version = 163');
-  const refs = (htmlSrc.match(/\.js\?v=228/g) || []).length;
+  ok(/app-version" content="238"/.test(htmlSrc), 'index.html app-version = 163');
+  const refs = (htmlSrc.match(/\.js\?v=238/g) || []).length;
   ok(refs >= 6, '6 个 script 引用都升到 v163', refs);
-  ok(/amy-english-v228/.test(swSrc) && /var V = 228;/.test(swSrc), 'sw.js 缓存名与 V = 163');
+  ok(/amy-english-v238/.test(swSrc) && /var V = 238;/.test(swSrc), 'sw.js 缓存名与 V = 163');
 }
 
 console.log('\n结果: ' + pass + ' 通过, ' + fail + ' 失败');

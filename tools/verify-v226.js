@@ -55,7 +55,7 @@ ok(/window\.Recorder = Recorder/.test(app),
   '★ Recorder 挂到 window（否则 __safeReload 的录音判断永远为假）');
 ok(/async init\(\) \{[\s\S]{0,520}Recorder\.forceStop\(\)/.test(app),
   '★ 启动时先清掉上次残留录音');
-ok(/amy_boot_recover_v228/.test(html) &&
+ok(/amy_boot_recover_v\d+/.test(html) &&
    /location\.replace\(location\.pathname \+ '\?recover=1'\)/.test(html) &&
    /\}, 10000\);/.test(html),
   '★ 脚本没加载出来时清缓存硬刷一次（只一次）');
@@ -66,9 +66,9 @@ ok(/var s5 = document\.getElementById\('boot-splash'\)/.test(html)
   '★ 补不回来就摘开屏露登录页，不再无限等');
 
 section('4. 版本统一 v228');
-ok(/app-version" content="228"/.test(html), 'index.html meta 228');
-ok((html.match(/\?v=228/g) || []).length === 10, '10 处脚本 ?v=228');
-ok(/amy-english-v228/.test(sw) && /var V = 228;/.test(sw), 'sw.js 缓存版本 228');
+ok(/app-version" content="238"/.test(html), 'index.html meta 228');
+ok((html.match(/\?v=238/g) || []).length === 10, '10 处脚本 ?v=238');
+ok(/amy-english-v238/.test(sw) && /var V = 238;/.test(sw), 'sw.js 缓存版本 228');
 
 console.log('\n结果: ' + passed + ' 通过 / ' + failed + ' 失败');
 if (failed) process.exit(1);

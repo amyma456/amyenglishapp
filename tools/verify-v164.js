@@ -32,7 +32,7 @@ const unitsOf = (m) => {
 };
 
 section('1. 第 6 周在题库里');
-ok(W.length === 10, '题库 10 周（W9 于 v207 上线）', W.length);
+ok(W.length === 11, '题库 10 周（W9 于 v207 上线）', W.length);
 const W6 = W[5];
 ok(!!W6 && W6.length === 7, 'W6 有 7 天', W6 && W6.length);
 ok(/const HOMEWORK_WEEKS = \[[^\]]*WEEK6[^\]]*\];/.test(dataSrc), 'HOMEWORK_WEEKS 已包含 WEEK6');
@@ -115,11 +115,11 @@ section('4. 周包自动出题工具链');
 
 section('5. 版本号 v164 全线一致');
 {
-  const refs = (htmlSrc.match(/\?v=228/g) || []).length;
+  const refs = (htmlSrc.match(/\?v=238/g) || []).length;
   ok(refs === 10, 'index.html 10 个脚本引用都是 v164', refs);
-  ok(/app-version"\s+content="228"/.test(htmlSrc), 'app-version = 164');
-  ok(/amy-english-v228/.test(swSrc), 'sw.js CACHE_NAME 升到 v164');
-  ok(/var V = 228;/.test(swSrc), 'sw.js var V = 164');
+  ok(/app-version"\s+content="238"/.test(htmlSrc), 'app-version = 164');
+  ok(/amy-english-v238/.test(swSrc), 'sw.js CACHE_NAME 升到 v164');
+  ok(/var V = 238;/.test(swSrc), 'sw.js var V = 164');
   ok(htmlSrc.indexOf('v=163') < 0, 'index.html 没有残留 v163');
 }
 

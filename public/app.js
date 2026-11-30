@@ -2889,12 +2889,23 @@ const App = {
 
       attemptPlay(ttsUrl);
 
-      // Safety timeout: 2.5 秒还没起播就走兜底链路。
-      timeoutId = setTimeout(function() {
-        if (!self._ttsDone && !self._audioStarted && myToken === self._speakToken) {
-          goFallback();
+      // v238：同源"还在加载中"时别急着切百度。百度域名在移动端（微信 /
+      // UC / 夸克）常被整个拦掉，切过去等于彻底没声 —— 这正是家长反复
+      // 报的"点了系统发音却不出声"。静态表命中是毫秒级，只有没命中的
+      // 冷文本才走在线合成；给同源再多一轮（累计约 5 秒），确实卡住才
+      // 走兜底。绝对超时仍是 7 秒，最坏情况不会比修复前更久。
+      var safetyTries = 0;
+      var safetyCheck = function () {
+        if (self._ttsDone || self._audioStarted || myToken !== self._speakToken) return;
+        var loading = false;
+        try { loading = audioEl.networkState === 1 || audioEl.networkState === 2; } catch (e) {}
+        if (loading && safetyTries++ < 1) {
+          timeoutId = setTimeout(safetyCheck, 2500);
+          return;
         }
-      }, 2500);
+        goFallback();
+      };
+      timeoutId = setTimeout(safetyCheck, 2500);
     }
 
     // v229：起播绝不等预取 —— play() 必须留在触发它的那次手势的同步栈里。

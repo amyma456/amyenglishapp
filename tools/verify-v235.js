@@ -76,11 +76,11 @@ section('[4] 既有约定不破坏');
 
 section('[5] 版本号 235');
 {
-  ok(/app-version" content="235"/.test(htmlSrc), 'index.html app-version=235');
-  ok((htmlSrc.match(/\?v=235/g) || []).length >= 1, '静态资源 ?v=235 已刷');
-  ok(/amy_boot_recover_v235/.test(htmlSrc), '自愈键 v235');
-  ok(/amy-english-v235/.test(swSrc) && /var V = 235;/.test(swSrc), 'sw.js 缓存版本 v235');
-  ok(!/app-version" content="234"/.test(htmlSrc), '无残留 234');
+  ok(/app-version" content="238"/.test(htmlSrc), 'index.html app-version=235');
+  ok((htmlSrc.match(/\?v=238/g) || []).length >= 1, '静态资源 ?v=238 已刷');
+  ok(/amy_boot_recover_v\d+/.test(htmlSrc), '自愈键存在（key 随版滚动，v237 为当前值）');
+  ok(/amy-english-v238/.test(swSrc) && /var V = 238;/.test(swSrc), 'sw.js 缓存版本 v235');
+  ok(!/app-version" content="23[0-7]"/.test(htmlSrc), '无残留 234');
 }
 
 console.log('\n========================================');

@@ -1,0 +1,143 @@
+{
+  "day_cn": "周日",
+  "day_en": "Sunday",
+  "theme_cn": "高频词汇 + 完形填空（旧物交换日） + 键盘拼写",
+  "cloze_name": "完形填空 · 校园旧物交换日",
+  "spell_name": "今天学的词，敲一遍",
+  "vocab": [
+    {
+      "word": "toy",
+      "phonetic": "/tɔɪ/",
+      "meaning": "玩具",
+      "emoji": "🧸",
+      "example_en": "The little boy shares his toy car with his sister.",
+      "example_cn": "小男孩和他的妹妹一起玩他的玩具汽车。",
+      "hint_cn": "给孩子玩的小东西",
+      "syllables": ["toy"]
+    },
+    {
+      "word": "puzzle",
+      "phonetic": "/ˈpʌzl/",
+      "meaning": "拼图",
+      "emoji": "🧩",
+      "example_en": "This puzzle has one hundred pieces of a big panda.",
+      "example_cn": "这个拼图有一百块，拼起来是一只大熊猫。",
+      "hint_cn": "很多块卡片拼成一幅图的游戏",
+      "syllables": ["puz", "zle"]
+    },
+    {
+      "word": "sticker",
+      "phonetic": "/ˈstɪkə/",
+      "meaning": "贴纸",
+      "emoji": "🏷️",
+      "example_en": "I put a small star sticker on my new notebook.",
+      "example_cn": "我在新笔记本上贴了一枚小小的星星贴纸。",
+      "hint_cn": "能贴在本子上的小图画",
+      "syllables": ["stick", "er"]
+    },
+    {
+      "word": "shelf",
+      "phonetic": "/ʃelf/",
+      "meaning": "架子",
+      "emoji": "🗄️",
+      "example_en": "Mum puts my books on the second shelf.",
+      "example_cn": "妈妈把我的书放在第二层架子上。",
+      "hint_cn": "放书放东西的一层层板子",
+      "syllables": ["shelf"]
+    },
+    {
+      "word": "share",
+      "phonetic": "/ʃeə/",
+      "meaning": "分享",
+      "emoji": "🤝",
+      "example_en": "Good friends always share their snacks at school.",
+      "example_cn": "好朋友在学校总是分享零食。",
+      "hint_cn": "把自己的东西分给别人一起用",
+      "syllables": ["share"]
+    }
+  ],
+  "cloze": {
+    "passage": "Last Sunday, our school held a swap day on the playground. Everyone brought one old thing from home, such as a 1___, a book or a game. First, we put all the things on long 2___ under the white tents. I gave my robot to a little boy, and he gave me his favourite 3___ of our class. Then I found a panda 4___ and put it on my pencil case. Miss Wang told us that swapping is a kind way to 5___ old things with friends. When the bell rang, everyone went home 6___, with big smiles and full bags.",
+    "passage_cn": "上个星期天，我们学校在操场上办了一个旧物交换日。每个人都从家里带一件旧东西，比如一个玩具、一本书或一个游戏。首先，我们把所有东西摆到白帐篷下的长架子上。我把机器人送给一个小男孩，他把他最喜欢的那副班级拼图送给了我。然后我找到一张熊猫贴纸，把它贴在了我的铅笔盒上。王老师告诉我们，交换是一种和朋友们分享旧东西的好办法。铃声响起时，大家背着满满的袋子、带着大大的笑容一起回家了。",
+    "sentences_cn": [
+      "上个星期天，我们学校在操场上办了一个旧物交换日。",
+      "每个人都从家里带一件旧东西，比如一个玩具、一本书或一个游戏。",
+      "首先，我们把所有东西摆到白帐篷下的长架子上。",
+      "我把机器人送给一个小男孩，他把他最喜欢的那副班级拼图送给了我。",
+      "然后我找到一张熊猫贴纸，把它贴在了我的铅笔盒上。",
+      "王老师告诉我们，交换是一种和朋友们分享旧东西的好办法。",
+      "铃声响起时，大家背着满满的袋子、带着大大的笑容一起回家了。"
+    ],
+    "questions": [
+      {
+        "question": "1___",
+        "qtype_cn": "词义理解",
+        "options": ["sofa", "toy", "door", "window"],
+        "answer": 1,
+        "explanation_cn": "词义理解：后面列的是 a book or a game，能和书、游戏并列、又能从家里带来的旧东西是 toy 玩具，选 B。sofa 沙发、door 门、window 窗户都是大件家具，不会带去操场。方法：看空后的并列词划范围。"
+      },
+      {
+        "question": "2___",
+        "qtype_cn": "词义理解",
+        "options": ["shelves", "clouds", "pools", "tracks"],
+        "answer": 0,
+        "explanation_cn": "词义理解：把东西摆上去的地方是长架子，put things on long shelves，选 A。clouds 云、pools 池塘、tracks 跑道都放不了小东西。方法：跟着动词 put 找摆放的地方。"
+      },
+      {
+        "question": "3___",
+        "qtype_cn": "上下文线索",
+        "options": ["kite", "shoe", "puzzle", "plate"],
+        "answer": 2,
+        "explanation_cn": "上下文线索：他最喜欢的、和「我们班」有关的东西，是一幅班级照片拼成的 puzzle 拼图，选 C。kite 风筝、shoe 鞋、plate 盘子都和班级对不上。方法：抓住 of our class 这个线索。"
+      },
+      {
+        "question": "4___",
+        "qtype_cn": "固定搭配",
+        "options": ["sticker", "banana", "chair", "cloud"],
+        "answer": 0,
+        "explanation_cn": "固定搭配：能贴在铅笔盒上的是 panda sticker 熊猫贴纸，选 A。banana 香蕉、chair 椅子、cloud 云都没法贴。方法：后面 put it on my pencil case 是提示。"
+      },
+      {
+        "question": "5___",
+        "qtype_cn": "语义搭配",
+        "options": ["eat", "sleep", "share", "jump"],
+        "answer": 2,
+        "explanation_cn": "语义搭配：交换就是和朋友分享旧东西，share old things with friends，选 C。eat 吃、sleep 睡、jump 跳都不能和 old things 搭配。方法：swapping 本身就是 share 的意思。"
+      },
+      {
+        "question": "6___",
+        "qtype_cn": "上下文线索",
+        "options": ["angrily", "alone", "early", "together"],
+        "answer": 3,
+        "explanation_cn": "上下文线索：大家带着大大的笑容和满满的袋子，是开开心心地一起回家，went home together，选 D。angrily 生气地、alone 独自、early 很早都与笑容和满满的袋子矛盾。方法：结尾的情绪词决定答案。"
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "玩具：t__ [填完整单词]",
+      "answer": "toy",
+      "explanation_cn": "toy 玩具；oy 读 /ɔɪ/，和 boy 押韵。"
+    },
+    {
+      "question": "拼图：p_____ [填完整单词]",
+      "answer": "puzzle",
+      "explanation_cn": "puz + zle；双写 z，词尾 le 读 /l/。"
+    },
+    {
+      "question": "贴纸：s______ [填完整单词]",
+      "answer": "sticker",
+      "explanation_cn": "stick + er；stick 贴 + er 表示东西。"
+    },
+    {
+      "question": "架子：s____ [填完整单词]",
+      "answer": "shelf",
+      "explanation_cn": "shelf 架子；复数 shelves 把 f 变 v 加 es。"
+    },
+    {
+      "question": "分享：s____ [填完整单词]",
+      "answer": "share",
+      "explanation_cn": "share 分享；sh 读 /ʃ/，are 读 /eə/。"
+    }
+  ]
+}

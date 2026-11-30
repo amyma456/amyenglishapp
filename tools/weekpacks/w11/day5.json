@@ -1,0 +1,217 @@
+{
+  "day_cn": "周六",
+  "day_en": "Saturday",
+  "theme_cn": "福建土楼 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 圆圆的土楼之家",
+  "spell_name": "今天学的词，敲一遍",
+  "speaking": [
+    {
+      "sentence": "What does a tulou look like from the sky?",
+      "sentence_cn": "从天上看，土楼是什么样子的？",
+      "options": [
+        "It looks like a big round cake lying on the green mountains.",
+        "It looks like a tall glass tower.",
+        "It looks like a yellow school bus.",
+        "It looks like a small tent for camping."
+      ],
+      "options_cn": [
+        "它像一个放在绿色大山上的大圆蛋糕。",
+        "它像一座高高的玻璃塔。",
+        "它像一辆黄色的校车。",
+        "它像一个露营用的小帐篷。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "tulou 按汉语拼音读「土楼」，lying 里 y 读 /j/，mountains 的 tains 读 /tənz/",
+      "explanation_cn": "问土楼从天上看的样子，答句要说出形状。A 说了大大的圆形，正是土楼的样子；B 玻璃塔、C 校车、D 小帐篷都不是土楼的形状。",
+      "answer_cn_hint": "用 It looks like… 说出土楼圆圆的样子。"
+    },
+    {
+      "sentence": "Why did people build tulou with thick earth walls?",
+      "sentence_cn": "人们为什么用厚厚的土墙来建土楼？",
+      "options": [
+        "Because the thick walls keep the family safe in strong winds and storms.",
+        "Because earth walls can fly in the sky.",
+        "Because thick walls make the rooms smaller.",
+        "Because the walls like to eat rice."
+      ],
+      "options_cn": [
+        "因为厚厚的土墙能让一家人在狂风暴雨里平平安安。",
+        "因为土墙能在天上飞。",
+        "因为厚墙会把房间变小。",
+        "因为墙喜欢吃米饭。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "thick 里 th 要咬舌尖，walls 里 all 读 /ɔːl/，storms 的 rms 要连起来读",
+      "explanation_cn": "Why 问原因，要用 Because 说清。A 说了厚墙挡风防雨、保护家人，正是建厚墙的原因；B、C、D 都不合常理。",
+      "answer_cn_hint": "用 Because… 说出厚墙保护家人的作用。"
+    },
+    {
+      "sentence": "Is it fun to live with a big family in one tulou?",
+      "sentence_cn": "和一大家人住在同一座土楼里有趣吗？",
+      "options": [
+        "Yes, because cousins can play together in the big yard every day.",
+        "No, because nobody ever talks to each other.",
+        "No, because the tulou runs away at night.",
+        "Yes, because every day is a boring day."
+      ],
+      "options_cn": [
+        "有趣，因为表兄妹们每天都能在大院子里一起玩。",
+        "没趣，因为谁都不跟谁说话。",
+        "没趣，因为土楼晚上会跑掉。",
+        "有趣，因为每天都无聊得很。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "cousins 里 ou 读 /ʌ/，together /təˈɡeðə/ 重音在 ge，yard 与 hard 押韵",
+      "explanation_cn": "问住大家族是否有趣，答句要先给答案再给理由。A 说了表兄妹一起在大院子玩，理由真实有趣；B、C、D 的理由都很奇怪或自相矛盾。",
+      "answer_cn_hint": "先说 Yes，再用 because 说出大家族一起玩的乐趣。"
+    },
+    {
+      "sentence": "What can visitors do when they visit a tulou?",
+      "sentence_cn": "游客参观土楼时可以做什么？",
+      "options": [
+        "They can walk into the yard, taste local tea and listen to old family stories.",
+        "They can paint the walls black.",
+        "They can move the heavy gate away.",
+        "They can take the roof home."
+      ],
+      "options_cn": [
+        "他们可以走进院子，尝尝当地的茶，听老人讲家族的老故事。",
+        "他们可以把墙涂成黑色。",
+        "他们可以把沉重的大门搬走。",
+        "他们可以把屋顶带回家。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "visitors 的 tors 读 /təz/，local /ˈləʊkl/ 重音在前，stories 的 sto 读 /stɔː/",
+      "explanation_cn": "问游客能做什么，答句要给出参观的真实活动。A 说了进院子、喝茶、听故事，都是真实体验；B 涂黑墙、C 搬门、D 拿屋顶都是破坏文物的行为。",
+      "answer_cn_hint": "用 They can… 说出走进院子、品茶、听故事这些参观活动。"
+    },
+    {
+      "sentence": "How can we take care of old buildings like tulou?",
+      "sentence_cn": "我们应该怎样爱护像土楼这样的古建筑？",
+      "options": [
+        "We should not write on the walls and keep the rooms clean.",
+        "We should draw pictures on every wall.",
+        "We should light fires inside for fun.",
+        "We should break the old doors to see the wood."
+      ],
+      "options_cn": [
+        "我们不该在墙上写字，还要保持房间干净。",
+        "我们该在每面墙上乱画。",
+        "我们该在屋里点火玩。",
+        "我们该把旧门弄坏看看木头。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "buildings 的 dings 读 /dɪŋz/，write 里 w 不发音，clean 与 clean 押韵记忆",
+      "explanation_cn": "问怎样爱护古建筑，答句要给出保护的做法。A 不在墙上写字、保持干净是正确的爱护；B 乱画、C 点火、D 破坏门都会毁掉古建筑。",
+      "answer_cn_hint": "用 We should not… and… 说不乱写乱画、保持干净的做法。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "round",
+      "phonetic": "/raʊnd/",
+      "meaning": "圆的",
+      "emoji": "⭕",
+      "example_en": "The tulou is round, like a big donut on the grass.",
+      "example_cn": "土楼圆圆的，像草地上一个大甜甜圈。",
+      "hint_cn": "像皮球和月亮一样的形状",
+      "syllables": ["round"]
+    },
+    {
+      "word": "wall",
+      "phonetic": "/wɔːl/",
+      "meaning": "墙壁",
+      "emoji": "🧱",
+      "example_en": "The earth wall of the tulou is very thick.",
+      "example_cn": "土楼的泥土墙壁非常厚。",
+      "hint_cn": "围在房子四周的墙",
+      "syllables": ["wall"]
+    },
+    {
+      "word": "roof",
+      "phonetic": "/ruːf/",
+      "meaning": "屋顶",
+      "emoji": "🏠",
+      "example_en": "Rain drums on the red roof of the tulou.",
+      "example_cn": "雨点敲打着土楼红色的屋顶。",
+      "hint_cn": "房子最顶上挡雨的部分",
+      "syllables": ["roof"]
+    },
+    {
+      "word": "gate",
+      "phonetic": "/ɡeɪt/",
+      "meaning": "大门",
+      "emoji": "🚪",
+      "example_en": "The heavy gate opens for visitors every morning.",
+      "example_cn": "沉重的大门每天早上为游客打开。",
+      "hint_cn": "院子里进出的那一扇大 door",
+      "syllables": ["gate"]
+    },
+    {
+      "word": "together",
+      "phonetic": "/təˈɡeðə/",
+      "meaning": "一起",
+      "emoji": "👨‍👩‍👧‍👦",
+      "example_en": "The whole family eats dinner together in the yard.",
+      "example_cn": "全家人一起在院子里吃晚饭。",
+      "hint_cn": "大家聚在同一处做同一件事",
+      "syllables": ["to", "ge", "ther"]
+    }
+  ],
+  "reading": {
+    "passage": "In the green mountains of Fujian, there are big round earthen buildings called tulou. A tulou looks like a huge circle from the sky, with a strong earth wall all around. The wall can be more than one metre thick, so it keeps the family safe in windy days. One heavy gate opens to the outside, and many rooms stand side by side along the ring. Hundreds of people from one big family live together inside, sharing the same round yard. In 2008, tulou became a world heritage site, and visitors love their special shape.",
+    "passage_cn": "在福建的青山里，有一种叫做土楼的大大的圆形泥土建筑。从天上看，土楼像一个巨大的圆环，四周是结实的土墙。墙可以有一米多厚，所以在刮风的日子里能保护一家人的安全。一扇沉重的大门通向外面，许多房间沿着圆环一个挨一个排开。一大家子几百人一起住在里面，共用同一个圆圆的院子。2008 年，土楼成为世界遗产，游客们都喜爱它们独特的形状。",
+    "questions": [
+      {
+        "question": "What shape is a tulou?",
+        "qtype_cn": "细节定位",
+        "options": ["It is a tall triangle", "It is a huge circle", "It is a long line", "It is a small square"],
+        "answer": 1,
+        "explanation_cn": "细节定位：第二句 a huge circle from the sky 直接给出形状，选 B。A、C、D 都不是土楼的形状。方法：形状题圈出 circle 这个关键词。"
+      },
+      {
+        "question": "How thick can the earth wall be?",
+        "qtype_cn": "数字细节",
+        "options": ["One centimetre", "Ten metres", "More than one metre", "One kilometre"],
+        "answer": 2,
+        "explanation_cn": "数字细节：第三句 more than one metre thick 给出墙厚，选 C。A、B、D 都是数字陷阱。方法：数字题回到第三句圈出 metre。"
+      },
+      {
+        "question": "In 'hundreds of people live together inside', what does 'inside' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["On the top of the roof", "In the middle of the tulou", "Far away from the tulou", "Under the ground"],
+        "answer": 1,
+        "explanation_cn": "词义猜测：几百人一起住在土楼里面，inside 是「在里面」，选 B。A 在屋顶、C 远处、D 地下都不是 inside。方法：与 outside 反着记。"
+      },
+      {
+        "question": "What can we infer about tulou from the last sentence?",
+        "qtype_cn": "推理判断",
+        "options": ["Tulou are not important at all", "Tulou are famous and people around the world like them", "Tulou will all be pulled down", "Only one family in China knows tulou"],
+        "answer": 1,
+        "explanation_cn": "推理判断：土楼成为 world heritage site 世界遗产，游客喜爱它们的形状，可以推出土楼很有名、受全世界喜爱，选 B。A、C 与世界遗产相反；D 与 visitors 喜爱矛盾。方法：world heritage site 是推理的钥匙。"
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "圆的：r____ [填完整单词]",
+      "answer": "round",
+      "explanation_cn": "round 圆的；ou 读 /aʊ/。"
+    },
+    {
+      "question": "墙壁：w___ [填完整单词]",
+      "answer": "wall",
+      "explanation_cn": "wall 墙壁；all 读 /ɔːl/。"
+    },
+    {
+      "question": "屋顶：r___ [填完整单词]",
+      "answer": "roof",
+      "explanation_cn": "roof 屋顶；双写 o 读长音 /uː/，f 发清音。"
+    },
+    {
+      "question": "大门：g___ [填完整单词]",
+      "answer": "gate",
+      "explanation_cn": "gate 大门；a 读长音 /eɪ/，词尾 e 不发音。"
+    }
+  ]
+}

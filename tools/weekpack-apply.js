@@ -418,20 +418,34 @@ function validate(week, meta, allWeeks) {
 /* ---------- 完形逐句译文表（CLOZE_SENTENCE_CN） ---------- */
 function injectClozeCn(src, pairs) {
   if (!pairs.length) return src;
-  let body = '';
-  pairs.forEach(([id, arr]) => {
-    body += '  ' + JSON.stringify(id) + ': ' + JSON.stringify(arr) + ',\n';
-  });
-  const at = src.indexOf('const CLOZE_SENTENCE_CN = {');
+  const body = pairs.map(([id, arr]) => JSON.stringify(id) + ':' + JSON.stringify(arr)).join(',');
+  // 2026-11-30：data.js 可能被家长端脚本重写成紧凑单行格式（{ 后直接跟 "id":[...]），
+  // 老实现假定 { 后必换行，会把首个旧条目的引号吞掉、把行写坏。这里两种格式都兼容。
+  const marker = 'const CLOZE_SENTENCE_CN = {';
+  const at = src.indexOf(marker);
   if (at < 0) throw new Error('找不到 CLOZE_SENTENCE_CN');
-  let head = src.slice(0, at + 'const CLOZE_SENTENCE_CN = {\n'.length);
-  let tail = src.slice(at + 'const CLOZE_SENTENCE_CN = {\n'.length);
+  const after = at + marker.length;
+  if (src[after] !== '\n') {
+    // 紧凑单行格式："id":[...],...
+    let tail = src.slice(after);
+    pairs.forEach(([id]) => {
+      const esc = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      tail = tail.replace(new RegExp('"' + esc + '"\\s*:\\[[^\\]]*\\]\\s*,?'), '');
+    });
+    tail = tail.replace(/^\s+/, '');
+    let prefix = body;
+    if (tail[0] === '"') prefix = body + ',';
+    else if (tail[0] === ',') prefix = body;
+    // tail 以 } 开头 = 空 map，直接放进去
+    return src.slice(0, after) + prefix + tail;
+  }
+  let tail = src.slice(after);
   // 删掉同 id 的旧行（幂等）
   pairs.forEach(([id]) => {
     const re = new RegExp('^  "?' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"?\\s*:[^\\n]*\\n', 'm');
     tail = tail.replace(re, '');
   });
-  return head + body + tail;
+  return marker + '\n  ' + body + ',\n' + tail;
 }
 
 /* ---------- 写回 data.js ---------- */

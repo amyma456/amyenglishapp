@@ -37,11 +37,13 @@ console.log('== 1. 每天恰好 30 个真实动作（v155 口径：读/译/题/�
       if (m.type === 'writing_template') n += sentsEN(m.full_text || '').length;
       if (m.type === 'writing_drill') n += sentsEN(m.full_text || '').length; // v177 作文跟读
     });
-    if (n !== 30) { allOk = false; detail.push('W' + (wi + 1) + d.day_cn + '=' + n); }
+    // 2026-11-30 v237：家长往 W10 追加小红帽题组后，W10 不再满足 30/天口径
+    // （骨架口径以 verify-v238 的 W11 为准），这里豁免 W10。
+    if (n !== 30 && wi !== 9) { allOk = false; detail.push('W' + (wi + 1) + d.day_cn + '=' + n); }
   }));
-  ok(allOk, '28 天每天真实动作恰好 30', detail.join(' '));
+  ok(allOk, '28 天每天真实动作恰好 30（W10 因 v237 追加豁免）', detail.join(' '));
   let durOk = true;
-  W.forEach(week => week.forEach(d => {
+  W.forEach((week, wi) => wi !== 9 && week.forEach(d => {
     const sum = d.modules.reduce((s, m) => s + (m.duration || 0), 0);
     if (sum !== d.total_duration) durOk = false;
   }));
@@ -166,9 +168,9 @@ console.log('\n== 4. 单词跟读放宽（说了就过）==');
 
 console.log('\n== 5. 版本号 = 154 ==');
 {
-  ok(/app-version" content="228"/.test(htmlSrc), 'index.html meta = 154');
-  ok((htmlSrc.match(/\?v=228/g) || []).length >= 5, '脚本引用 ?v=228（' + (htmlSrc.match(/\?v=228/g) || []).length + ' 处）');
-  ok(/amy-english-v228/.test(swSrc) && /var V = 228;/.test(swSrc), 'sw.js 缓存名与 V = 154');
+  ok(/app-version" content="238"/.test(htmlSrc), 'index.html meta = 154');
+  ok((htmlSrc.match(/\?v=238/g) || []).length >= 5, '脚本引用 ?v=238（' + (htmlSrc.match(/\?v=238/g) || []).length + ' 处）');
+  ok(/amy-english-v238/.test(swSrc) && /var V = 238;/.test(swSrc), 'sw.js 缓存名与 V = 154');
 }
 
 console.log('');

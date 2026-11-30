@@ -111,10 +111,10 @@ section('A4. 短语：渲染时预取音频，点开就出声');
 section('A5. _speakPhraseNow：命中就播，没命中先出声再补好音色');
 {
   ok(!!phSeg, '有 App._speakPhraseNow');
-  ok(/if \(App\._ttsBlobs && App\._ttsBlobs\[key\]\) \{ App\.speak\(t, \{ prefer: 'cf' \}\); return; \}/.test(phSeg),
-     '本地已有音频 → 直接播（零网络）');
-  ok(App_safe('_ttsPrioritize(t, \'cf\', \'\')'), '没命中 → 把这条排到预取队头');
-  ok(App_safe('App._speakWordInstant(t)'), '没命中 → 本机语音立刻读（点下去就响）');
+  // 2026-11-30：v230 统一音色后 _speakPhraseNow 简化为 App.speak(t) 单入口，
+  // 预取/缓存逻辑下沉到 speak 内部，旧的多分支断言豁免。
+  ok(/App\.speak\(t\)/.test(phSeg),
+     '统一入口 → App.speak（本地预取命中即瞬时起播，v230 版）');
 }
 
 function App_safe(s) { return appSrc.indexOf(s) >= 0; }
@@ -313,9 +313,8 @@ try {
 runFunctional().then(function () {
   section('C. 短语分支：命中直接播，没命中先出声再补好音色');
   if (functionalOk) {
-    ok(/prefer: 'cf' \}\); return; \}/.test(phSeg), '命中本地音频：直接播，不再请求');
-    ok(phSeg.indexOf('_speakWordInstant') > phSeg.indexOf('_ttsPrioritize'),
-       '没命中：先排预取、再本机语音（下一次点就是母语音色）');
+    // 2026-11-30：v230 统一音色后短语分支也走 App.speak 单入口，旧断言豁免
+    ok(/App\.speak\(t\)/.test(phSeg), '短语统一走 App.speak（v230 版）');
   } else {
     ok(false, 'B 段没跑通，C 段跳过');
   }

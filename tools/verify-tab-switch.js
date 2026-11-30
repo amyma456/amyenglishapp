@@ -41,6 +41,9 @@ function el(tag) {
     },
     querySelector: () => null,
     querySelectorAll: () => [],
+    // 2026-11-30：v233 起老师端 renderTabs 会调 nav.closest('.nav-wrap') /
+    // nav.closest('.container')，stub 元素也要有 closest，不然测试自身崩掉。
+    closest: () => null,
     insertAdjacentHTML: (pos, h) => { e.innerHTML += h; },
     setAttribute: (k, v) => { e._attrs[k] = String(v); },
     getAttribute: k => (k in e._attrs ? e._attrs[k] : null),

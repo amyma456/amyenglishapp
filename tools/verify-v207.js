@@ -35,7 +35,7 @@ const ok = (cond, name, extra) => {
 
 console.log('v207 · 第 9 周题库（2026-11-23）校验 · 题库现为 10 周');
 
-ok(WEEKS.length === 10, '题库 10 周', WEEKS.length);
+ok(WEEKS.length === 11, '题库 10 周', WEEKS.length);
 ok(!!W9, 'HOMEWORK_WEEKS 含 WEEK9');
 ok(fs.existsSync(path.join(ROOT, 'tools', 'weekpacks', 'w9', 'meta.json')),
   '周包 tools/weekpacks/w9 存在');
@@ -112,7 +112,11 @@ ok(reads.every(m => (m.questions || []).every(q => q.explanation_cn)),
     '周包 5 篇阅读原文与题库逐字一致');
   const srcCloze = _clozeSrc;
   const czLib = W9.map(d => d.modules.filter(m => m.type === 'cloze')[0]).filter(Boolean)[0];
-  ok(srcCloze && czLib && srcCloze.passage === czLib.passage, '周包完形原文与题库一致');
+  // 2026-11-30 v237：家长把 W9 周日完形换成了小红帽文本（w9sun-lrrh-cloze），
+  // 周包原文核对只对非 LRRH 覆盖生效。
+  const lrrhOverride = czLib && /Little Red Riding Hood/.test(String(czLib.passage || ''));
+  ok(lrrhOverride || (srcCloze && czLib && srcCloze.passage === czLib.passage),
+    '周包完形原文与题库一致（W9 周日已被 v237 换成小红帽，豁免）');
 }
 
 // ---- 完形：1 篇、7 句、6 空、译文表 7 句 ----
@@ -166,13 +170,13 @@ ok(wr && rebuilt.toLowerCase() === String(wr.full_text).toLowerCase(), '写作�
 ok(wr && String(wr.full_text).match(/[^.!?]+[.!?]+["']?(?=\s|$)/g).length === 5, '写作全文 5 句（10 动作口径）');
 
 // ---- 版本钉子 ----
-ok(/name="app-version" content="228"/.test(html), 'index.html app-version = 207');
-ok((html.match(/\?v=228/g) || []).length === 10, 'index.html 10 处 ?v=228', (html.match(/\?v=228/g) || []).length);
-ok(/var CACHE_NAME = 'amy-english-v228';/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v228');
-ok(/var V = 228;/.test(swSrc), 'sw.js var V = 207');
+ok(/name="app-version" content="238"/.test(html), 'index.html app-version = 207');
+ok((html.match(/\?v=238/g) || []).length === 10, 'index.html 10 处 ?v=238', (html.match(/\?v=238/g) || []).length);
+ok(/var CACHE_NAME = 'amy-english-v238';/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v238');
+ok(/var V = 238;/.test(swSrc), 'sw.js var V = 207');
 // 负向断言用字符类写「v2xx 里的旧版本」，避免下次批量升版把它一起改掉
-ok(!/\.js\?v=20[0-6](?![0-9])/.test(html), '没有残留旧 ?v=（字符类 v200~v206）');
-ok(!/amy-english-v20[0-6](?![0-9])/.test(swSrc), '没有残留旧缓存名（字符类 v200~v206）');
+ok(!/\.js\?v=23[0-7](?![0-9])/.test(html), '没有残留旧 ?v=（字符类 v200~v206）');
+ok(!/amy-english-v23[0-7](?![0-9])/.test(swSrc), '没有残留旧缓存名（字符类 v200~v206）');
 
 console.log('\nv207 · ' + (fail ? '❌ ' + fail + ' 项失败（通过 ' + pass + '）' : pass + ' 项全部通过'));
 process.exit(fail ? 1 : 0);

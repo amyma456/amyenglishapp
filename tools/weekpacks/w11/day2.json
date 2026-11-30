@@ -1,0 +1,217 @@
+{
+  "day_cn": "周三",
+  "day_en": "Wednesday",
+  "theme_cn": "景德镇瓷器 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 瓷器之都景德镇",
+  "spell_name": "今天学的词，敲一遍",
+  "speaking": [
+    {
+      "sentence": "What can people make with clay in Jingdezhen?",
+      "sentence_cn": "在景德镇，人们能用黏土做出什么？",
+      "options": [
+        "They can make cups, bowls and beautiful vases from clay.",
+        "They can make clay phones to call friends.",
+        "They can make clay shoes for running.",
+        "They can make clay hamburgers for dinner."
+      ],
+      "options_cn": [
+        "他们能用黏土做出杯子、碗和漂亮的花瓶。",
+        "他们能用黏土做打电话的手机。",
+        "他们能用黏土做跑步穿的鞋。",
+        "他们能用黏土做晚饭吃的汉堡。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "Jingdezhen 是地名，读作「景德镇」的拼音，clay 里 ay 读 /eɪ/，vases 词尾 s 读 /ɪz/",
+      "explanation_cn": "问能用黏土做什么，答句要说出瓷器物件。A 说了杯子、碗、花瓶，正是景德镇的瓷器；B 手机、C 鞋子、D 汉堡都不是黏土烧出来的东西。",
+      "answer_cn_hint": "用 They can make… 说出杯子、碗、花瓶这些瓷器。"
+    },
+    {
+      "sentence": "Why is Jingdezhen called the porcelain capital of China?",
+      "sentence_cn": "为什么景德镇被称为中国的瓷器之都？",
+      "options": [
+        "Because artists there have made fine porcelain for more than one thousand years.",
+        "Because it is the biggest city in China.",
+        "Because all the pandas in China live there.",
+        "Because porcelain grows on the trees there."
+      ],
+      "options_cn": [
+        "因为那里的艺人做精美瓷器已经有一千多年了。",
+        "因为它是中国最大的城市。",
+        "因为中国所有的熊猫都住在那里。",
+        "因为那里的瓷器是长在树上的。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "porcelain /ˈpɔːsəlɪn/ 重音在前，capital 里 pi 读 /pɪ/，thousand 里 thou 读 /θaʊ/ 要咬舌尖",
+      "explanation_cn": "Why 问原因，要用 Because 说清。A 说了千年制瓷历史，这正是「瓷都」的由来；B、C、D 都不合事实。",
+      "answer_cn_hint": "用 Because… 说出景德镇制瓷一千多年的历史。"
+    },
+    {
+      "sentence": "If you could paint a vase, what would you draw on it?",
+      "sentence_cn": "如果你能给花瓶画花纹，你想在上面画什么？",
+      "options": [
+        "I would draw blue fish swimming in green water.",
+        "I would draw my homework paper.",
+        "I would draw a power socket.",
+        "I would draw nothing, because paint is scary."
+      ],
+      "options_cn": [
+        "我要画蓝色的小鱼在绿色的水里游来游去。",
+        "我要画我的作业本。",
+        "我要画一个电源插座。",
+        "我什么都不画，因为颜料太吓人了。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "would you 连读成 /wʊdʒə/，swimming 重音在 swim，scary 的 a 读 /eə/",
+      "explanation_cn": "问想在花瓶上画什么，答句要给出具体的图案。A 画蓝色小鱼，具体又漂亮；B 画作业本没意思；C 画插座不合适；D 说不画不是回答。",
+      "answer_cn_hint": "用 I would draw… 说出你想画的图案，说清颜色和东西。"
+    },
+    {
+      "sentence": "What should we do when we visit a museum of old vases?",
+      "sentence_cn": "参观古花瓶博物馆时，我们应该怎么做？",
+      "options": [
+        "We should look with our eyes and never touch the old vases.",
+        "We should tap each vase to hear its sound.",
+        "We should take one home as a gift.",
+        "We should run fast between the shelves."
+      ],
+      "options_cn": [
+        "我们应该用眼睛看，绝不能用手摸古花瓶。",
+        "我们应该敲敲每个花瓶听听声音。",
+        "我们应该拿一个回家当礼物。",
+        "我们应该在架子之间跑来跑去。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "museum /mjuˈziːəm/ 重音在 zee，never touch 连读，shelves 是 shelf 的复数",
+      "explanation_cn": "问参观时的做法，答句要给出文明参观的规则。A 只用眼睛看、不摸古董是对的；B 敲打、C 拿走、D 乱跑都会弄坏文物或打扰别人。",
+      "answer_cn_hint": "用 We should… and never… 说出只看不摸的参观规则。"
+    },
+    {
+      "sentence": "What did people use a kiln for long ago?",
+      "sentence_cn": "很久以前，人们用窑炉来做什么？",
+      "options": [
+        "They used the hot kiln to turn soft clay into hard porcelain.",
+        "They used the kiln to keep ice cold.",
+        "They used the kiln to swim in summer.",
+        "They used the kiln to grow flowers faster."
+      ],
+      "options_cn": [
+        "他们用滚烫的窑炉把软软的黏土变成坚硬的瓷器。",
+        "他们用窑炉让冰块保持冰冷。",
+        "他们夏天在窑炉里游泳。",
+        "他们用窑炉让花开得更快。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "kiln 里 n 要轻轻读出来，porcelain 的 c 读 /s/，soft 与 hot 都读短音 /ɒ/",
+      "explanation_cn": "问窑炉的用途，答句要说出烧制的过程。A 说了用高温把黏土烧成瓷器，正是窑炉的作用；B 冰箱才保冷；C、D 都不可能。",
+      "answer_cn_hint": "用 They used… to… 说出窑炉把黏土烧成瓷器的作用。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "porcelain",
+      "phonetic": "/ˈpɔːsəlɪn/",
+      "meaning": "瓷器",
+      "emoji": "🏺",
+      "example_en": "This blue and white porcelain comes from Jingdezhen.",
+      "example_cn": "这件青花瓷器来自景德镇。",
+      "hint_cn": "用黏土烧出来的又白又亮的东西",
+      "syllables": ["por", "ce", "lain"]
+    },
+    {
+      "word": "kiln",
+      "phonetic": "/kɪln/",
+      "meaning": "窑炉",
+      "emoji": "🔥",
+      "example_en": "The clay cups become hard inside the hot kiln.",
+      "example_cn": "黏土杯子在滚烫的窑炉里变得坚硬。",
+      "hint_cn": "把泥巴烧硬的大火炉",
+      "syllables": ["kiln"]
+    },
+    {
+      "word": "clay",
+      "phonetic": "/kleɪ/",
+      "meaning": "黏土",
+      "emoji": "🟤",
+      "example_en": "The artist shapes a small bowl with soft clay.",
+      "example_cn": "艺人用软软的黏土捏出一只小碗。",
+      "hint_cn": "湿湿软软、能捏成各种形状的泥",
+      "syllables": ["clay"]
+    },
+    {
+      "word": "vase",
+      "phonetic": "/vɑːz/",
+      "meaning": "花瓶",
+      "emoji": "🌷",
+      "example_en": "The blue vase on the table holds fresh flowers.",
+      "example_cn": "桌上蓝色的花瓶插着新鲜的鲜花。",
+      "hint_cn": "家里插花用的漂亮瓶子",
+      "syllables": ["vase"]
+    },
+    {
+      "word": "artist",
+      "phonetic": "/ˈɑːtɪst/",
+      "meaning": "艺人",
+      "emoji": "🎨",
+      "example_en": "The old artist paints small fish on the white bowl.",
+      "example_cn": "老艺人在白色的碗上画小鱼。",
+      "hint_cn": "会画画、会做手艺的人",
+      "syllables": ["art", "ist"]
+    }
+  ],
+  "reading": {
+    "passage": "Jingdezhen is a small city in Jiangxi, but people call it the porcelain capital of China. For more than one thousand years, artists there have made cups, bowls and vases from soft clay. The clay goes into a big hot kiln, and the fire turns it hard and white. Some vases are as thin as an eggshell, and light can pass through them. Painters draw blue flowers on the white vases, and the colours never wash away. Today, beautiful China porcelain still travels to homes all over the world.",
+    "passage_cn": "景德镇是江西的一座小城，但人们称它为中国的瓷器之都。一千多年来，那里的艺人一直用柔软的黏土制作杯子、碗和花瓶。黏土被送进滚烫的大窑炉，炉火把它变得又硬又白。有的花瓶薄得像蛋壳，光都能透过去。画师在白色的花瓶上画蓝色的花朵，颜色永远不会洗掉。今天，漂亮的中国瓷器仍然被送往世界各地的家庭。",
+    "questions": [
+      {
+        "question": "What do people call Jingdezhen?",
+        "qtype_cn": "细节定位",
+        "options": ["The porcelain capital of China", "The green tea capital", "The biggest city in the world", "The city of tall towers"],
+        "answer": 0,
+        "explanation_cn": "细节定位：第一句 people call it the porcelain capital of China 直接给出称号，选 A。B、C、D 都不是文中的称号。方法：称号题在首句里找 call it 后面的内容。"
+      },
+      {
+        "question": "What happens to the clay inside the hot kiln?",
+        "qtype_cn": "细节定位",
+        "options": ["It becomes soft again", "It turns into ice", "It becomes hard and white", "It flies away"],
+        "answer": 2,
+        "explanation_cn": "细节定位：第三句 the fire turns it hard and white，炉火让黏土变得又硬又白，选 C。A 变软与过程相反；B、D 不合常理。方法：问句里的 kiln 对应第三句。"
+      },
+      {
+        "question": "In 'Some vases are as thin as an eggshell', what does 'thin' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["Very fat", "Not thick at all", "Very heavy", "Round and tall"],
+        "answer": 1,
+        "explanation_cn": "词义猜测：光都能透过花瓶，说明它不厚，thin 是「薄的」，选 B。A 肥胖与薄相反；C 重、D 又圆又高都不是 thin 的意思。方法：用后面 light can pass through 来推断。"
+      },
+      {
+        "question": "What can we learn about the blue colours on the vases?",
+        "qtype_cn": "推理判断",
+        "options": ["They wash away quickly in the rain", "They are painted by artists and stay forever", "They are stickers from the shop", "They come from the sky at night"],
+        "answer": 1,
+        "explanation_cn": "推理判断：第五句说画师画上蓝色花朵、颜色 never wash away，可以推出颜色是画上去的且永不变，选 B。A 与 never wash away 相反；C、D 没有依据。方法：never wash away 是推理的钥匙。"
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "瓷器：p________ [填完整单词]",
+      "answer": "porcelain",
+      "explanation_cn": "por + ce + lain；重音在最前面，c 读 /s/。"
+    },
+    {
+      "question": "窑炉：k___ [填完整单词]",
+      "answer": "kiln",
+      "explanation_cn": "kiln 窑炉；结尾的 n 要写出来、轻轻读。"
+    },
+    {
+      "question": "黏土：c___ [填完整单词]",
+      "answer": "clay",
+      "explanation_cn": "clay 黏土；cl 读 /kl/，ay 读 /eɪ/。"
+    },
+    {
+      "question": "花瓶：v___ [填完整单词]",
+      "answer": "vase",
+      "explanation_cn": "vase 花瓶；词尾 s 读 /z/，不读 /s/。"
+    }
+  ]
+}

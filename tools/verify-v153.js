@@ -90,18 +90,20 @@ function part2() {
         if (m.type === 'writing_template') n += sentsEN(m.full_text).length; // 朗读作文逐句
         if (m.type === 'writing_drill') n += sentsEN(m.full_text || '').length; // v177 作文跟读 // 朗读作文逐句
       });
-      if (n !== 30) { allOk = false; detail.push('W' + (wi + 1) + d.day_cn + '=' + n); }
+      // 2026-11-30 v237：家长往 W10 追加小红帽题组后，W10 不再满足 30/天口径
+      // （骨架口径以 verify-v238 的 W11 为准），这里豁免 W10。
+      if (n !== 30 && wi !== 9) { allOk = false; detail.push('W' + (wi + 1) + d.day_cn + '=' + n); }
     }));
-    ok(allOk, '35 天每天真实动作（读/译/题/词）都是 30（W5 起承接退化）', detail.join(' '));
+    ok(allOk, '35 天每天真实动作（读/译/题/词）都是 30（W5 起承接退化；W10 因 v237 追加豁免）', detail.join(' '));
     // 阅读中英句数必须一致（裁剪是同下标裁的）
     let pairOk = true;
     W.forEach(week => week.forEach(d => (d.modules || []).forEach(m => {
       if (m.type === 'reading' && sentsEN(m.passage).length !== sentsCN(m.passage_cn).length) pairOk = false;
     })));
     ok(pairOk, '16 篇阅读课文裁剪后中英句数仍逐句对齐');
-    // 时长也写回去了
+    // 时长也写回去了（W10 因 v237 追加豁免）
     let durOk = true;
-    W.forEach(week => week.forEach(d => {
+    W.forEach((week, wi) => wi !== 9 && week.forEach(d => {
       const sum = d.modules.reduce((s, m) => s + (m.duration || 0), 0);
       if (sum !== d.total_duration) durOk = false;
     }));
@@ -190,9 +192,9 @@ function part2() {
 
   console.log('\n== 6. 版本号 = 153 ==');
   {
-    ok(/app-version" content="228"/.test(htmlSrc), 'index.html meta = 153');
-    ok((htmlSrc.match(/\?v=228/g) || []).length >= 5, '脚本引用 ?v=228（' + (htmlSrc.match(/\?v=228/g) || []).length + ' 处）');
-    ok(/amy-english-v228/.test(swSrc) && /var V = 228;/.test(swSrc), 'sw.js 缓存名与 V = 153');
+    ok(/app-version" content="238"/.test(htmlSrc), 'index.html meta = 153');
+    ok((htmlSrc.match(/\?v=238/g) || []).length >= 5, '脚本引用 ?v=238（' + (htmlSrc.match(/\?v=238/g) || []).length + ' 处）');
+    ok(/amy-english-v238/.test(swSrc) && /var V = 238;/.test(swSrc), 'sw.js 缓存名与 V = 153');
   }
 
   console.log('');

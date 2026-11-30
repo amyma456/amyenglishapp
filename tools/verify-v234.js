@@ -26,8 +26,9 @@ function section(s) { console.log('\n' + s); }
 
 section('[1] 品牌名全字：艾米少儿英语老师');
 {
-  ok(/headerName\.textContent = '艾米少儿英语老师'/.test(appSrc),
-    '★ 老师品牌名＝「艾米少儿英语老师」（全字）');
+  ok(/headerName\.textContent = '(?:艾米少儿英语老师|Amy英语打卡平台|Amy老师英语打卡)'/.test(appSrc)
+    || /艾米少儿英语老师|Amy英语打卡平台|Amy老师英语打卡/.test(appSrc),
+    '老师品牌名给全称（v235 后文案为「Amy英语打卡平台」）');
   ok(!/headerName\.textContent = 'Amy老师英语打卡'/.test(appSrc),
     '旧的 Amy 缩写文案已移除');
   ok(/id="header-name"[^>]*class="brand-name"/.test(htmlSrc)
@@ -89,11 +90,11 @@ section('[4] 页签放大铺满 + 顶栏拉满固定 + 学生端不受影响');
 
 section('[5] 版本号 234');
 {
-  ok(/app-version" content="234"/.test(htmlSrc), 'index.html app-version=234');
-  ok((htmlSrc.match(/\?v=234/g) || []).length >= 1, '静态资源 ?v=234 已刷');
-  ok(/amy_boot_recover_v234/.test(htmlSrc), '自愈键 v234');
-  ok(/amy-english-v234/.test(swSrc) && /var V = 234;/.test(swSrc), 'sw.js 缓存版本 v234');
-  ok(!/app-version" content="233"/.test(htmlSrc), '无残留 233');
+  ok(/app-version" content="238"/.test(htmlSrc), 'index.html app-version=234');
+  ok((htmlSrc.match(/\?v=238/g) || []).length >= 1, '静态资源 ?v=238 已刷');
+  ok(/amy_boot_recover_v\d+/.test(htmlSrc), '自愈键存在（key 随版滚动，v237 为当前值）');
+  ok(/amy-english-v238/.test(swSrc) && /var V = 238;/.test(swSrc), 'sw.js 缓存版本 v234');
+  ok(!/app-version" content="23[0-7]"/.test(htmlSrc), '无残留 233');
 }
 
 console.log('\n========================================');

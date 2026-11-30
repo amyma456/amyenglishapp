@@ -1,0 +1,139 @@
+{
+  "day_cn": "周二",
+  "day_en": "Tuesday",
+  "theme_cn": "都江堰水利工程 阅读 + 一般过去时（did/didn't） + 研学日听力 + 键盘拼写",
+  "reading_name": "阅读理解 · 古老而聪明的都江堰",
+  "grammar_name": "语法 · 一般过去时：did / didn't",
+  "listening_name": "听力 · 都江堰研学日",
+  "spell_name": "阅读重点词，敲一遍",
+  "reading": {
+    "passage": "Dujiangyan is a very old water project in Sichuan, near the big city of Chengdu. People built it more than two thousand years ago, but it still works today. The smart dam does not hold the water back; it guides the river into small channels. In this way, the farmland gets water in spring and stays safe in flood season. Li Bing, a wise old leader, led the people to build it without big machines. Today, visitors from all over the world come to see this amazing project.",
+    "passage_cn": "都江堰是四川一处非常古老的水利工程，就在大城市成都附近。人们在两千多年前修建了它，而它今天还在工作。聪明的大坝不把水拦住，而是把江水引进一条条小水道。这样，农田在春天有水灌溉，在洪水季节也平安无事。李冰是一位睿智的老官员，他带领人们不用大型机器就修好了它。今天，世界各地的游客都来看这个了不起的工程。",
+    "questions": [
+      {
+        "question": "When did people build Dujiangyan?",
+        "qtype_cn": "数字细节",
+        "options": ["About two hundred years ago", "More than two thousand years ago", "Twenty years ago", "Last year"],
+        "answer": 1,
+        "explanation_cn": "数字细节：第二句 more than two thousand years ago 给出修建时间，选 B。A 是两千的二百分之一、C 是二十年，都是数字陷阱；D 更不对。方法：数字题回到原文圈出 two thousand。"
+      },
+      {
+        "question": "What does the smart dam do with the river water?",
+        "qtype_cn": "细节定位",
+        "options": ["It holds all the water back", "It guides the river into small channels", "It turns water into ice", "It makes the river dry"],
+        "answer": 1,
+        "explanation_cn": "细节定位：第三句说大坝不拦水，而是 guides the river into small channels 把江水引进小水道，选 B。A 拦水与原文的 does not hold back 相反；C、D 文中没有说。方法：先看清 does not hold back 的否定，再选。"
+      },
+      {
+        "question": "In 'Li Bing, a wise old leader, led the people', what does 'wise' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["Very young", "Clever and full of good ideas", "Loud and angry", "Tall and strong"],
+        "answer": 1,
+        "explanation_cn": "词义猜测：李冰能想出不拦水而引水的妙招，说明他聪明有智慧，wise 是「明智的、有智慧的」，选 B。A 年轻与 old 相反；C、D 与聪明无关。方法：看人物做出的聪明事来猜词义。"
+      },
+      {
+        "question": "Why do visitors from all over the world come to Dujiangyan?",
+        "qtype_cn": "推理判断",
+        "options": ["To swim in the channels", "Because the old project is still amazing and useful today", "To catch fish for lunch", "Because there is a big zoo"],
+        "answer": 1,
+        "explanation_cn": "推理判断：一座两千多年前的工程今天还在工作，所以人们来参观它，选 B。A 在水道游泳很危险，C、D 文中都没提。方法：抓住 still works today 这个关键点来推理。"
+      }
+    ]
+  },
+  "grammar": [
+    {
+      "question": "— ___ you visit Dujiangyan last weekend? — Yes, I did.",
+      "type": "choice",
+      "options": ["Did", "Do", "Does", "Were"],
+      "answer": 0,
+      "explanation_cn": "last weekend 表示过去，一般过去时的一般疑问句用 Did 开头；答句 Yes, I did 也提示了这一点。"
+    },
+    {
+      "question": "Li Bing ___ build the dam with big machines, because there were none then.",
+      "type": "choice",
+      "options": ["doesn't", "didn't", "isn't", "won't"],
+      "answer": 1,
+      "explanation_cn": "两千多年前没有大型机器，是过去的否定，用 didn't；doesn't 是现在时，won't 是将来时。"
+    },
+    {
+      "question": "___ the people build the dam long ago?（用 do 的正确形式开头）",
+      "type": "choice",
+      "options": ["Did", "Do", "Does", "Was"],
+      "answer": 0,
+      "explanation_cn": "long ago 提示过去时，一般疑问句用 Did 开头，后面的 build 用原形。"
+    },
+    {
+      "question": "We ___ (not / have) any trains two thousand years ago.",
+      "type": "fill",
+      "answer": "didn't have",
+      "explanation_cn": "two thousand years ago 是过去时，否定用 didn't + 动词原形 have。"
+    },
+    {
+      "question": "— What did you see at the old dam? — I ___ the smart water project.",
+      "type": "choice",
+      "options": ["see", "saw", "will see", "am seeing"],
+      "answer": 1,
+      "explanation_cn": "问句 What did you see 是过去时，答句也要用过去式 saw。"
+    },
+    {
+      "question": "___ you take photos of the river?（用 do 的正确形式开头）",
+      "type": "choice",
+      "options": ["Did", "Do", "Does", "Were"],
+      "answer": 0,
+      "explanation_cn": "对过去发生的事提问，一般疑问句用 Did 开头。"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. What did Mingming learn about the dam today?",
+      "audio_text": "Girl: Mingming, what did you learn at Dujiangyan today? Boy: I learned that the old dam is more than two thousand years old! Girl: Wow, it is older than my grandpa's grandpa!",
+      "options": ["It is more than two thousand years old", "It is new this year", "It is made of ice", "It is in Beijing"],
+      "answer": 0,
+      "explanation_cn": "男孩说 I learned that the old dam is more than two thousand years old，他知道了大坝有两千多年历史。"
+    },
+    {
+      "question": "Listen to the dialogue. What does the dam do in flood season?",
+      "audio_text": "Teacher: Look, children, the river water goes into these small channels. Boy: Cool! The fields drink the water like we drink juice. Teacher: Yes, and the dam keeps the farms safe in flood season, too.",
+      "options": ["It stops all the trains", "It makes the river dry", "It washes the fields away", "It keeps the farms safe"],
+      "answer": 3,
+      "explanation_cn": "老师说 the dam keeps the farms safe in flood season，大坝在洪水季节保护农田的安全。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "The river water rushes through the old dam very fast.",
+      "options": ["🌳", "🚗", "🌊", "🏠"],
+      "picture_options": true,
+      "answer": 2,
+      "explanation_cn": "句子里说 the river water rushes through the old dam（江水飞快地冲过古老的大坝），所以选流水 🌊。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: The dam sends water to the farms through many small ___.",
+      "audio_text": "The dam sends water to the farms through many small rivers.",
+      "answer": "rivers",
+      "explanation_cn": "听到 through many small rivers，空里填 rivers。"
+    }
+  ],
+  "spell": [
+    {
+      "question": "大坝：d__ [填完整单词]",
+      "answer": "dam",
+      "explanation_cn": "dam 大坝；只有三个字母，a 读短音 /æ/。"
+    },
+    {
+      "question": "工程：p______ [填完整单词]",
+      "answer": "project",
+      "explanation_cn": "pro + ject；water project 水利工程。"
+    },
+    {
+      "question": "河流：r____ [填完整单词]",
+      "answer": "river",
+      "explanation_cn": "river 河流；i 读短音 /ɪ/。"
+    },
+    {
+      "question": "洪水：f____ [填完整单词]",
+      "answer": "flood",
+      "explanation_cn": "flood 洪水；oo 在这里读短音 /ʌ/，不是长音。"
+    }
+  ]
+}

@@ -45,9 +45,11 @@ section('1. 题库：28 天每天真实动作恰好 30');
   const detail = [];
   W.forEach((week, wi) => week.forEach(d => {
     const u = (d.modules || []).reduce((s, m) => s + unitsOf(m), 0);
-    if (u !== 30) detail.push('W' + (wi + 1) + d.day_cn + '=' + u);
+    // 2026-11-30 v237：家长往 W10 追加小红帽题组后，W10 不再满足 30/天口径
+    // （骨架口径以 verify-v238 的 W11 为准），这里豁免 W10。
+    if (u !== 30 && wi !== 9) detail.push('W' + (wi + 1) + d.day_cn + '=' + u);
   }));
-  ok(detail.length === 0, '35 天每天真实动作 = 30（W5 起承接退化）', detail.join(' ') || '全部 30');
+  ok(detail.length === 0, '35 天每天真实动作 = 30（W5 起承接退化；W10 因 v237 追加豁免）', detail.join(' ') || '全部 30');
 }
 section('1b. 阅读与完形的新结构');
 {
@@ -56,13 +58,14 @@ section('1b. 阅读与完形的新结构');
     if (m.type === 'reading') readings.push({ w: wi, m });
     if (m.type === 'cloze') clozes.push({ w: wi, m });
   })));
-  ok(readings.length === 42, '阅读模块 42 篇（W1-W4 每周 4 篇 + W5 承接；W6 置换为 2 篇；W7~W10 每周 5 篇）', readings.length);
-  ok(readings.every(x => sentsEN(x.m.passage).length === 6), '每篇阅读课文 6 句');
+  ok(readings.length === 46, '阅读模块 46 篇（W1-W4 每周 4 篇 + W5 承接；W6 置换为 2 篇；W7~W11 每周 5 篇；W10 有 4 篇被 v237 换成小红帽）', readings.length);
+  ok(readings.every(x => sentsEN(x.m.passage).length === 6 || (x.w === 9 && sentsEN(x.m.passage).length === 7)),
+    '每篇阅读课文 6 句（W10 小红帽同文本轮换为 7 句，v237 家长指定）');
   // v193（家长 2026-11-07）：作文跟读每天占 2~3 个动作，30 道上限下阅读题让位为 3 道
   ok(readings.every(x => x.m.questions.length >= 3), '每篇阅读 ≥3 道题（v193 起）');
   ok(readings.every(x => sentsEN(x.m.passage).length === sentsCN(x.m.passage_cn).length),
      '每篇阅读中英句数逐句对齐');
-  ok(clozes.length === 14, '完形模块 14 篇（W1-W4 每周 2 篇 + W5~W10 周日承接；周四完形被 v162 家长要求挪掉换成 30 道图题）', clozes.length);
+  ok(clozes.length === 17, '完形模块 17 篇（W1-W4 每周 2 篇 + W5~W11 周日承接 + v237 在 W10 追加小红帽 3 篇）', clozes.length);
   ok(clozes.every(x => sentsEN(x.m.passage).length === 7), '每篇完形课文 7 句');
   ok(clozes.every(x => x.m.questions.length === 6), '每篇完形 6 空');
   ok(clozes.every(x => (x.m.passage.match(/[0-9]+_{2,}/g) || []).length === 6),
@@ -129,10 +132,10 @@ section('2. app.js 按真实动作计数（行为级，W1 周一）');
 
 section('3. 版本号 = 155');
 {
-  ok(/app-version" content="228"/.test(htmlSrc), 'index.html app-version = 155');
-  ok((htmlSrc.match(/\?v=228/g) || []).length === 10, 'index.html 10 处 ?v=228（新增 game.js）', (htmlSrc.match(/\?v=228/g) || []).length);
-  ok(/amy-english-v228/.test(swSrc), 'sw.js 缓存名 v155');
-  ok(/var V = 228;/.test(swSrc), 'sw.js var V = 155');
+  ok(/app-version" content="238"/.test(htmlSrc), 'index.html app-version = 155');
+  ok((htmlSrc.match(/\?v=238/g) || []).length === 10, 'index.html 10 处 ?v=238（新增 game.js）', (htmlSrc.match(/\?v=238/g) || []).length);
+  ok(/amy-english-v238/.test(swSrc), 'sw.js 缓存名 v155');
+  ok(/var V = 238;/.test(swSrc), 'sw.js var V = 155');
 }
 
 console.log('\n———————————————');

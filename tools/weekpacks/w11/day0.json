@@ -1,0 +1,217 @@
+{
+  "day_cn": "周一",
+  "day_en": "Monday",
+  "theme_cn": "川藏铁路 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 高原上的天路",
+  "spell_name": "今天学的词，敲一遍",
+  "speaking": [
+    {
+      "sentence": "What do you want to see on the Sichuan-Tibet Railway?",
+      "sentence_cn": "坐上川藏铁路，你最想看什么？",
+      "options": [
+        "I want to see the snowy mountains and blue lakes from the train window.",
+        "I want to do my homework under the seat.",
+        "I want to sleep in the luggage rack.",
+        "I want to play football on the train roof."
+      ],
+      "options_cn": [
+        "我想从车窗看雪山和蓝色的湖泊。",
+        "我想在座位下面写作业。",
+        "我想睡在行李架上。",
+        "我想在车顶上踢足球。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "Sichuan-Tibet 里 Tibet 重音在后，mountains 的 tains 读 /tənz/ 轻轻带过，window 里 win 读 /wɪn/",
+      "explanation_cn": "问想在铁路上看到什么，答句要说出车窗外的风景。A 说了雪山和湖泊，正是高原上的景色；B 写作业、C 睡行李架、D 在车顶踢球都不安全也不合理。",
+      "answer_cn_hint": "用 I want to see… 说出想看的风景，比如雪山、湖泊。"
+    },
+    {
+      "sentence": "Why do the trains need strong engines on the plateau?",
+      "sentence_cn": "在高原上，火车为什么需要强劲的发动机？",
+      "options": [
+        "Because the railway climbs up high mountains, so the train needs big power to go up.",
+        "Because engines can cook lunch for the passengers.",
+        "Because strong engines make the mountains taller.",
+        "Because engines help the driver watch cartoons."
+      ],
+      "options_cn": [
+        "因为铁路要爬上高山，火车需要很大的动力才能上去。",
+        "因为发动机会给乘客做午饭。",
+        "因为强劲的发动机会让山变高。",
+        "因为发动机帮司机看动画片。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "engines 的 g 读 /dʒ/，plateau /ˈplætəʊ/ 是法语来的词，climbs 里 b 不发音",
+      "explanation_cn": "Why 问原因，要用 Because 说清楚。A 说了铁路爬高山、需要大动力，正是真实原因；B、C、D 都不合常理。",
+      "answer_cn_hint": "用 Because… 说出火车爬坡需要大动力的原因。"
+    },
+    {
+      "sentence": "How can we be a good passenger on the train?",
+      "sentence_cn": "在火车上怎样做一名好乘客？",
+      "options": [
+        "We should keep our voices down and put the rubbish into the bag.",
+        "We should run and shout in the carriage.",
+        "We should press all the buttons to see what happens.",
+        "We should open the window and throw snacks out."
+      ],
+      "options_cn": [
+        "我们应该轻声说话，把垃圾装进袋子里。",
+        "我们应该在车厢里跑来跑去大声喊叫。",
+        "我们应该把所有按钮都按一遍看看会怎样。",
+        "我们应该打开窗户把零食扔出去。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "passenger /ˈpæsɪndʒə/ 重音在前，voices 的 oi 读 /ɔɪ/，rubbish 的 u 读短音 /ʌ/",
+      "explanation_cn": "问怎样做好乘客，答句要给出文明的做法。A 轻声说话、收好垃圾是好乘客；B 大喊大叫、C 乱按按钮、D 向窗外扔垃圾都是不文明也不安全的行为。",
+      "answer_cn_hint": "用 We should… 说出轻声说话、收好垃圾这样的文明做法。"
+    },
+    {
+      "sentence": "A yak is walking on the grass near the railway. What do you want to say to it?",
+      "sentence_cn": "一头牦牛正在铁路边的草地上散步，你想对它说什么？",
+      "options": [
+        "Hello, yak! Please stay away from the railway, it is dangerous.",
+        "Yak, come and race with the train!",
+        "Yak, do you want to ride in first class?",
+        "Yak, please pull the train with your horns."
+      ],
+      "options_cn": [
+        "你好，牦牛！请离铁路远一点，那里很危险。",
+        "牦牛，来和火车赛跑吧！",
+        "牦牛，你想坐一等座吗？",
+        "牦牛，请用你的角拉火车。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "yak 读短促的 /jæk/，railway 重音在 rail，dangerous /ˈdeɪndʒərəs/ 的 ge 读 /dʒ/",
+      "explanation_cn": "对动物说话要有安全和关心的意识。A 提醒牦牛远离危险的铁路，是有爱心的说法；B 让它赛跑、C 问它坐不坐一等座、D 让它拉火车，都不现实也不安全。",
+      "answer_cn_hint": "友好地打招呼，再提醒它离危险的铁路远一点。"
+    },
+    {
+      "sentence": "When the railway opens, how will it help the people on the plateau?",
+      "sentence_cn": "铁路开通以后，会给高原上的人们带来什么帮助？",
+      "options": [
+        "More visitors will come, and children can travel to big cities more easily.",
+        "The plateau will move closer to Chengdu.",
+        "Yaks will learn to sell tickets.",
+        "The mountains will become flat roads."
+      ],
+      "options_cn": [
+        "会有更多游客来，孩子们去大城市也更方便了。",
+        "高原会自己搬到成都旁边。",
+        "牦牛会学会卖车票。",
+        "大山会变成平坦的马路。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "visitors 的 tors 读 /təz/，easily 里 ea 读 /iː/，plateau 结尾 eau 读 /əʊ/",
+      "explanation_cn": "问铁路带来的帮助，答句要说到真实的方便之处。A 说了游客变多、出行更方便，是真实的帮助；B、C、D 都是天方夜谭。",
+      "answer_cn_hint": "用 More… and… 说出游客变多、出行更方便这两条帮助。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "plateau",
+      "phonetic": "/ˈplætəʊ/",
+      "meaning": "高原",
+      "emoji": "🏔️",
+      "example_en": "The new railway runs across the wide plateau.",
+      "example_cn": "新的铁路穿过宽广的高原。",
+      "hint_cn": "又高又平的大片山地，上面能跑火车",
+      "syllables": ["plat", "eau"]
+    },
+    {
+      "word": "yak",
+      "phonetic": "/jæk/",
+      "meaning": "牦牛",
+      "emoji": "🐂",
+      "example_en": "A black yak walks slowly on the grass.",
+      "example_cn": "一头黑色的牦牛在草地上慢慢地走。",
+      "hint_cn": "住在高原上、长着长毛的大牛",
+      "syllables": ["yak"]
+    },
+    {
+      "word": "station",
+      "phonetic": "/ˈsteɪʃn/",
+      "meaning": "车站",
+      "emoji": "🚉",
+      "example_en": "The train stops at a small station on the mountain.",
+      "example_cn": "火车停在小山上的一座车站。",
+      "hint_cn": "火车停下来上下客的地方",
+      "syllables": ["sta", "tion"]
+    },
+    {
+      "word": "engine",
+      "phonetic": "/ˈendʒɪn/",
+      "meaning": "发动机",
+      "emoji": "🚂",
+      "example_en": "The new engine gives the train strong power.",
+      "example_cn": "新的发动机给火车强劲的动力。",
+      "hint_cn": "让火车、汽车动起来的机器心脏",
+      "syllables": ["en", "gine"]
+    },
+    {
+      "word": "view",
+      "phonetic": "/vjuː/",
+      "meaning": "风景",
+      "emoji": "🪟",
+      "example_en": "From the train window, we enjoy a beautiful view of the lake.",
+      "example_cn": "从车窗望去，我们欣赏到湖泊的美丽风景。",
+      "hint_cn": "从某个地方看出去的景色",
+      "syllables": ["view"]
+    }
+  ],
+  "reading": {
+    "passage": "The Sichuan-Tibet Railway is a new great road on the high plateau. It will climb from Chengdu to Lhasa, going up more than three thousand metres. Building it is very hard, because the line must cross big snow mountains and deep valleys. The trains will have strong engines, so they can climb like a brave yak. On the way, passengers can see blue lakes, white peaks and green grass. When the railway opens, more children can visit the beautiful plateau by train.",
+    "passage_cn": "川藏铁路是高原上一条新的伟大道路。它将从成都爬升到拉萨，一路升高三千多米。修建它非常困难，因为线路要翻越大雪山和深谷。火车将装上强劲的发动机，所以能像勇敢的牦牛一样往上爬。一路上，乘客可以看到蓝色的湖泊、白色的雪峰和绿色的草地。铁路开通以后，更多小朋友可以坐火车去看美丽的高原。",
+    "questions": [
+      {
+        "question": "Where will the railway climb up to?",
+        "qtype_cn": "细节定位",
+        "options": ["From Chengdu to Lhasa", "From Beijing to Shanghai", "From Chengdu to the sea", "From Lhasa to a desert"],
+        "answer": 0,
+        "explanation_cn": "细节定位：第二句 It will climb from Chengdu to Lhasa 直接给出线路，选 A。B、C、D 都不是文中的走向。方法：路线题在第二句里找两个地名。"
+      },
+      {
+        "question": "Why is building the railway very hard?",
+        "qtype_cn": "细节定位",
+        "options": ["Because workers are too lazy", "Because the line must cross snow mountains and deep valleys", "Because there is no food on the plateau", "Because the trains are too small"],
+        "answer": 1,
+        "explanation_cn": "细节定位：第三句说线路要翻越大雪山和深谷，所以修建很难，选 B。A 说工人懒惰，与原文无关；C、D 文中没有说。方法：because 后面就是原因，圈出 mountains 和 valleys。"
+      },
+      {
+        "question": "In 'they can climb like a brave yak', what does 'brave' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["Afraid of everything", "Not afraid of hard things", "Very tall", "Very old"],
+        "answer": 1,
+        "explanation_cn": "词义猜测：火车要像牦牛一样爬上高山，说明牦牛不怕困难，brave 是「勇敢的」，选 B。A 什么都不怕的反面——胆小，与 climb 相反；C、D 与勇气无关。方法：跟着动词 climb 猜出 brave 的意思。"
+      },
+      {
+        "question": "Which is the best title for this passage?",
+        "qtype_cn": "标题选择",
+        "options": ["A Lazy Day in Chengdu", "How to Feed a Yak", "The Sichuan-Tibet Railway: A Great Road on the Plateau", "My Trip to the Sea"],
+        "answer": 2,
+        "explanation_cn": "标题选择：全文从头到尾都在讲川藏铁路这条高原天路，标题要罩住全文，选 C。A、B、D 只碰到边角。方法：标题必须概括整篇文章的意思。"
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "高原：p______ [填完整单词]",
+      "answer": "plateau",
+      "explanation_cn": "plat + eau；法语来的词，结尾 eau 读 /əʊ/。"
+    },
+    {
+      "question": "牦牛：y__ [填完整单词]",
+      "answer": "yak",
+      "explanation_cn": "yak 牦牛；y 开头读 /j/，又短又好记。"
+    },
+    {
+      "question": "车站：s______ [填完整单词]",
+      "answer": "station",
+      "explanation_cn": "sta + tion；tion 在词尾读 /ʃn/。"
+    },
+    {
+      "question": "发动机：e_____ [填完整单词]",
+      "answer": "engine",
+      "explanation_cn": "en + gine；g 在这里读 /dʒ/，不是 /g/。"
+    }
+  ]
+}
