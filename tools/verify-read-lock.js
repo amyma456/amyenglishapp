@@ -27,9 +27,15 @@ console.log('=== v241 朗读门控保险（没读不能下一题）===\n');
 console.log('--- 1. 持久化读写链路 ---');
 ok(/_READ_KEY:\s*'amy-read-v1'/.test(src), '独立持久化 key');
 ok(/_saveReadPass\(dayIdx, mi, qi\)/.test(src), '跟读通过时落盘的函数存在');
-const setHoldBlock = src.slice(src.indexOf("this._spPassed[dayIdx + '-' + mi + '-' + qi] = hasScore"),
-  src.indexOf("this._spPassed[dayIdx + '-' + mi + '-' + qi] = hasScore") + 400);
-ok(/_saveReadPass\(dayIdx, mi, qi\)/.test(setHoldBlock), '★ 跟读通过(_setHoldReadUI)同步落盘');
+// v243：口语通过分支改为统一走 _markReadPass（内存 + 落盘一次做完），
+// 不再把 _spPassed 赋值和 _saveReadPass 摊在 _spReadUI 里。断言跟着升级：
+// 既认老写法，也认新的统一 helper。
+const markBlock = src.slice(src.indexOf('_markReadPass(dayIdx, mi, qi, score)'),
+  src.indexOf('_markReadPass(dayIdx, mi, qi, score)') + 400);
+ok(/_saveReadPass\(dayIdx, mi, qi\)/.test(markBlock)
+   || /_saveReadPass\(dayIdx, mi, qi\)/.test(src.slice(src.indexOf("this._spPassed[dayIdx + '-' + mi + '-' + qi] = hasScore"),
+        src.indexOf("this._spPassed[dayIdx + '-' + mi + '-' + qi] = hasScore") + 400)),
+   '★ 跟读通过同步落盘（_markReadPass 统一入口）');
 ok(/_loadReadPasses\(\)/.test(src), '启动时载入已读记录的函数存在');
 const bootBlock = src.slice(src.indexOf('v241：先把本机"跟读通过"记录'), src.indexOf('v241：先把本机"跟读通过"记录') + 300);
 ok(/_loadReadPasses\(\)/.test(bootBlock), '★ boot 时恢复已读记录（刷新后仍认）');

@@ -647,6 +647,19 @@ const App = {
     if (!this.state.phone) return false;
     return !!this._readStore()[this._readKey(dayIdx, mi, qi)];
   },
+  // v243：所有「跟读通过」的落账口子统一走这里。
+  // 病根（家长 2026-12-01 双设备报）：v241 给选择题/阅读/听力加了硬状态门
+  // `_stepGateOpen`，必须 `_readPassed` 为真才放行；但只有口语面板的通过分支
+  // 调了 `_saveReadPass`，其余所有跟读面板（选择/阅读/听力/完形）的出分分支
+  // 只点亮了 DOM 按钮、没落账 —— 孩子读完整句、拿到 100 分、按钮也亮了，
+  // 一点「下一题」状态门就把它重新锁灰并弹「这题还没做完」（见两张截图）。
+  // 现在把「记忆 + 落盘」合成一步，所有通过分支都调它，门和按钮就一致了。
+  _markReadPass(dayIdx, mi, qi, score) {
+    this._spPassed = this._spPassed || {};
+    const k = dayIdx + '-' + mi + '-' + qi;
+    if (!this._spPassed[k]) this._spPassed[k] = (typeof score === 'number' && score > 0) ? score : 60;
+    this._saveReadPass(dayIdx, mi, qi);
+  },
   // 启动时把本机"已读"记录灌回 _spPassed，让状态门刷新后也认。
   _loadReadPasses() {
     if (!this.state.phone) return;
@@ -1159,6 +1172,14 @@ const App = {
     if (this.isTeacher() || !this.state.phone) return;
     const sid = this._myStudentId();
     const who = this._myWho();
+    // v243：同步更新内存里的 answers —— 以前只写 IndexedDB，本次会话内
+    // _questionSolved() 读的还是旧快照，跟读通过后面板一重绘，选择题的
+    // 渲染锁（solvedChoice 要 questionSolved && readPassed）又把「下一题」
+    // 灰回去。落库 + 内存一起更新，按钮和状态门才始终一致。
+    if (!this.state.answers) this.state.answers = {};
+    this.state.answers[Api.answerKey(sid, dayIdx, moduleIdx, qIdx)] = {
+      correct: !!correct, value: value, at: new Date().toISOString(),
+    };
     Api.saveAnswer(sid, dayIdx, moduleIdx, qIdx, value, correct)
       .then(res => res.recorded
         ? Api.saveCheckin(sid, dayIdx, this._countDayQuestions(dayIdx), who)
@@ -3406,6 +3427,11 @@ const App = {
     scope.querySelectorAll('[data-gate]').forEach(function(el) {
       const isListen = el.classList.contains('gate-listen') || el.getAttribute('data-listen') === '1';
       if (!isListen) {
+        // v243：已经读通过的按钮别再被门禁改回「🎤 点我读」。截图里孩子明明
+        // 100 分通过、按钮却是绿的「点我读」，就是 MutationObserver 调
+        // _syncGates 把「✅ 已通过」按 data-read-label 重写了 —— 孩子以为
+        // 还没做完，反复点、以为卡住。通过态由 _setHoldReadUI 说了算。
+        if (el.getAttribute('data-read-done') === '1') return;
         // 正在放示范的那一下不动它 —— 否则 MutationObserver 会把「🔊 正在读…」
         // 立刻改回「先听一遍」，孩子看不到任何进展。
         if (el.getAttribute('data-gate-painting') === '1') return;
@@ -7744,15 +7770,14 @@ const App = {
       btn.style.background = 'var(--success)';
       // score 为 null = 本地判定"确实读了"，但识别端没给分 —— 只报通过。
       const hasScore = (typeof score === 'number');
+      btn.setAttribute('data-read-done', '1');   // v243：别让 _syncGates 改回「点我读」
       btn.innerHTML = '✅ 已通过' + (hasScore ? ' ' + score + ' 分' : '');
       btn.disabled = true;
       // v138：通过 = 这道口语题真的做完了。先落状态（_speakingGateOpen 只认它），
       // 再去点亮底部按钮；而且只在"这一屏还是这道题"时才点 —— 否则上一题
       // 打完分才回来的回调会把孩子正看着的下一题也点亮（就是这么"虚"的）。
-      this._spPassed = this._spPassed || {};
-      this._spPassed[dayIdx + '-' + mi + '-' + qi] = hasScore ? score : 60;
-      // v241：同步落盘，刷新/换设备后仍认得"这题读过了"（防没读就放行）
-      this._saveReadPass(dayIdx, mi, qi);
+      // v243：统一走 _markReadPass（内存 + 落盘一次做完）。
+      this._markReadPass(dayIdx, mi, qi, hasScore ? score : 60);
       if (this._stepBelongsTo(mi, qi)) {
         const next = document.getElementById('stage-next-btn');
         if (next) { next.disabled = false; next.classList.add('nudge'); }
@@ -14546,7 +14571,12 @@ const App = {
     catch (e) { return {}; }
   },
 
-  _readKey(mi, qi, dayIdx) {
+  // v243：这里原来也叫 _readKey(mi, qi, dayIdx)，与上面 v241 新增的
+  // _readKey(dayIdx, mi, qi) 同名 —— 对象字面量里后写的会覆盖先写的，
+  // 于是 _saveReadPass/_readPassed 全被悄悄改成用「台账」的键格式，
+  // _loadReadPasses 的 /_d(\d+)_m(\d+)_q(\d+)$/ 一条都匹配不上，刷新就丢。
+  // 台账专用键改名，两个键从此彻底分开。
+  _ledgerKey(mi, qi, dayIdx) {
     let wk = '';
     try { wk = (typeof Api !== 'undefined' && Api._weekTag) ? Api._weekTag() : ''; } catch (e) {}
     return this._myStudentId() + wk + '|d' + dayIdx + '|' + mi + '|' + qi;
@@ -14554,13 +14584,13 @@ const App = {
 
   readLedgerGet(mi, qi, dayIdx) {
     const all = this._readLedgerAll();
-    return all[this._readKey(mi, qi, dayIdx)] || null;
+    return all[this._ledgerKey(mi, qi, dayIdx)] || null;
   },
 
   readLedgerSave(mi, qi, dayIdx, rec) {
     try {
       const all = this._readLedgerAll();
-      const key = this._readKey(mi, qi, dayIdx);
+      const key = this._ledgerKey(mi, qi, dayIdx);
       const prev = all[key] || null;
       let out;
       if (rec && rec.pass) {
@@ -15310,6 +15340,7 @@ const App = {
       btn.style.background = 'var(--success)';
       // score 为空 = 本地判定"确实读了，但识别端没给分数"，只报通过不报分。
       const hasScore = (typeof score === 'number');
+      btn.setAttribute('data-read-done', '1');   // v243：别让 _syncGates 改回「点我读」
       btn.innerHTML = '✅ 已通过' + (hasScore ? ' ' + score + ' 分' : '');
       btn.disabled = true;
       if (statusEl) statusEl.innerHTML = hasScore
@@ -15408,6 +15439,7 @@ const App = {
           this._stallClear(hrStall);
           this._fillReadPending[mi + '-' + qi] = false;
           this._clearReadMarks(mi, qi);
+          this._markReadPass(dayIdx, mi, qi, null);   // v243：落账，状态门才放行
           this._playCorrectSound();
           this._setHoldReadUI(mi, qi, 'passed', null, true);
           const fAnsEl0 = document.getElementById('ans-' + mi + '-' + qi);
@@ -15422,6 +15454,7 @@ const App = {
           this._stallClear(hrStall);
           this._fillReadPending[mi + '-' + qi] = false;
           this._clearReadMarks(mi, qi);
+          this._markReadPass(dayIdx, mi, qi, null);   // v243：落账
           this._playCorrectSound();
           this._setHoldReadUI(mi, qi, 'passed', null, true);
           const fAnsEl = document.getElementById('ans-' + mi + '-' + qi);
@@ -15449,6 +15482,7 @@ const App = {
         this._clearReadMarks(mi, qi);
         const fAnsEl2 = document.getElementById('ans-' + mi + '-' + qi);
         if (fAnsEl2) fAnsEl2.innerHTML = '✅ 跟读通过！ ' + fV.score + ' 分';
+        this._markReadPass(dayIdx, mi, qi, fV.score);   // v243：落账
         this._playCorrectSound();
         this._setHoldReadUI(mi, qi, 'passed', fV.score, true);
         if (this._stepBelongsTo(mi, qi)) {
@@ -15502,6 +15536,7 @@ const App = {
         });
         const ansEl = document.getElementById('ans-' + mi + '-' + qi);
         if (ansEl) { ansEl.style.display = 'block'; ansEl.innerHTML = '✅ 读到了，通过'; }
+        this._markReadPass(dayIdx, mi, qi, null);   // v243：落账
         this._playCorrectSound();
         this._setHoldReadUI(mi, qi, 'passed', null, true);
         if (this._stepBelongsTo(mi, qi)) {
@@ -15524,6 +15559,7 @@ const App = {
         });
         const ansEl2 = document.getElementById('ans-' + mi + '-' + qi);
         if (ansEl2) { ansEl2.style.display = 'block'; ansEl2.innerHTML = '✅ 这句先通过，录音已经交给老师听'; }
+        this._markReadPass(dayIdx, mi, qi, null);   // v243：落账
         this._playCorrectSound();
         this._setHoldReadUI(mi, qi, 'passed', null, true);
         if (this._stepBelongsTo(mi, qi)) {
@@ -15570,6 +15606,7 @@ const App = {
         ansEl.style.display = 'block';
         ansEl.innerHTML = '✅ 跟读通过！ ' + score + ' 分';
       }
+      this._markReadPass(dayIdx, mi, qi, score);   // v243：落账（本次卡住的正是这条）
       this._playCorrectSound();
       this._setHoldReadUI(mi, qi, 'passed', score, true);
       if (this._stepBelongsTo(mi, qi)) {
@@ -15619,6 +15656,7 @@ const App = {
   // 选项可亮、答案也早已记过 —— 只管放音效、开下一题。
   _fillRepairDone(mi, qi, dayIdx, score) {
     this.readLedgerSave(mi, qi, dayIdx, { pass: true, score: score, bad: [] });
+    this._markReadPass(dayIdx, mi, qi, score);   // v243：逐词纠完也要落账
     if (this._fillReadPending) this._fillReadPending[mi + '-' + qi] = false;
     const ansEl = document.getElementById('ans-' + mi + '-' + qi);
     if (ansEl) {
@@ -15638,6 +15676,7 @@ const App = {
     const q = m.questions[qi];
     // v143：这一句真的读对了 —— 台账清零（这是唯一的清零路径）。
     this.readLedgerSave(mi, qi, dayIdx, { pass: true, score: score, bad: [] });
+    this._markReadPass(dayIdx, mi, qi, score);   // v243：逐词纠完也要落账
     const lastPick = this._lastPick && this._lastPick[mi + '-' + qi];
     if (lastPick) this._recordAnswer(dayIdx, mi, qi, lastPick.oi, lastPick.isCorrect);
     const opts = document.querySelectorAll('#q-' + mi + '-' + qi + ' .q-option');

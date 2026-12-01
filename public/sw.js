@@ -19,9 +19,9 @@
 //      会把带 ?v= 的新脚本**预存**进缓存 —— 更新后的第一次启动也是秒开；
 //   3. skipWaiting + clients.claim 保证新 SW 立即接管。
 
-var CACHE_NAME = 'amy-english-v242';
+var CACHE_NAME = 'amy-english-v243';
 // 与 index.html 里 script src 的 ?v= 保持一致（发版时一起改这一个数字）。
-var V = 242;
+var V = 243;
 // v241：TTS 音频独立缓存，不随发版作废（音频只由 text + av 决定，av 已冻结 228）。
 // 弱网实测同一句 2~25 秒波动，缓存后第二次起同一句就是毫秒级 —— 直接解决
 // 「点系统发音不出声 / 打卡很卡」。其余 /api/ 仍是动态接口，绝不经手。
