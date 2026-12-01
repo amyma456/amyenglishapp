@@ -2525,6 +2525,19 @@ const App = {
     return turns.length > 1 ? turns : [];
   },
 
+  // v242：某一步读完后要接着念的听力问题（"Question: …"）。只有听力题、
+  // 且确实有 audio_text（对话/短文原文）时才有，预取用它，避免现场合成。
+  _stepListeningQuestionText(steps, dayIdx, i) {
+    var s = steps && steps[i];
+    if (!s || s.kind !== 'question') return '';
+    var day = HOMEWORK_DATA[dayIdx];
+    var m = day && day.modules && day.modules[s.mi];
+    if (!m || m.type !== 'listening') return '';
+    var q = m.questions && m.questions[s.qi];
+    if (!q || !q.audio_text) return '';
+    return this._listeningQuestionSpeech(q);
+  },
+
   // 某一步"点了选项之后才会读"的句子。题面本身早就在预取了，但孩子
   // 点 ABCD 之后系统要读的是另外几句：口语模块读所选选项本身（对错
   // 都读），选择题模块读"题干+正确答案"拼成的整句。以前这些要等孩子
@@ -2603,6 +2616,9 @@ const App = {
       for (var cd = 0; cd < curDlg.length; cd++) {
         this.prefetchTts(curDlg[cd].text, fromIdx, '', curDlg[cd].voice);
       }
+      // v242：听力原文读完后要接着读的问题（Question: …），也预先取好
+      var curQSay = this._stepListeningQuestionText(steps, dayIdx, fromIdx);
+      if (curQSay) this.prefetchTts(curQSay, fromIdx);
     }
 
     for (var i = fromIdx + 1; i <= fromIdx + this.TTS_PREFETCH_AHEAD; i++) {
@@ -2615,6 +2631,9 @@ const App = {
       for (var d = 0; d < dlgs.length; d++) {
         this.prefetchTts(dlgs[d].text, i, '', dlgs[d].voice);
       }
+      // v242：读完后要接着念的问题（Question: …）一起预取
+      var qs = this._stepListeningQuestionText(steps, dayIdx, i);
+      if (qs) this.prefetchTts(qs, i);
     }
     this._ttsTrim();
   },
@@ -9669,6 +9688,16 @@ const App = {
          + this._clozeSentenceHtml(m, sent) + '</div>';
     html += '<div class="sent-tip">👆 点单词看中文意思 · 下面每个空都选好再读整句</div>';
 
+    // v242（家长 2026-12-01）：「完形填空今天的题有几句没有读出来，在选项
+    // 中需要读……没有再听一次的选项来支持听」。以前这一屏只有句子+选项，
+    // 整句要等选对之后才在跟读面板读 —— 孩子做题时想先听一遍、想再听一遍
+    // 都没有入口。现在做题屏就给一颗「🔊 再听一遍整句」，落屏自动读一遍，
+    // 想再听随时点。读的是**填好所有空的完整句**（和跟读面板同一句）。
+    const fullSent = this._buildReadSentence(m, firstQ) || sent;
+    const listenGid = this._gid('cqg', mi, list[0]);
+    html += '<div class="sent-listen">'
+         + this._gateListenHtml(listenGid, fullSent, '🔊 再听一遍整句') + '</div>';
+
     // 每个空一小组：标签 + 四个选项。选对了就锁住这一组。
     list.forEach(function(qi) {
       const q = m.questions[qi];
@@ -13133,6 +13162,12 @@ const App = {
       this._lockNextOnRender = true;
       const grp = step.qis || [step.qi];
       const allDone = grp.every(qi => this._questionSolved(step.mi, qi, dayIdx));
+      // v242：落屏自动读一遍填好空的完整句（旁边另有「再听一遍整句」可重听）。
+      // 用 setTimeout 等 DOM 落定再读，四年级平板上不会抢在渲染前发声。
+      const selfCqSpeak = this;
+      setTimeout(function() {
+        selfCqSpeak._autoSpeakClozeGroup(m, step.mi, grp, dayIdx);
+      }, 250);
       // 全对过又退回这一屏：跟读面板要自己回来，否则孩子看到一句全绿的选项
       // 却没有"读完整句"的入口，只能对着灰按钮干等。
       if (allDone) {
@@ -13547,6 +13582,22 @@ const App = {
     return words.length >= 1 ? stem : '';
   },
 
+  // v242（家长 2026-12-01）：听力对话读完之后，要像真实听力考试那样把
+  // 「问题」也读出来，前面加一个 Question: ——「听力对话的男女生问答
+  // 特别好，但对话问完了之后把问题说一下，就像平时听到的听力一样，会
+  // 把要听的问题读出来，学生更好地作答」。
+  // 题干常写成 "Listen to the dialogue. What did Ben see at the air show?"
+  // ——前半句只是操作指令，不能念；用 _stemParts 剥掉后只剩真正的问句。
+  // 返回的文本交给 speak()（内部再过一遍 _ttsText），中文/标点自然滤掉。
+  _listeningQuestionSpeech(q) {
+    if (!q) return '';
+    var raw = String(q.question || '');
+    var rest = this._stemParts(raw).rest || raw;
+    var t = this._ttsText(rest);
+    if (!t) return '';
+    return 'Question: ' + t;
+  },
+
   // One question's markup. Extracted so both the scrolling list (teacher
   // preview) and the one-question-per-screen stage render identical DOM —
   // the ids the answer handlers manipulate stay the same either way.
@@ -13644,19 +13695,44 @@ const App = {
     // 其它题型照旧整句播。
     var dlgRaw = (m && m.type === 'listening' && q && q.audio_text) ? String(q.audio_text) : '';
     var dlgTurns = dlgRaw ? this._dialogTurns(dlgRaw) : [];
-    if (dlgTurns.length > 1) this.autoSpeakDialog(dlgRaw, open);
-    else this.autoSpeak(speakText, open);
+    // v242：听力原文/对话读完，接着把「问题」读一遍（Question: …），读完
+    // 才解锁选项 —— 像真实听力考试一样先听清楚问什么，再作答。
+    var self = this;
+    var afterAudio = function() {
+      if (m && m.type === 'listening') {
+        var qsay = self._listeningQuestionSpeech(q);
+        if (qsay && self.state.audioEnabled) { self.speak(qsay, { onDone: open }); return; }
+      }
+      open();
+    };
+    if (dlgTurns.length > 1) this.autoSpeakDialog(dlgRaw, afterAudio);
+    else this.autoSpeak(speakText, afterAudio);
     // v165：听对话、听短文比听一句长得多，6 秒兜底会把孩子放进去太早（还没
     // 听完就能点，等于没听）。听力题按音频长度放长兜底：约 90ms/字符，最少
-    // 6 秒、最多 18 秒；v166 每多一个角色再加 300ms 接缝，正常播放完 onDone
-    // 会立刻解锁，这里只防朗读卡死。
+    // 6 秒、最多 18 秒；v166 每多一个角色再加 300ms 接缝；v242 再加一段问题
+    // 朗读的估时。正常播放完 onDone 会立刻解锁，这里只防朗读卡死。
     var waitMs = 6000;
     if (m && m.type === 'listening' && q.audio_text) {
       waitMs = Math.round(String(q.audio_text).length * 90);
       if (dlgTurns.length > 1) waitMs += (dlgTurns.length - 1) * 300;
+      var qsayMs = self._listeningQuestionSpeech(q);
+      if (qsayMs) waitMs += Math.round(qsayMs.length * 90);
       waitMs = Math.max(6000, Math.min(18000, waitMs));
     }
     setTimeout(open, waitMs);
+  },
+
+  // v242：完形填空做题屏落屏自动读一遍「填好所有空的完整句」。
+  // 家长：「完形填空今天的题有几句没有读出来，在选项中需要读……没有再听
+  // 一次的选项来支持听。」以前整句要选对之后才在跟读面板读，做题时想先听
+  // 一遍没入口；现在落屏就读一遍，旁边还有「🔊 再听一遍整句」可反复点。
+  // 只读一遍、不解锁任何门禁 —— 做题屏的门禁是「选对 + 跟读通过」，跟读
+  // 面板出现后才生效，这里纯粹是让孩子做题前先听到句子。
+  _autoSpeakClozeGroup(m, mi, qis, dayIdx) {
+    if (!m || !qis || !qis.length) return;
+    var q = m.questions[qis[0]];
+    var sent = q ? this._buildReadSentence(m, q) : '';
+    if (sent && this.state.audioEnabled) this.speak(sent);
   },
 
   replayQuestion(qId, mi, qi, dayIdx) {
@@ -13678,9 +13754,18 @@ const App = {
       if (optsEl) { optsEl.style.opacity = '1'; optsEl.style.pointerEvents = 'auto'; }
       if (waitEl) waitEl.style.display = 'none';
     };
+    // v242：重听同样在读完听力原文/对话之后，把问题再读一遍（Question: …）。
+    var self = this;
+    var afterAudio = function() {
+      if (m && m.type === 'listening') {
+        var qsay = self._listeningQuestionSpeech(q);
+        if (qsay && self.state.audioEnabled) { self.speak(qsay, { onDone: onDone }); return; }
+      }
+      onDone();
+    };
     var dlgRaw = (q && q.audio_text) ? String(q.audio_text) : '';
-    if (dlgRaw && this._dialogTurns(dlgRaw).length > 1) this.speakDialog(dlgRaw, { onDone: onDone });
-    else this.speak(speakText, { onDone: onDone });
+    if (dlgRaw && this._dialogTurns(dlgRaw).length > 1) this.speakDialog(dlgRaw, { onDone: afterAudio });
+    else this.speak(speakText, { onDone: afterAudio });
   },
 
   selectAnswer(mi, qi, oi, dayIdx) {
