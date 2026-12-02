@@ -2176,7 +2176,7 @@ const App = {
     // 于是老师一刷新就被踢回默认页（周计划里的「作业详情」）。两端都要能还原；
     // 放在数组开头，末尾 'students','classmgmt','preview' 的旧断言不受影响。
     var allowed = teacher
-      ? ['wordgame', 'weekly', 'daily', 'edit', 'checkin', 'scores', 'errors', 'speaking', 'students', 'classmgmt', 'preview']
+      ? ['issues', 'wordgame', 'weekly', 'daily', 'edit', 'checkin', 'scores', 'errors', 'speaking', 'students', 'classmgmt', 'preview']
       : ['wordgame', 'today', 'myprogress', 'compare', 'myerrors'];
     var fallback = teacher ? 'weekly' : 'today';
     if (allowed.indexOf(t) < 0) return fallback;
@@ -2326,7 +2326,7 @@ const App = {
     var bootTab = (typeof window !== 'undefined') ? window.__bootPendingTab : null;
     if (bootTab) {
       var validBoot = (this.isTeacher()
-        ? ['weekly', 'preview', 'daily', 'edit', 'checkin', 'scores', 'errors', 'print', 'speaking', 'students', 'classmgmt', 'wordgame']
+        ? ['issues', 'weekly', 'preview', 'daily', 'edit', 'checkin', 'scores', 'errors', 'print', 'speaking', 'students', 'classmgmt', 'wordgame']
         : ['today', 'wordgame', 'myprogress', 'compare', 'myerrors']).indexOf(bootTab) >= 0;
       if (validBoot) { this.state.currentTab = bootTab; this._saveTab(bootTab); }
       window.__bootPendingTab = null;
@@ -5786,8 +5786,87 @@ const App = {
       tts_no_sound: '🔇 没声音', mic_failed: '🎤 麦克风打不开',
       transcribe_failed: '☁️ 识别失败', read_stuck: '🔁 反复读不过',
       gate_stuck: '🔁 反复不过', sync_failed: '📶 同步失败',
+      manual: '✋ 老师判过',
     };
     return m[t] || ('⚠️ ' + String(t || '未知'));
+  },
+
+  // v245：家长点名要重点盯的账号（英文名，大小写不敏感）。这些孩子历史上
+  // 反复出"卡住 / 没声音 / 打不了卡"，即使本周还没有自动上报，也固定排在
+  // 「本周异常学生」最上面。只是提醒老师去看，不等于已经判过。
+  WATCH_ALIASES: ['matt', 'york', 'harvey', 'yunus'],
+
+  _isWatchStudent(s) {
+    const name = String((s && (s.name || s.student_name || s.userName)) || '').toLowerCase();
+    if (!name) return false;
+    return this.WATCH_ALIASES.some(a => name.indexOf(a) >= 0);
+  },
+
+  // 把本周异常按学生聚成一屏概览：谁、几条、几条待处理、什么错、最近什么时候。
+  _weekIssueSummary(list) {
+    const map = {};
+    (list || []).forEach(it => {
+      const key = it.phone || it.student_name || ('anon_' + (it.id || ''));
+      if (!map[key]) map[key] = {
+        key: key, phone: it.phone || '', name: it.student_name || '',
+        total: 0, open: 0, occurrences: 0, types: {}, last: '',
+      };
+      const g = map[key];
+      g.total += 1;
+      g.occurrences += Number(it.occurrences || 1);
+      if (it.status === 'open') g.open += 1;
+      const t = it.issue_type || 'unknown';
+      g.types[t] = (g.types[t] || 0) + 1;
+      if (String(it.created_at || '') > g.last) g.last = String(it.created_at);
+    });
+    return map;
+  },
+
+  _renderWeekIssueStrip(summary) {
+    const esc = this._escHtml.bind(this);
+    const pinned = this._classRoster().filter(s => this._isWatchStudent(s));
+    const pinnedKeys = {};
+    pinned.forEach(s => { if (s.phone) pinnedKeys[s.phone] = true; });
+
+    const rows = [];
+    pinned.forEach(s => {
+      rows.push({ phone: s.phone, name: s.name, watch: true, g: summary[s.phone] || null });
+    });
+    Object.keys(summary || {}).forEach(k => {
+      if (pinnedKeys[k]) return;
+      const g = summary[k];
+      rows.push({ phone: g.phone, name: g.name, watch: false, g: g });
+    });
+    rows.sort((a, b) => {
+      if (a.watch !== b.watch) return a.watch ? -1 : 1;
+      const ao = a.g ? a.g.open : 0, bo = b.g ? b.g.open : 0;
+      if (ao !== bo) return bo - ao;
+      return (b.g ? b.g.total : 0) - (a.g ? a.g.total : 0);
+    });
+
+    let html = '<div class="card mb-16" style="padding:12px">'
+      + '<div class="card-title fs-12">📌 本周异常学生 <span class="text-sub">（点名字看下面详细记录）</span></div>';
+    if (!rows.length) {
+      html += '<div class="fs-12 text-sub mt-8">本周暂无异常学生。下面仍可直接判过。</div></div>';
+      return html;
+    }
+    html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">';
+    rows.forEach(r => {
+      const g = r.g;
+      const badge = r.watch ? '🔴 重点排查' : (g && g.open ? '🟠 待处理' : '🟢 已处理');
+      const detail = g
+        ? ('本周 ' + g.total + ' 条' + (g.open ? ' · 待处理 ' + g.open : '')
+           + (g.last ? ' · 最近 ' + String(g.last).replace('T', ' ').slice(5, 16) : ''))
+        : '本周暂无自动上报';
+      const types = g ? Object.keys(g.types).map(t => this._issueTypeLabel(t)).join('、') : '';
+      html += '<button class="btn ' + (r.watch ? '' : 'btn-outline') + ' btn-sm" '
+        + 'style="text-align:left" onclick="App.setIssuePhone(\'' + esc(r.phone) + '\')">'
+        + esc(r.name || r.phone || '未知学生') + ' · ' + badge
+        + '<br><span class="fs-12 text-sub">' + esc(detail)
+        + (types ? ' · ' + esc(types) : '') + '</span></button>';
+    });
+    html += '</div></div>';
+    return html;
   },
 
   async renderIssues() {
@@ -5800,6 +5879,13 @@ const App = {
     ];
     let html = '<h2 style="color:var(--primary-dark);margin-bottom:8px">🚨 异常处理</h2>';
     html += '<p class="fs-12 text-sub mb-8">学生端自动记录：谁、哪台设备、哪道题、什么错。判过后学生下次打开会自动继续，不用再开电脑。</p>';
+
+    // v245：本周异常学生先列在最上面，家长点名的孩子即使还没上报也固定在前面。
+    const week = this._weekIdx();
+    const weekAll = await Api.listIssues(this.state.phone, { status: '', week_idx: week });
+    this.state.weekIssues = weekAll || [];
+    html += this._renderWeekIssueStrip(this._weekIssueSummary(this.state.weekIssues));
+
     html += '<div class="flex gap-8 mb-8" style="flex-wrap:wrap">';
     filters.forEach(f => {
       html += '<button class="btn ' + (status === f.id ? '' : 'btn-outline') + ' btn-sm" '

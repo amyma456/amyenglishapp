@@ -3824,6 +3824,10 @@ const Api = {
       // 空串是「全部」筛选，不能省掉参数（省掉会被后端当成默认待处理）。
       if (q.status !== undefined && q.status !== null) params.push('status=' + encodeURIComponent(q.status));
       if (q.phone) params.push('phone=' + encodeURIComponent(q.phone));
+      // v245：按周取异常，给老师端「本周异常学生」概览用。
+      if (q.week_idx !== undefined && q.week_idx !== null) {
+        params.push('week_idx=' + encodeURIComponent(q.week_idx));
+      }
       const res = await fetch(this._classUrl('/api/issues?' + params.join('&')));
       if (!res.ok) return [];
       const data = await res.json();

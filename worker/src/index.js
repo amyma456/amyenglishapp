@@ -3100,6 +3100,13 @@ async function issuesApi(request, url, env) {
     const args = [];
     if (status) { sql += ' AND status = ?1'; args.push(status); }
     if (phone) { sql += ' AND phone = ?' + (args.length + 1); args.push(phone); }
+    // v245：老师要「本周异常学生」概览。只取当前周，避免上周的旧问题
+    // 一直挂在最上面；不传 week_idx 时行为与 v244 完全一致。
+    const weekParam = url.searchParams.get('week_idx');
+    if (weekParam !== null && weekParam !== '') {
+      sql += ' AND week_idx = ?' + (args.length + 1);
+      args.push(intOr(weekParam, -1));
+    }
     sql += ' ORDER BY created_at DESC LIMIT 200';
     const rows = await db.prepare(sql).bind(...args).all();
     return json({ issues: (rows && rows.results) || [] });
