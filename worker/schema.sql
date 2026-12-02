@@ -92,3 +92,39 @@ CREATE TABLE IF NOT EXISTS checkins (
 
 CREATE INDEX IF NOT EXISTS idx_checkins_class_week ON checkins(student_class, week_idx);
 CREATE INDEX IF NOT EXISTS idx_checkins_week       ON checkins(week_idx);
+
+-- v244：出错留痕 / 老师判过 / 跨设备进度。
+-- student_issues：学生端自动上报（没声音、麦克风打不开、识别失败、反复不过），
+--   老师手机上按学生 / 设备 / 题目查看；2 分钟内同类错误只累加次数。
+-- manual_passes：老师判过。学生下次同步时看到 approved 行就自动补答案、
+--   补已读记录、把位置推过那一题；不用老师开电脑改本地数据。
+-- student_progress：用手机号做锚（名单 id 会换），记「做到第几步 + 答过哪些题
+--   + 读过哪些题」。服务端只取更大的 step_idx，旧设备不会把进度写退。
+-- 三张表都由 worker/src/index.js 的 ensureSupportTables() 自建，本文件是文档。
+CREATE TABLE IF NOT EXISTS student_issues (
+  id TEXT PRIMARY KEY, student_id TEXT, student_name TEXT, student_class TEXT,
+  phone TEXT, device_label TEXT, device_id TEXT,
+  week_idx INTEGER NOT NULL DEFAULT 0, day_idx INTEGER NOT NULL DEFAULT -1,
+  module_idx INTEGER NOT NULL DEFAULT -1, q_idx INTEGER NOT NULL DEFAULT -1,
+  step_idx INTEGER NOT NULL DEFAULT -1, step_kind TEXT, question TEXT,
+  issue_type TEXT NOT NULL, detail TEXT, client_ver INTEGER NOT NULL DEFAULT 0,
+  ua TEXT, status TEXT NOT NULL DEFAULT 'open', resolution TEXT, teacher TEXT,
+  occurrences INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, resolved_at TEXT
+);
+CREATE TABLE IF NOT EXISTS manual_passes (
+  id TEXT PRIMARY KEY, phone TEXT NOT NULL, student_id TEXT, student_name TEXT,
+  week_idx INTEGER NOT NULL DEFAULT 0, day_idx INTEGER NOT NULL,
+  module_idx INTEGER NOT NULL DEFAULT -1, q_idx INTEGER NOT NULL DEFAULT -1,
+  step_idx INTEGER NOT NULL DEFAULT -1, step_kind TEXT, question TEXT,
+  score INTEGER NOT NULL DEFAULT 60, note TEXT, teacher TEXT,
+  status TEXT NOT NULL DEFAULT 'approved', created_at TEXT NOT NULL,
+  UNIQUE(phone, week_idx, day_idx, module_idx, q_idx, step_kind)
+);
+CREATE TABLE IF NOT EXISTS student_progress (
+  phone TEXT NOT NULL, student_id TEXT, student_name TEXT, student_class TEXT,
+  week_idx INTEGER NOT NULL, day_idx INTEGER NOT NULL,
+  step_idx INTEGER NOT NULL DEFAULT 0,
+  answers_json TEXT NOT NULL DEFAULT '[]', reads_json TEXT NOT NULL DEFAULT '[]',
+  client_ver INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL,
+  PRIMARY KEY (phone, week_idx, day_idx)
+);

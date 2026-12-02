@@ -588,7 +588,14 @@ const App = {
 
   _posStore() {
     if (!this._posStoreCache) {
-      try { this._posStoreCache = JSON.parse(localStorage.getItem(this._POS_KEY) || '{}') || {}; }
+      var raw = null;
+      try { raw = localStorage.getItem(this._POS_KEY); } catch (e) {}
+      // v244：有些手机内核退后台会清 localStorage（登录草稿早就做了这层
+      // 兜底）。位置也镜像到 sessionStorage，划走再回来至少认得这一会话。
+      if (!raw && typeof sessionStorage !== 'undefined') {
+        try { raw = sessionStorage.getItem(this._POS_KEY); } catch (e) {}
+      }
+      try { this._posStoreCache = JSON.parse(raw || '{}') || {}; }
       catch (e) { this._posStoreCache = {}; }
     }
     return this._posStoreCache;
@@ -626,7 +633,12 @@ const App = {
   _READ_KEY: 'amy-read-v1',
   _readStore() {
     if (!this._readStoreCache) {
-      try { this._readStoreCache = JSON.parse(localStorage.getItem(this._READ_KEY) || '{}') || {}; }
+      var raw = null;
+      try { raw = localStorage.getItem(this._READ_KEY); } catch (e) {}
+      if (!raw && typeof sessionStorage !== 'undefined') {
+        try { raw = sessionStorage.getItem(this._READ_KEY); } catch (e) {}
+      }
+      try { this._readStoreCache = JSON.parse(raw || '{}') || {}; }
       catch (e) { this._readStoreCache = {}; }
     }
     return this._readStoreCache;
@@ -639,7 +651,11 @@ const App = {
     if (!this.state.phone) return;
     const store = this._readStore();
     store[this._readKey(dayIdx, mi, qi)] = Date.now();
-    try { localStorage.setItem(this._READ_KEY, JSON.stringify(store)); } catch (e) {}
+    var raw = JSON.stringify(store);
+    try { localStorage.setItem(this._READ_KEY, raw); } catch (e) {}
+    try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(this._READ_KEY, raw); } catch (e) {}
+    // v244：已读也随进度上云，换设备不用把读过的题再读一遍。
+    try { this._reportProgress(dayIdx); } catch (e) {}
   },
   // 这道题是否曾经跟读通过（本次会话内存，或本机持久记录）。
   _readPassed(dayIdx, mi, qi) {
@@ -671,6 +687,179 @@ const App = {
       const dk = m[1] + '-' + m[2] + '-' + m[3];
       if (!this._spPassed[dk]) this._spPassed[dk] = 60;
     });
+  },
+
+  // ===== v244：出错留痕 / 老师判过 / 跨设备进度 ============================
+  //
+  // 家长 2026-12-02：Matt / York / Harvey 老卡住、没声音；修的时候要有
+  // 「哪个学生、哪台手机、哪道题」的依据；失败几次自动放行；老师手机上
+  // 直接判过；换手机还要停在做过的那一题。下面三个 helper 是这几件事的
+  // 学生端接缝，全部静默失败，绝不影响孩子继续做题。
+  _issueLast: {},
+  _issue(type, detail, extra) {
+    try {
+      if (this.isTeacher() || !this.state.phone) return;
+      const day = this.state.currentDay;
+      const steps = this._buildSteps(day);
+      const st = steps[this.state.stepIdx] || {};
+      const mi = (extra && extra.moduleIdx !== undefined) ? extra.moduleIdx : st.mi;
+      const qi = (extra && extra.qIdx !== undefined) ? extra.qIdx : st.qi;
+      const key = [type, day, mi == null ? '' : mi, qi == null ? '' : qi, this.state.stepIdx].join('|');
+      const now = Date.now();
+      this._issueLast = this._issueLast || {};
+      if (now - (this._issueLast[key] || 0) < 60000) return;   // 坏设备别刷屏
+      this._issueLast[key] = now;
+
+      const who = this._myWho();
+      const dev = (typeof Api !== 'undefined' && Api && typeof Api.deviceInfo === 'function') ? Api.deviceInfo() : {};
+      const mods = (HOMEWORK_DATA[day] || {}).modules || [];
+      const m = (mi === undefined || mi === null) ? null : mods[mi];
+      const q = m && m.questions ? m.questions[qi] : null;
+      const question = (extra && extra.question) || (q && (q.question || q.sentence || q.audio_text))
+        || ((m && (m.name_cn || m.type)) || '');
+      const label = [dev.model_label || dev.model || '', dev.browser || ''].filter(Boolean).join(' · ');
+      Api.reportIssue({
+        student_id: this._myStudentId(),
+        student_name: who.name,
+        student_class: who.klass,
+        phone: this.state.phone,
+        device_label: label,
+        device_id: [dev.brand || '', dev.model || '', dev.screen || '', dev.browser || ''].filter(Boolean).join('/'),
+        week_idx: this._weekIdx(),
+        day_idx: day,
+        module_idx: (mi === undefined || mi === null) ? -1 : mi,
+        q_idx: (qi === undefined || qi === null) ? -1 : qi,
+        step_idx: (extra && extra.stepIdx !== undefined) ? extra.stepIdx : this.state.stepIdx,
+        step_kind: (extra && extra.stepKind) || st.kind || '',
+        question: String(question).slice(0, 300),
+        issue_type: String(type || 'unknown').slice(0, 40),
+        detail: String(detail || '').slice(0, 600),
+        ua: ((typeof navigator !== 'undefined' && navigator.userAgent) || '').slice(0, 400),
+        client_ver: dev.client_ver || (typeof Api._clientVer === 'function' ? Api._clientVer() : 0),
+      });
+    } catch (e) {}
+  },
+
+  // 把「停在哪一题 + 答过哪些题 + 读过哪些题」压成小账本送 D1。
+  // 3 秒节流：一屏里 _savePos / _saveReadPass 会连着叫好几次。
+  _progLastAt: 0,
+  _reportProgress(dayIdx, immediate) {
+    try {
+      if (this.isTeacher() || !this.state.phone) return;
+      const day = (dayIdx === undefined || dayIdx === null) ? this.state.currentDay : dayIdx;
+      const now = Date.now();
+      if (!immediate && now - this._progLastAt < 3000) {
+        clearTimeout(this._progTimer);
+        const self = this;
+        this._progTimer = setTimeout(function () { self._reportProgress(day, true); }, 3100);
+        return;
+      }
+      this._progLastAt = now;
+      const sid = this._myStudentId();
+      const who = this._myWho();
+      const prefix = sid + this._weekTag() + '_d' + day + '_m';
+      const answers = [];
+      Object.keys(this.state.answers || {}).forEach((k) => {
+        if (k.indexOf(prefix) !== 0) return;
+        const a = this.state.answers[k];
+        const m = k.slice(prefix.length).match(/^(\d+)_q(\d+)$/);
+        if (!m) return;
+        answers.push([Number(m[1]), Number(m[2]), a && a.correct ? 1 : 0,
+          String((a && a.value) || '').slice(0, 40)]);
+      });
+      const reads = [];
+      const rprefix = this._posAnchor() + '_d' + day + '_m';
+      Object.keys(this._readStore()).forEach((k) => {
+        if (k.indexOf(rprefix) !== 0) return;
+        const m = k.slice(rprefix.length).match(/^(\d+)_q(\d+)$/);
+        if (m) reads.push([Number(m[1]), Number(m[2])]);
+      });
+      Api.reportProgress({
+        phone: this.state.phone,
+        student_id: sid,
+        student_name: who.name,
+        student_class: who.klass,
+        week_idx: this._weekIdx(),
+        day_idx: day,
+        step_idx: this.state.stepIdx,
+        answers: answers.slice(0, 200),
+        reads: reads.slice(0, 200),
+      });
+    } catch (e) {}
+  },
+
+  // 换手机 / 换浏览器 / 页面被划掉再回来：云端账本与本机取"更靠后"的那份。
+  // 只前进不后退：本机更靠后时不写小；云端更靠后时补进本机并停到那一屏。
+  _restoringCloud: false,
+  async _restoreCloudProgress(quiet) {
+    if (this.isTeacher() || !this.state.phone || this._restoringCloud) return false;
+    this._restoringCloud = true;
+    try {
+      const day = this.state.currentDay;
+      const week = this._weekIdx();
+      const results = await Promise.all([
+        Api.fetchProgress(this.state.phone, week, day),
+        Api.fetchManualPasses(this.state.phone),
+      ]);
+      const rows = results[0] || [];
+      const passes = results[1] || [];
+      const steps = this._buildSteps(day);
+      let changed = false;
+      const sid = this._myStudentId();
+
+      rows.forEach((r) => {
+        if (Number(r.day_idx) !== day) return;
+        if (Array.isArray(r.answers) && r.answers.length
+            && typeof Api.adoptProgressAnswers === 'function') {
+          if (Api.adoptProgressAnswers(sid, day, r.answers)) changed = true;
+        }
+        (r.reads || []).forEach((x) => {
+          if (!Array.isArray(x) || x.length < 2) return;
+          this._markReadPass(day, Number(x[0]), Number(x[1]), 60);
+        });
+        const cs = Number(r.step_idx);
+        if (Number.isFinite(cs) && cs > this.state.stepIdx && cs <= steps.length) {
+          this.state.stepIdx = cs;
+          changed = true;
+        }
+      });
+
+      // 老师判过：同时补答案 + 补已读 + 把位置推过那一题。
+      passes.forEach((p) => {
+        if (Number(p.week_idx) !== week || Number(p.day_idx) !== day) return;
+        const mi = Number(p.module_idx), qi = Number(p.q_idx);
+        if (Number.isFinite(mi) && mi >= 0 && Number.isFinite(qi) && qi >= 0) {
+          this._markReadPass(day, mi, qi, Number(p.score) || 60);
+          if (typeof Api.adoptProgressAnswers === 'function'
+              && Api.adoptProgressAnswers(sid, day, [[mi, qi, 1, 'teacher']])) changed = true;
+          let target = -1;
+          steps.forEach((s, i) => {
+            if (target < 0 && s.mi === mi && s.qi === qi) target = i + 1;
+          });
+          if (target > 0 && target > this.state.stepIdx) { this.state.stepIdx = target; changed = true; }
+        }
+        const ps = Number(p.step_idx);
+        if (Number.isFinite(ps) && ps > this.state.stepIdx && ps <= steps.length) {
+          this.state.stepIdx = ps;
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        this._savePos(day);
+        // 位置变了，当前屏也要跟着变；正在录音时绝不打断孩子。
+        const busy = (typeof Recorder !== 'undefined' && Recorder && typeof Recorder.recording === 'function' && Recorder.recording());
+        if (!quiet && !busy && !this._holdKey && !this._holdReadActive && this.state.currentTab === 'today') {
+          this.renderContent();
+        }
+      }
+      return changed;
+    } catch (e) {
+      console.warn('restore cloud progress failed:', e);
+      return false;
+    } finally {
+      this._restoringCloud = false;
+    }
   },
 
   // ===== 打卡记录同步（v120）===============================================
@@ -1042,7 +1231,12 @@ const App = {
     };
     rec.at = Date.now();
     store[k] = rec;
-    try { localStorage.setItem(this._POS_KEY, JSON.stringify(store)); } catch (e) {}
+    var raw = JSON.stringify(store);
+    try { localStorage.setItem(this._POS_KEY, raw); } catch (e) {}
+    try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(this._POS_KEY, raw); } catch (e) {}
+    // v244：把"停在哪一题"也写到 D1。换手机 / 换浏览器时本机什么都没有，
+    // 只能靠这一份；服务端同样只增不减，旧设备不会把进度写回去。
+    try { this._reportProgress(dayIdx); } catch (e) {}
   },
 
   // 学生断点续做：登录 / 刷新 / 更新后不从第一题重来，直接停在"上次退出
@@ -2237,7 +2431,11 @@ const App = {
         if (self.isTeacher()) {
           self.syncFromCloud().then(function () { self.syncToCloud(); }).catch(function () {});
         } else {
-          self.syncFromCloud();
+          // v244：名单同步完再从 D1 取「做到第几题」。换手机 / 换浏览器 /
+          // 清了本机缓存时，这一句是唯一能把孩子送回原来那一题的路。
+          self.syncFromCloud().then(function () {
+            self._restoreCloudProgress(false);
+          }).catch(function () {});
         }
       } catch (e) {}
       try { self.startAutoSync(); } catch (e) {}
@@ -3059,6 +3257,8 @@ const App = {
           return;
         }
         self.showToast('🔇 语音播放失败，可点击🔊按钮重试', 'warn');
+        // v244：这台设备真的没出声，后台记一笔（学生 + 设备 + 这句文本）。
+        self._issue('tts_no_sound', cleanText, { stepKind: 'tts', question: cleanText });
       }
       finishTTS();
     }, 12000);
@@ -4344,6 +4544,9 @@ const App = {
     this._lastSyncOk = false;
     if (wasOk || !this._lastFailToastAt || (now - this._lastFailToastAt) > 300000) {
       this._lastFailToastAt = now;
+      // v244：同步失败也要留痕（若这本身是网络问题，上报会静默失败，
+      // 下次网络恢复时孩子端其他错误照样能报上来）。
+      this._issue('sync_failed', '云端同步失败，进度暂存在本机');
       this.showToast('⚠️ 云同步失败，数据已保存在本机', 'warn');
     }
   },
@@ -4613,6 +4816,8 @@ const App = {
       this._visibilityHandler = function() {
         if (document.visibilityState === 'visible' && self.state.phone) {
           self.syncFromCloud();
+          // v244：切回来也按云端位置校正一次（只取更靠后的，录音中不打断）。
+          self._restoreCloudProgress(false);
           // Clips whose transcription failed on a bad connection get another
           // go here — the audio is already safe in IndexedDB.
           Api.retryPendingTranscripts().catch(function(){});
@@ -4791,6 +4996,8 @@ const App = {
         // 和学生看到的不一样"就没意义了。
         { id: 'preview', icon: 'i-eye', name: '题库预览' },
         { id: 'checkin', icon: 'i-chart', name: '打卡监控' },
+        // v244：孩子端自动报上来的卡住 / 没声音 / 识别失败，老师手机上直接处理。
+        { id: 'issues', icon: 'i-close', name: '异常处理' },
         // v194：老师也能试玩（按满额 3 分钟），方便验收孩子的游戏。
         { id: 'wordgame', icon: 'i-game', name: '游戏试玩' },
         { id: 'daily', icon: 'i-calendar', name: '每日详情' },
@@ -4976,6 +5183,7 @@ const App = {
         case 'daily': area.innerHTML = this.renderDaily(); break;
         case 'edit': area.innerHTML = this.renderEdit(); break;
         case 'checkin': area.innerHTML = this.renderCheckin(); break;
+        case 'issues': area.innerHTML = await this.renderIssues(); break;
         case 'scores': area.innerHTML = this.renderScores(); break;
         case 'errors': area.innerHTML = await this.renderErrorBook(); break;
         case 'print': area.innerHTML = await this.renderPrint(); break;
@@ -5567,6 +5775,146 @@ const App = {
     if (!target) return all;
     const inCls = all.filter(s => s.class === target);
     return inCls.length ? inCls : all;
+  },
+
+  // ===== v244 老师端：异常处理 / 手动判过 ================================
+  // 孩子端遇到没声音、麦克风打不开、识别失败、反复不过，都会自动把
+  // 「谁 + 哪台设备 + 哪道题 + 什么错」写到 D1。这里在老师手机上直接读、
+  // 直接判，不用再开电脑改本地数据。
+  _issueTypeLabel(t) {
+    const m = {
+      tts_no_sound: '🔇 没声音', mic_failed: '🎤 麦克风打不开',
+      transcribe_failed: '☁️ 识别失败', read_stuck: '🔁 反复读不过',
+      gate_stuck: '🔁 反复不过', sync_failed: '📶 同步失败',
+    };
+    return m[t] || ('⚠️ ' + String(t || '未知'));
+  },
+
+  async renderIssues() {
+    const esc = this._escHtml.bind(this);
+    const status = this.state.issueStatus || 'open';
+    const phone = this.state.issuePhone || '';
+    const filters = [
+      { id: 'open', n: '待处理' }, { id: 'passed', n: '已判过' },
+      { id: 'resolved', n: '已处理' }, { id: 'all', n: '全部' },
+    ];
+    let html = '<h2 style="color:var(--primary-dark);margin-bottom:8px">🚨 异常处理</h2>';
+    html += '<p class="fs-12 text-sub mb-8">学生端自动记录：谁、哪台设备、哪道题、什么错。判过后学生下次打开会自动继续，不用再开电脑。</p>';
+    html += '<div class="flex gap-8 mb-8" style="flex-wrap:wrap">';
+    filters.forEach(f => {
+      html += '<button class="btn ' + (status === f.id ? '' : 'btn-outline') + ' btn-sm" '
+        + 'onclick="App.setIssueStatus(\'' + f.id + '\')">' + f.n + '</button>';
+    });
+    html += '<button class="btn btn-outline btn-sm" onclick="App.renderContent()">🔄 刷新</button>';
+    html += '</div>';
+
+    // 按学生筛（本班在册）。
+    html += '<div class="card mb-8" style="padding:10px;font-size:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
+      + '<span>学生：</span>'
+      + '<button class="btn ' + (!phone ? '' : 'btn-outline') + ' btn-sm" onclick="App.setIssuePhone(\'\')">全部</button>';
+    this._classRoster().forEach(s => {
+      html += '<button class="btn ' + (phone === s.phone ? '' : 'btn-outline') + ' btn-sm" '
+        + 'onclick="App.setIssuePhone(\'' + esc(s.phone) + '\')">' + esc(s.name) + '</button>';
+    });
+    html += '</div>';
+
+    // 没有异常记录也能直接判过：家长电话里说「孩子卡在第 20 题」时用。
+    html += '<div class="card mb-16" style="padding:12px;background:var(--bg)">'
+      + '<div class="card-title fs-12">✋ 直接判过（不用等学生上报）</div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+      + '<select id="mp-student" class="fs-12" style="padding:6px;border-radius:6px">';
+    this._classRoster().forEach(s => {
+      html += '<option value="' + esc(s.phone) + '">' + esc(s.name) + '</option>';
+    });
+    html += '</select><select id="mp-day" class="fs-12" style="padding:6px;border-radius:6px">';
+    (HOMEWORK_DATA || []).forEach((d, i) => {
+      html += '<option value="' + i + '">' + esc(d.day_cn || ('第' + (i + 1) + '天')) + '</option>';
+    });
+    html += '</select>'
+      + '<input id="mp-step" type="number" min="1" max="80" placeholder="第几题" class="fs-12" style="width:90px;padding:6px;border-radius:6px">'
+      + '<input id="mp-note" type="text" placeholder="备注（可不填）" class="fs-12" style="flex:1;min-width:120px;padding:6px;border-radius:6px">'
+      + '<button class="btn btn-sm" onclick="App.manualPassDirect()">判过</button>'
+      + '</div><div class="fs-12 text-sub mt-8">让孩子下次打开时从这一题继续；填写的题号会被记住，不会倒退。</div></div>';
+
+    const issues = await Api.listIssues(this.state.phone, {
+      status: status === 'all' ? '' : status, phone: phone,
+    });
+    this.state.issues = issues || [];
+    if (!this.state.issues.length) {
+      html += '<p class="text-sub text-center">这一类暂无记录</p>';
+      return html;
+    }
+    html += '<div class="card">';
+    this.state.issues.forEach(it => {
+      const when = it.created_at ? String(it.created_at).replace('T', ' ').slice(0, 16) : '';
+      html += '<div style="padding:10px 0;border-bottom:1px solid var(--line,#eee)">';
+      html += '<div style="font-size:13px;font-weight:600">' + esc(it.student_name || it.phone)
+        + ' · ' + esc(this._issueTypeLabel(it.issue_type))
+        + (it.occurrences > 1 ? ' · 出现 ' + Number(it.occurrences) + ' 次' : '') + '</div>';
+      html += '<div class="fs-12 text-sub">' + esc(it.device_label || '设备未知')
+        + ' · ' + esc(when)
+        + ' · 第' + (Number(it.day_idx) + 1) + '天'
+        + (Number(it.module_idx) >= 0 ? ' · 模块' + (Number(it.module_idx) + 1) : '')
+        + (Number(it.q_idx) >= 0 ? ' · 第' + (Number(it.q_idx) + 1) + '题' : '')
+        + (Number(it.step_idx) >= 0 ? ' · 第' + (Number(it.step_idx) + 1) + '步' : '')
+        + '</div>';
+      if (it.question) html += '<div style="margin:6px 0;font-size:13px">' + esc(it.question) + '</div>';
+      if (it.detail) html += '<div class="fs-12 text-sub">' + esc(it.detail) + '</div>';
+      if (it.status === 'open') {
+        html += '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
+          + '<button class="btn btn-sm" onclick="App.resolveIssue(\'' + esc(it.id) + '\',\'pass\')">✅ 判通过</button>'
+          + '<button class="btn btn-outline btn-sm" onclick="App.resolveIssue(\'' + esc(it.id) + '\',\'resolved\')">标记已处理</button>'
+          + '</div>';
+      } else {
+        html += '<div class="fs-12 text-sub mt-8">已处理：' + esc(it.resolution || it.status) + '</div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+    return html;
+  },
+
+  setIssueStatus(v) { this.state.issueStatus = v; this.renderContent(); },
+  setIssuePhone(v) { this.state.issuePhone = v; this.renderContent(); },
+
+  async resolveIssue(id, action) {
+    const msg = action === 'pass'
+      ? '确认判过？学生下次打开会自动从这道题继续。'
+      : '确认标记为已处理？';
+    if (typeof confirm === 'function' && !confirm(msg)) return;
+    const r = await Api.resolveIssue(id, action, action === 'pass' ? '老师判过' : '老师已处理', this.state.phone);
+    if (!r) { this.showToast('⚠️ 处理失败，请重试', 'warn'); return; }
+    this.showToast(action === 'pass' ? '✅ 已判过，学生下次打开自动继续' : '✅ 已标记处理');
+    this.renderContent();
+  },
+
+  async manualPassDirect() {
+    const g = (id) => { const e = document.getElementById(id); return e ? e.value : ''; };
+    const phone = g('mp-student');
+    const day = parseInt(g('mp-day'), 10);
+    const step = parseInt(g('mp-step'), 10);
+    if (!phone || !Number.isFinite(day) || !Number.isFinite(step) || step < 1) {
+      this.showToast('⚠️ 请选择学生、日期，并填第几题', 'warn');
+      return;
+    }
+    const s = this.state.students.find(x => x.phone === phone);
+    const note = g('mp-note') || '老师直接判过';
+    const r = await Api.reportManualPass({
+      phone: phone,
+      student_id: s ? s.id : ('s' + phone),
+      student_name: s ? s.name : '',
+      week_idx: this._weekIdx(),
+      day_idx: day,
+      module_idx: -1, q_idx: -1,
+      step_idx: Math.max(0, step - 1),
+      step_kind: 'manual',
+      question: '老师判过：从第 ' + step + ' 题继续',
+      note: note,
+      teacher: this.state.phone,
+    });
+    if (!r) { this.showToast('⚠️ 判过失败，请重试', 'warn'); return; }
+    this.showToast('✅ 已判过，学生下次打开从第 ' + step + ' 题继续');
+    this.renderContent();
   },
 
   renderCheckin() {
@@ -7608,6 +7956,9 @@ const App = {
       // v179：连续 3 次核对不上 → 放行（录音留档，老师能听）。
       if (this._stallBump(stallKey) >= this.STALL_PASS_TRIES) {
         this._stallClear(stallKey);
+        // v244：连续 3 次没出分，按老规矩放行，同时留下设备/题目依据。
+        this._issue('read_stuck', '连续 ' + this.STALL_PASS_TRIES + ' 次没识别出内容，已自动放行',
+          { moduleIdx: mi, qIdx: qi, question: ctx && ctx.sentence });
         this._spReadUI(mi, qi, dayIdx, 'passed', null);
         this._persistSpeakingClip(mi, qi, dayIdx, ctx.q, null, {
           spoken: '', source: 'voice', lenient: true, stall: true,
@@ -7925,6 +8276,8 @@ const App = {
       .catch(e => {
         // Denied or unavailable: the read-along still works, just without audio.
         console.warn('Clip capture unavailable:', e);
+        // v244：麦克风打不开是设备类问题，后台必须看到是谁的哪台手机。
+        this._issue('mic_failed', String((e && (e.name || e.message)) || e || 'getUserMedia failed'));
         return false;
       });
     return this._spClipStarting;
@@ -9597,6 +9950,8 @@ const App = {
       this._gateFail[key] = (this._gateFail[key] || 0) + 1;
       if (this._gateFail[key] >= 2) {
         passed = true;
+        // v244：自动放行可以，但后台要留一笔：是哪台设备哪道题不过。
+        this._issue('gate_stuck', '同一屏连续两次未达标，已自动放行');
         // v225：家长要求「学生端不要再出现这道题不做了 / 过这种话」——
         // 自动放行时的提示也不能带「过 / 跳过 / 不做」，只说记下来回头练。
         this.showToast('这题先记下，回头再练一遍就好', 'warn');
@@ -11570,6 +11925,8 @@ const App = {
     // 词级对齐），挂在录音对象上交给判分层，不多打一趟、不多等一秒。
     if (res && typeof res.aiScore === 'number') out.aiScore = res.aiScore;
     if (Api.isFillerTranscript(text)) text = null;
+    // v244：识别端整趟没回话（超时/网络/额度），后台记一笔。
+    if (!text && !res) this._issue('transcribe_failed', '识别接口没有返回结果（超时或网络失败）');
     finish(out, text);
   },
 

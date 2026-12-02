@@ -3793,6 +3793,136 @@ const Api = {
     } catch (e) { console.warn('fetchDevices failed:', e); return null; }
   },
 
+  // ===== v244：出错留痕 / 老师判过 / 跨设备进度 ==========================
+  // 这三类都走 Worker 的 D1，和打卡、设备档案同一套接缝：孩子端静默上报，
+  // 老师端带手机号读/处理。任何失败只 warn，不影响孩子做题。
+  _clientVer() {
+    try {
+      const meta = document.querySelector('meta[name="app-version"]');
+      return meta ? (parseInt(meta.getAttribute('content'), 10) || 0) : 0;
+    } catch (e) { return 0; }
+  },
+
+  async reportIssue(payload) {
+    try {
+      const p = Object.assign({}, payload || {});
+      if (!p.client_ver) p.client_ver = this._clientVer();
+      const res = await fetch(this._classUrl('/api/issues/report'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(p),
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { console.warn('reportIssue failed:', e); return null; }
+  },
+
+  async listIssues(teacherPhone, opts) {
+    try {
+      const q = opts || {};
+      const params = ['teacher=' + encodeURIComponent(teacherPhone || (this.session && this.session.phone) || '')];
+      // 空串是「全部」筛选，不能省掉参数（省掉会被后端当成默认待处理）。
+      if (q.status !== undefined && q.status !== null) params.push('status=' + encodeURIComponent(q.status));
+      if (q.phone) params.push('phone=' + encodeURIComponent(q.phone));
+      const res = await fetch(this._classUrl('/api/issues?' + params.join('&')));
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data && Array.isArray(data.issues)) ? data.issues : [];
+    } catch (e) { console.warn('listIssues failed:', e); return []; }
+  },
+
+  async resolveIssue(id, action, note, teacherPhone) {
+    try {
+      const res = await fetch(this._classUrl('/api/issues/resolve'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: id, action: action, note: note || '',
+          teacher: teacherPhone || (this.session && this.session.phone),
+        }),
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { console.warn('resolveIssue failed:', e); return null; }
+  },
+
+  async reportManualPass(payload) {
+    try {
+      const res = await fetch(this._classUrl('/api/manual-pass/report'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({}, payload || {}, {
+          teacher: (payload && payload.teacher) || (this.session && this.session.phone),
+        })),
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { console.warn('reportManualPass failed:', e); return null; }
+  },
+
+  async fetchManualPasses(phone) {
+    try {
+      if (!phone) return [];
+      const res = await fetch(this._classUrl('/api/manual-pass?phone=' + encodeURIComponent(phone)));
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data && Array.isArray(data.passes)) ? data.passes : [];
+    } catch (e) { console.warn('fetchManualPasses failed:', e); return []; }
+  },
+
+  // 位置 / 已答 / 已读的小账本。写只增不减在 Worker 端做，这里只管发。
+  async reportProgress(payload) {
+    try {
+      const p = Object.assign({}, payload || {});
+      if (!p.client_ver) p.client_ver = this._clientVer();
+      const res = await fetch(this._classUrl('/api/progress/report'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(p),
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { console.warn('reportProgress failed:', e); return null; }
+  },
+
+  async fetchProgress(phone, weekIdx, dayIdx) {
+    try {
+      if (!phone) return [];
+      let url = this._classUrl('/api/progress?phone=' + encodeURIComponent(phone));
+      if (weekIdx !== undefined && weekIdx !== null && dayIdx !== undefined && dayIdx !== null) {
+        url += '&week_idx=' + encodeURIComponent(weekIdx) + '&day_idx=' + encodeURIComponent(dayIdx);
+      }
+      const res = await fetch(url);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data && Array.isArray(data.progress)) ? data.progress : [];
+    } catch (e) { console.warn('fetchProgress failed:', e); return []; }
+  },
+
+  // 换手机后把云端账本里的题补进本机 answers。本机已有的不覆盖（先答为准）。
+  // list 的每一项是 [moduleIdx, qIdx, correct, value]。
+  async adoptProgressAnswers(studentId, dayIdx, list) {
+    const d = Store.doc();
+    let changed = false;
+    (list || []).forEach(x => {
+      if (!Array.isArray(x) || x.length < 2) return;
+      const mi = Number(x[0]), qi = Number(x[1]);
+      if (!Number.isFinite(mi) || !Number.isFinite(qi)) return;
+      const key = this.answerKey(studentId, dayIdx, mi, qi);
+      if (d.answers[key]) return;
+      d.answers[key] = {
+        id: uid(), studentId: studentId, dayIdx: dayIdx,
+        moduleIdx: mi, qIdx: qi,
+        value: String(x[3] == null ? '__cloud__' : x[3]).slice(0, 60),
+        correct: !!x[2],
+        at: new Date().toISOString(),
+      };
+      changed = true;
+    });
+    if (changed) { Store.flush(); this._queueHomeworkSync(); }
+    return changed;
+  },
+
   syncError() { return CloudSync.lastError(); },
   cloudAvailable() { return CloudSync.available(); },
 };

@@ -15,14 +15,16 @@
 #   bash tools/deploy-cf.sh            # 正式发布
 #   bash tools/deploy-cf.sh --dry-run  # 只校验配置，不上传
 #
-# v240/v241：发版前强制跑四道门禁，任何一道失败都拒绝部署。
+# v240/v241/v244：发版前强制跑五道门禁，任何一道失败都拒绝部署。
 #   2026-11-30 家长反复报三类事故（"一更新就复发"）：
 #     ① 系统不出声 ② 做到 32 题退回第 2/6 题 ③ 只选不读就放行 ④ 每天题量变 39。
-#   根因都是"发版流程没有任何检查能拦住"。现在四道门禁把行为钉死：
+#   2026-12-02 又报：坏设备没依据、卡在一题、老师不能手机判过、换手机回第一题。
+#   根因都是"发版流程没有任何检查能拦住"。现在五道门禁把行为钉死：
 #     guard-tts.js          发音：题库每句都有本地音频 + 兜底链 + 缓存
 #     verify-progress-lock  进度：只前进不后退（名单同步/换周不回退）
 #     verify-read-lock      门控：没读不能下一题（持久化已读记录）
 #     verify-weeks          题量：每天恰好 30（含全量题库结构）
+#     verify-v244           异常留痕 / 自动放行 / 老师判过 / 跨设备进度
 #   —— 这是"无论怎么更新都不能坏"的机制保障，别绕过它。
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -46,12 +48,18 @@ if ! node tools/verify-read-lock.js; then
   echo "❌ 朗读门控门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "🔒 发版前门禁 4/4：每天恰好 30 道（含题库结构全量校验）…"
+echo "🔒 发版前门禁 4/5：每天恰好 30 道（含题库结构全量校验）…"
 if ! node tools/verify-weeks.js; then
   echo "❌ 题量门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "✅ 四道发版门禁全部通过，继续部署。"
+# v244：出错留痕 / 连续失败自动放行 / 老师判过 / 跨设备进度。
+echo "🔒 发版前门禁 5/5：异常处理与跨设备进度…"
+if ! node tools/verify-v244.js; then
+  echo "❌ v244 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "✅ 五道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"

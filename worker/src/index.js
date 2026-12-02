@@ -85,6 +85,17 @@ export default {
       return cors(await deviceApi(request, url, env), env);
     }
 
+    // v244：出错留痕、老师手动判过、跨设备做题进度。
+    if (url.pathname.startsWith('/api/issues')) {
+      return cors(await issuesApi(request, url, env), env);
+    }
+    if (url.pathname.startsWith('/api/manual-pass')) {
+      return cors(await manualPassApi(request, url, env), env);
+    }
+    if (url.pathname.startsWith('/api/progress')) {
+      return cors(await progressApi(request, url, env), env);
+    }
+
     return cors(json({ error: 'not_found' }, 404), env);
   },
 };
@@ -2910,6 +2921,337 @@ async function deviceApi(request, url, env) {
       'SELECT * FROM student_devices ORDER BY student_class, student_name'
     ).all();
     return json({ devices: (rows && rows.results) || [] });
+  }
+
+  return json({ error: 'not_found' }, 404);
+}
+
+// ===========================================================================
+// v244 — 出错留痕 / 老师判过 / 跨设备进度
+//
+// 家长 2026-12-02 的三件事：
+//   1. Matt / York / Harvey 这几台设备总卡住、没声音、读不了，修的时候要有
+//      「哪个学生、哪台设备、哪道题、什么错」的依据；
+//   2. 同一题失败几次后自动放行，别让孩子死等；
+//   3. 老师手机上直接判过，不用再开电脑改。
+// 同一条消息里还加了第四件：换手机 / 换浏览器 / 页面划走再回来，要停在
+// 真正做到的那一题。位置以前只在 localStorage，所以这里把「踏实的进度」
+// 也写进 D1 —— 用手机号做锚，名单 id 换了也认得出来。
+//
+// 上报接口不设鉴权（跟打卡、设备档案一样：数据本来就是孩子自己的）；
+// 老师读 / 判过的接口一律查 isTeacherPhone。
+// ===========================================================================
+let supportTablesReady = false;
+async function ensureSupportTables(db) {
+  if (supportTablesReady) return;
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS student_issues (
+       id            TEXT PRIMARY KEY,
+       student_id    TEXT,
+       student_name  TEXT,
+       student_class TEXT,
+       phone         TEXT,
+       device_label  TEXT,
+       device_id     TEXT,
+       week_idx      INTEGER NOT NULL DEFAULT 0,
+       day_idx       INTEGER NOT NULL DEFAULT -1,
+       module_idx    INTEGER NOT NULL DEFAULT -1,
+       q_idx         INTEGER NOT NULL DEFAULT -1,
+       step_idx      INTEGER NOT NULL DEFAULT -1,
+       step_kind     TEXT,
+       question      TEXT,
+       issue_type    TEXT NOT NULL,
+       detail        TEXT,
+       client_ver    INTEGER NOT NULL DEFAULT 0,
+       ua            TEXT,
+       status        TEXT NOT NULL DEFAULT 'open',
+       resolution    TEXT,
+       teacher       TEXT,
+       occurrences   INTEGER NOT NULL DEFAULT 1,
+       created_at    TEXT NOT NULL,
+       resolved_at   TEXT
+     )`
+  ).run();
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS manual_passes (
+       id            TEXT PRIMARY KEY,
+       phone         TEXT NOT NULL,
+       student_id    TEXT,
+       student_name  TEXT,
+       week_idx      INTEGER NOT NULL DEFAULT 0,
+       day_idx       INTEGER NOT NULL,
+       module_idx    INTEGER NOT NULL DEFAULT -1,
+       q_idx         INTEGER NOT NULL DEFAULT -1,
+       step_idx      INTEGER NOT NULL DEFAULT -1,
+       step_kind     TEXT,
+       question      TEXT,
+       score         INTEGER NOT NULL DEFAULT 60,
+       note          TEXT,
+       teacher       TEXT,
+       status        TEXT NOT NULL DEFAULT 'approved',
+       created_at    TEXT NOT NULL,
+       UNIQUE(phone, week_idx, day_idx, module_idx, q_idx, step_kind)
+     )`
+  ).run();
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS student_progress (
+       phone         TEXT NOT NULL,
+       student_id    TEXT,
+       student_name  TEXT,
+       student_class TEXT,
+       week_idx      INTEGER NOT NULL,
+       day_idx       INTEGER NOT NULL,
+       step_idx      INTEGER NOT NULL DEFAULT 0,
+       answers_json  TEXT NOT NULL DEFAULT '[]',
+       reads_json    TEXT NOT NULL DEFAULT '[]',
+       client_ver    INTEGER NOT NULL DEFAULT 0,
+       updated_at    TEXT NOT NULL,
+       PRIMARY KEY (phone, week_idx, day_idx)
+     )`
+  ).run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS idx_issues_status ON student_issues(status, created_at)').run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS idx_issues_phone ON student_issues(phone)').run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS idx_manual_pass_phone ON manual_passes(phone)').run();
+  supportTablesReady = true;
+}
+
+function supportId() {
+  try { return String(crypto.randomUUID()); }
+  catch (e) { return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+}
+
+// 把两份「[模块, 题号, ...]」小账本合并，按模块+题号去重。
+// 学生一台设备离线做过的题，不能被另一台设备空账本覆盖掉。
+function mergeLedger(oldJson, incoming, cap) {
+  const seen = {};
+  const rows = [];
+  const take = (v) => {
+    if (!Array.isArray(v) || v.length < 2) return;
+    const k = v[0] + ':' + v[1];
+    if (seen[k]) return;
+    seen[k] = true;
+    rows.push(v.slice(0, 6));
+  };
+  try { JSON.parse(oldJson || '[]').forEach(take); } catch (e) {}
+  (Array.isArray(incoming) ? incoming : []).slice(0, cap).forEach(take);
+  return JSON.stringify(rows.slice(-cap));
+}
+
+async function issuesApi(request, url, env) {
+  const db = env.DB;
+  if (!db) return json({ error: 'no_db' }, 500);
+  const path = url.pathname;
+  const clean = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 120);
+  const now = new Date().toISOString();
+  await ensureSupportTables(db);
+
+  // 学生端：出了错就记一笔。2 分钟内同一学生同一题同一类错误只累加次数，
+  // 免得一台坏设备疯狂刷屏，把真正要修的几条冲掉。
+  if (path === '/api/issues/report' && request.method === 'POST') {
+    const b = await readJsonBody(request);
+    if (!b) return json({ error: 'bad_json' }, 400);
+    const sid = clean(b.student_id, 80);
+    if (!sid) return json({ error: 'missing_student_id' }, 400);
+    const phone = clean(b.phone, 30);
+    const type = clean(b.issue_type, 40) || 'unknown';
+    const mi = intOr(b.module_idx, -1);
+    const qi = intOr(b.q_idx, -1);
+    const day = intOr(b.day_idx, -1);
+    const detail = clean(b.detail, 600);
+    const device = clean(b.device_label, 120);
+    const cutoff = new Date(Date.now() - 120000).toISOString();
+    const dup = await db.prepare(
+      `SELECT id FROM student_issues
+        WHERE phone = ?1 AND issue_type = ?2 AND day_idx = ?3
+          AND module_idx = ?4 AND q_idx = ?5 AND status = 'open' AND created_at > ?6
+        ORDER BY created_at DESC LIMIT 1`
+    ).bind(phone, type, day, mi, qi, cutoff).first();
+    if (dup) {
+      await db.prepare(
+        `UPDATE student_issues SET occurrences = occurrences + 1, detail = ?1,
+           device_label = ?2, client_ver = ?3, ua = ?4 WHERE id = ?5`
+      ).bind(detail, device, intOr(b.client_ver, 0), clean(b.ua, 400), dup.id).run();
+      return json({ ok: true, deduped: true, id: dup.id });
+    }
+    const id = supportId();
+    await db.prepare(
+      `INSERT INTO student_issues
+         (id, student_id, student_name, student_class, phone, device_label, device_id,
+          week_idx, day_idx, module_idx, q_idx, step_idx, step_kind, question,
+          issue_type, detail, client_ver, ua, status, occurrences, created_at)
+       VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,'open',1,?19)`
+    ).bind(
+      id, sid, clean(b.student_name, 60), clean(b.student_class, 60), phone,
+      device, clean(b.device_id, 120), intOr(b.week_idx, 0), day, mi, qi,
+      intOr(b.step_idx, -1), clean(b.step_kind, 30), clean(b.question, 300),
+      type, detail, intOr(b.client_ver, 0), clean(b.ua, 400), now
+    ).run();
+    return json({ ok: true, id: id });
+  }
+
+  // 老师端：手机上直接看异常清单。
+  if (path === '/api/issues' && request.method === 'GET') {
+    if (!isTeacherPhone(url.searchParams.get('teacher'))) return json({ error: 'forbidden' }, 403);
+    // status 不传 = 待处理；显式传空串 = 全部（老师页签里的「全部」）。
+    const rawStatus = url.searchParams.get('status');
+    const status = rawStatus === null ? 'open' : clean(rawStatus, 20);
+    const phone = clean(url.searchParams.get('phone'), 30);
+    let sql = 'SELECT * FROM student_issues WHERE 1=1';
+    const args = [];
+    if (status) { sql += ' AND status = ?1'; args.push(status); }
+    if (phone) { sql += ' AND phone = ?' + (args.length + 1); args.push(phone); }
+    sql += ' ORDER BY created_at DESC LIMIT 200';
+    const rows = await db.prepare(sql).bind(...args).all();
+    return json({ issues: (rows && rows.results) || [] });
+  }
+
+  // 老师端：判过 / 标记已处理。判过会落一条 manual_passes，学生下次同步
+  // 就自动认这道题通过；不用老师再开电脑改本地数据。
+  if (path === '/api/issues/resolve' && request.method === 'POST') {
+    const b = await readJsonBody(request);
+    if (!b || !isTeacher(b)) return json({ error: 'forbidden' }, 403);
+    const id = clean(b.id, 80);
+    if (!id) return json({ error: 'missing_id' }, 400);
+    const action = clean(b.action, 20) || 'resolved';
+    const note = clean(b.note, 300);
+    const issue = await db.prepare('SELECT * FROM student_issues WHERE id = ?1').bind(id).first();
+    if (!issue) return json({ error: 'not_found' }, 404);
+    const status = action === 'pass' ? 'passed' : (action === 'reopen' ? 'open' : 'resolved');
+    await db.prepare(
+      `UPDATE student_issues SET status = ?1, resolution = ?2, teacher = ?3, resolved_at = ?4 WHERE id = ?5`
+    ).bind(status, action, clean(b.teacher, 30), now, id).run();
+    if (action === 'pass') {
+      await writeManualPass(db, {
+        phone: issue.phone, student_id: issue.student_id, student_name: issue.student_name,
+        week_idx: issue.week_idx, day_idx: issue.day_idx, module_idx: issue.module_idx,
+        q_idx: issue.q_idx, step_idx: issue.step_idx, step_kind: issue.step_kind,
+        question: issue.question, note: note || '老师判过（来自异常记录）', teacher: b.teacher,
+      }, now);
+    }
+    return json({ ok: true, status: status });
+  }
+
+  return json({ error: 'not_found' }, 404);
+}
+
+async function writeManualPass(db, b, now) {
+  const clean = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 120);
+  const phone = clean(b.phone, 30);
+  if (!phone) return null;
+  const id = supportId();
+  await db.prepare(
+    `INSERT INTO manual_passes
+       (id, phone, student_id, student_name, week_idx, day_idx, module_idx, q_idx,
+        step_idx, step_kind, question, score, note, teacher, status, created_at)
+     VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,'approved',?15)
+     ON CONFLICT(phone, week_idx, day_idx, module_idx, q_idx, step_kind) DO UPDATE SET
+       student_id = excluded.student_id, student_name = excluded.student_name,
+       step_idx = MAX(manual_passes.step_idx, excluded.step_idx),
+       question = excluded.question, score = excluded.score,
+       note = excluded.note, teacher = excluded.teacher,
+       status = 'approved', created_at = excluded.created_at`
+  ).bind(
+    id, phone, clean(b.student_id, 80), clean(b.student_name, 60),
+    intOr(b.week_idx, 0), intOr(b.day_idx, 0), intOr(b.module_idx, -1),
+    intOr(b.q_idx, -1), intOr(b.step_idx, -1), clean(b.step_kind, 30),
+    clean(b.question, 300), Math.max(0, Math.min(100, intOr(b.score, 60))),
+    clean(b.note, 300), clean(b.teacher, 30), now
+  ).run();
+  return id;
+}
+
+async function manualPassApi(request, url, env) {
+  const db = env.DB;
+  if (!db) return json({ error: 'no_db' }, 500);
+  const path = url.pathname;
+  const clean = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 120);
+  await ensureSupportTables(db);
+
+  // 学生端同步：只认手机号，名单 id 怎么换都不影响。
+  if (path === '/api/manual-pass' && request.method === 'GET') {
+    const phone = clean(url.searchParams.get('phone'), 30);
+    if (!phone) return json({ error: 'missing_phone' }, 400);
+    const rows = await db.prepare(
+      `SELECT * FROM manual_passes WHERE phone = ?1 AND status = 'approved'
+       ORDER BY created_at DESC LIMIT 200`
+    ).bind(phone).all();
+    return json({ passes: (rows && rows.results) || [] });
+  }
+
+  // 老师端：没有异常记录也能直接判过（比如家长电话里说孩子卡在某题）。
+  if (path === '/api/manual-pass/report' && request.method === 'POST') {
+    const b = await readJsonBody(request);
+    if (!b || !isTeacher(b)) return json({ error: 'forbidden' }, 403);
+    const phone = clean(b.phone, 30);
+    if (!phone) return json({ error: 'missing_phone' }, 400);
+    const id = await writeManualPass(db, Object.assign({}, b, { teacher: b.teacher }), new Date().toISOString());
+    return json({ ok: true, id: id });
+  }
+
+  return json({ error: 'not_found' }, 404);
+}
+
+async function progressApi(request, url, env) {
+  const db = env.DB;
+  if (!db) return json({ error: 'no_db' }, 500);
+  const clean = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 120);
+  await ensureSupportTables(db);
+
+  if (url.pathname === '/api/progress/report' && request.method === 'POST') {
+    const b = await readJsonBody(request);
+    if (!b) return json({ error: 'bad_json' }, 400);
+    const phone = clean(b.phone, 30);
+    if (!phone) return json({ error: 'missing_phone' }, 400);
+    const week = intOr(b.week_idx, 0);
+    const day = intOr(b.day_idx, 0);
+    const step = intOr(b.step_idx, 0);
+    const now = new Date().toISOString();
+    const prev = await db.prepare(
+      'SELECT step_idx, answers_json, reads_json FROM student_progress WHERE phone = ?1 AND week_idx = ?2 AND day_idx = ?3'
+    ).bind(phone, week, day).first();
+    const answers = mergeLedger(prev && prev.answers_json, b.answers, 200);
+    const reads = mergeLedger(prev && prev.reads_json, b.reads, 200);
+    const finalStep = Math.max(step, intOr(prev && prev.step_idx, 0));
+    await db.prepare(
+      `INSERT INTO student_progress
+         (phone, student_id, student_name, student_class, week_idx, day_idx,
+          step_idx, answers_json, reads_json, client_ver, updated_at)
+       VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)
+       ON CONFLICT(phone, week_idx, day_idx) DO UPDATE SET
+         student_id = excluded.student_id,
+         student_name = excluded.student_name,
+         student_class = excluded.student_class,
+         step_idx = MAX(student_progress.step_idx, excluded.step_idx),
+         answers_json = excluded.answers_json,
+         reads_json = excluded.reads_json,
+         client_ver = excluded.client_ver,
+         updated_at = excluded.updated_at`
+    ).bind(
+      phone, clean(b.student_id, 80), clean(b.student_name, 60), clean(b.student_class, 60),
+      week, day, finalStep, answers, reads, intOr(b.client_ver, 0), now
+    ).run();
+    return json({ ok: true, step_idx: finalStep });
+  }
+
+  if (url.pathname === '/api/progress' && request.method === 'GET') {
+    const phone = clean(url.searchParams.get('phone'), 30);
+    if (!phone) return json({ error: 'missing_phone' }, 400);
+    const weekParam = url.searchParams.get('week_idx');
+    const dayParam = url.searchParams.get('day_idx');
+    let rows;
+    if (weekParam !== null && dayParam !== null) {
+      rows = await db.prepare(
+        'SELECT * FROM student_progress WHERE phone = ?1 AND week_idx = ?2 AND day_idx = ?3'
+      ).bind(phone, intOr(weekParam, 0), intOr(dayParam, 0)).all();
+    } else {
+      rows = await db.prepare('SELECT * FROM student_progress WHERE phone = ?1').bind(phone).all();
+    }
+    const out = ((rows && rows.results) || []).map(r => ({
+      phone: r.phone, student_id: r.student_id, week_idx: r.week_idx, day_idx: r.day_idx,
+      step_idx: r.step_idx, answers: JSON.parse(r.answers_json || '[]'),
+      reads: JSON.parse(r.reads_json || '[]'), updated_at: r.updated_at,
+    }));
+    return json({ progress: out });
   }
 
   return json({ error: 'not_found' }, 404);
