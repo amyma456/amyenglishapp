@@ -19,9 +19,9 @@
 //      会把带 ?v= 的新脚本**预存**进缓存 —— 更新后的第一次启动也是秒开；
 //   3. skipWaiting + clients.claim 保证新 SW 立即接管。
 
-var CACHE_NAME = 'amy-english-v246';
+var CACHE_NAME = 'amy-english-v247';
 // 与 index.html 里 script src 的 ?v= 保持一致（发版时一起改这一个数字）。
-var V = 246;
+var V = 247;
 // v241：TTS 音频独立缓存，不随发版作废（音频只由 text + av 决定，av 已冻结 228）。
 // 弱网实测同一句 2~25 秒波动，缓存后第二次起同一句就是毫秒级 —— 直接解决
 // 「点系统发音不出声 / 打卡很卡」。其余 /api/ 仍是动态接口，绝不经手。
@@ -75,6 +75,73 @@ self.addEventListener('activate', function(event) {
       return self.clients.claim();
     })
   );
+});
+
+// ===== v247：系统推送 —— App 关着也能像微信一样弹消息 ==================
+// Worker 发的是「无 payload 的 push」：只带 VAPID 签名，不含正文。
+// 这里收到信号后自己拉 /api/alerts/latest 拿「谁 + 哪道题 + 一句话说明」，
+// 再把自动生成的现场卡挂到通知大图上。好处是服务端不用实现 aes128gcm
+// 加密，少一大半易错代码；坏处是通知会晚一个网络往返，实测可忽略。
+self.addEventListener('push', function (event) {
+  event.waitUntil((async function () {
+    // 老师号是订阅时页面写进这个缓存的，SW 拉文案要带它过白名单校验。
+    var teacher = '';
+    try {
+      var cache = await caches.open('amy-alert-meta-v1');
+      var meta = await cache.match('/__alert_teacher__');
+      if (meta) teacher = (await meta.text()).trim();
+    } catch (e) {}
+    var d = { title: '🚨 学生异常', body: '有学生卡住了，点开看现场', id: '', has_shot: false };
+    try {
+      var r = await fetch('./api/alerts/latest?teacher=' + encodeURIComponent(teacher),
+        { cache: 'no-store' });
+      if (r.ok) {
+        var j = await r.json();
+        if (j && j.title) {
+          d = { title: j.title, body: j.body || d.body, id: j.id || '', has_shot: !!j.has_shot };
+        }
+      }
+    } catch (e) {}
+    var opts = {
+      body: d.body,
+      icon: './icons/icon-192.png',
+      badge: './icons/icon-maskable-192.png',
+      // 不同异常用不同 tag → 通知栏一条条堆起来（老师要的 1 2 3 4 5 6 7）；
+      // 同一条异常只用同一个 tag → 不会被重复推刷屏。
+      tag: d.id ? ('amy-issue-' + d.id) : ('amy-issue-' + Date.now()),
+      renotify: true,
+      data: {
+        issueId: d.id,
+        url: d.id ? ('./index.html?tab=issues&issue=' + d.id) : './index.html?tab=issues',
+      },
+    };
+    if (d.has_shot && d.id) opts.image = './api/alerts/shot?id=' + encodeURIComponent(d.id);
+    await self.registration.showNotification(d.title, opts);
+    // 页面还开着的话，让它刷新一下页面内横幅和桌面角标。
+    try {
+      var clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      clients.forEach(function (c) { c.postMessage({ type: 'amy-alert-refresh' }); });
+    } catch (e) {}
+  })());
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var data = event.notification.data || {};
+  var url = data.url || './index.html?tab=issues';
+  event.waitUntil((async function () {
+    var list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (c.url && c.url.indexOf(self.location.origin) === 0) {
+        // App 已经开着：直接跳到这条异常，不要新开一个窗口。
+        c.postMessage({ type: 'amy-alert-open', id: data.issueId || '' });
+        if ('focus' in c) await c.focus();
+        return;
+      }
+    }
+    await self.clients.openWindow(url);
+  })());
 });
 
 self.addEventListener('fetch', function(event) {

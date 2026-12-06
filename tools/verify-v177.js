@@ -97,9 +97,9 @@ ok(/'writing_drill', 'speaking'/.test(fs.readFileSync(path.join(ROOT, 'tools', '
 // —— 版本钉 ——
 const idxHtml = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
 const swSrc = fs.readFileSync(path.join(ROOT, 'public', 'sw.js'), 'utf8');
-ok(/content="246"/.test(idxHtml), 'index.html app-version=177');
-ok((idxHtml.match(/\?v=246/g) || []).length >= 6, '静态资源 ?v=246 ≥ 7 处');
-ok(/var V = 246;/.test(swSrc) && /amy-english-v246/.test(swSrc), 'sw.js 版本与缓存名 = 177');
+ok(/content="247"/.test(idxHtml), 'index.html app-version=177');
+ok((idxHtml.match(/\?v=247/g) || []).length >= 6, '静态资源 ?v=247 ≥ 7 处');
+ok(/var V = 247;/.test(swSrc) && /amy-english-v247/.test(swSrc), 'sw.js 版本与缓存名 = 177');
 
 console.log('\n结果: ' + pass + ' 通过, ' + fail + ' 失败');
 process.exit(fail ? 1 : 0);

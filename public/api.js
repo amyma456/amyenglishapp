@@ -3850,6 +3850,77 @@ const Api = {
     } catch (e) { console.warn('resolveIssue failed:', e); return null; }
   },
 
+  // ===== v247：实时告警（老师端）=========================================
+  // 学生卡住的当下就把「现场图 + 一句话说明」送到老师桌面图标。
+  // 两条路：① Web Push（主屏 PWA 关着也能弹）② 页面轮询 + 横幅 + 角标。
+  // 全部静默失败 —— 通知功能出问题绝不能影响老师看作业、判过。
+  async pushConfig() {
+    try {
+      const res = await fetch(this._classUrl('/api/push/config'), { cache: 'no-store' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  },
+
+  async pushSubscribe(teacher, subscription, ua) {
+    try {
+      const res = await fetch(this._classUrl('/api/push/subscribe'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ teacher: teacher, subscription: subscription, ua: ua || '' }),
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  },
+
+  async pushUnsubscribe(teacher, endpoint) {
+    try {
+      const res = await fetch(this._classUrl('/api/push/unsubscribe'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ teacher: teacher, endpoint: endpoint }),
+      });
+      return res.ok;
+    } catch (e) { return false; }
+  },
+
+  async pushTest(teacher) {
+    try {
+      const res = await fetch(this._classUrl('/api/push/test'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ teacher: teacher }),
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  },
+
+  // since 是 ISO 时间串；只取这之后的新异常，避免每次把整表搬回来。
+  async fetchAlerts(teacher, since) {
+    try {
+      const params = ['teacher=' + encodeURIComponent(teacher || '')];
+      if (since) params.push('since=' + encodeURIComponent(since));
+      const res = await fetch(this._classUrl('/api/alerts?' + params.join('&')),
+        { cache: 'no-store' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  },
+
+  async markAlertsSeen(teacher) {
+    try {
+      const res = await fetch(this._classUrl('/api/alerts/seen'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ teacher: teacher }),
+      });
+      return res.ok;
+    } catch (e) { return false; }
+  },
+
+  // 现场卡单独取，不混在列表 JSON 里（base64 会把列表撑大几十倍）。
+  alertShotUrl(id) {
+    return this._classUrl('/api/alerts/shot?id=' + encodeURIComponent(id));
+  },
+
   async reportManualPass(payload) {
     try {
       const res = await fetch(this._classUrl('/api/manual-pass/report'), {

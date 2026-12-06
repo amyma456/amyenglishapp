@@ -64,10 +64,10 @@ ok('四个全局都桥接到 window（game.js 才读得到）', () => {
   assert(bridge > 0 && bridge < appSrcFull.indexOf('App.init();'), '桥接必须排在 init 之前');
 });
 ok('版本钉子统一到 v202', () => {
-  assert(/name="app-version" content="246"/.test(html));
-  assert.strictEqual((html.match(/\?v=246/g) || []).length, 10, '首页 10 处脚本引用');
-  assert(/var CACHE_NAME = 'amy-english-v246';/.test(sw));
-  assert(/var V = 246;/.test(sw));
+  assert(/name="app-version" content="247"/.test(html));
+  assert.strictEqual((html.match(/\?v=247/g) || []).length, 10, '首页 10 处脚本引用');
+  assert(/var CACHE_NAME = 'amy-english-v247';/.test(sw));
+  assert(/var V = 247;/.test(sw));
 });
 
 // ------------------------------------------------------------- 模拟运行环境

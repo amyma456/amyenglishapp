@@ -59,7 +59,11 @@
   "vars": {
     // Only consulted on the api. subdomain; same-origin requests never
     // preflight. Keep in sync with the domains the app is served from.
-    "ALLOWED_ORIGIN": "https://amyeng.top"
+    "ALLOWED_ORIGIN": "https://amyeng.top",
+    // v247：Web Push 的 VAPID **公钥**（可以公开，前端订阅要用）。
+    // 配对的私钥在 wrangler secret VAPID_PRIVATE_KEY 里，绝不写进这个
+    // 公开仓库。密钥对生成脚本见 tools/vapid-keys.js。
+    "VAPID_PUBLIC_KEY": "BPfbZ5K9QNTFEI3cAMlQhf37IZPmfcT1NoZ5y2YcTK9aJ0-xdljS4sN5Cn9cgyv9f3j6d3f4zSlOkdOj1jqXcIc"
   },
 
   "observability": {

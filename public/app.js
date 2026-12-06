@@ -718,6 +718,15 @@ const App = {
       const question = (extra && extra.question) || (q && (q.question || q.sentence || q.audio_text))
         || ((m && (m.name_cn || m.type)) || '');
       const label = [dev.model_label || dev.model || '', dev.browser || ''].filter(Boolean).join(' · ');
+      // v247：异常发生这一刻就自动生成「现场卡 + 一句话说明」，让老师当场
+      // 收到，而不是等孩子卡完了再去点「待处理」。整段包 try/catch，
+      // 老 WebView 上 Canvas 不可用只是没图，绝不影响上报和孩子继续做题。
+      let live = {};
+      try {
+        live = this._issueLiveShot(type, detail, extra, {
+          question: question, day: day, mi: mi, qi: qi, label: label, who: who, dev: dev,
+        }) || {};
+      } catch (e) {}
       Api.reportIssue({
         student_id: this._myStudentId(),
         student_name: who.name,
@@ -736,8 +745,131 @@ const App = {
         detail: String(detail || '').slice(0, 600),
         ua: ((typeof navigator !== 'undefined' && navigator.userAgent) || '').slice(0, 400),
         client_ver: dev.client_ver || (typeof Api._clientVer === 'function' ? Api._clientVer() : 0),
+        summary: live.summary || '',
+        snapshot: live.snapshot || '',
+        shot: live.shot || '',
       });
     } catch (e) {}
+  },
+
+  // v247：浏览器不允许网页给自己截屏，所以「自己生成截图」改成由系统按
+  // 这一刻的现场自动画一张卡片 —— 对老师来说比像素截图更有用：谁、第几天
+  // 第几步、卡在哪个句子、什么现象、什么设备、几点、屏幕上当时还有什么字。
+  _issueLiveShot(type, detail, extra, ctx) {
+    if (typeof document === 'undefined') return null;
+    const c = ctx || {};
+    const ex = extra || {};
+    const who = (c.who && c.who.name) || '同学';
+    const day = Number(c.day) || 0;
+    const rawStep = (ex.stepIdx !== undefined && ex.stepIdx !== null)
+      ? Number(ex.stepIdx) : Number(this.state.stepIdx || 0);
+    const step = isFinite(rawStep) && rawStep >= 0 ? rawStep : 0;
+    let kind = ex.stepKind || '';
+    if (!kind) {
+      try { kind = (this._buildSteps(day)[step] || {}).kind || ''; } catch (e) {}
+    }
+    const q = String(ex.question || c.question || '').slice(0, 110);
+    const dev = String(c.label || (c.dev && (c.dev.model_label || c.dev.model)) || '设备未知').slice(0, 56);
+    const typeCn = {
+      tts_no_sound: '示范音没出声', mic_failed: '麦克风打不开',
+      transcribe_failed: '语音识别失败', read_stuck: '连续读不过',
+      gate_stuck: '反复不过', sync_failed: '云端同步失败', manual: '老师判过',
+    }[type] || '出现异常';
+    const detailCn = String(detail || '').replace(/\s+/g, ' ').slice(0, 100);
+    const d = new Date();
+    const pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    const time = (d.getMonth() + 1) + '月' + d.getDate() + '日 '
+      + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    let visible = '';
+    try {
+      const area = document.getElementById('content-area');
+      visible = String((area && (area.innerText || area.textContent)) || '')
+        .replace(/\s+/g, ' ').trim().slice(0, 160);
+    } catch (e) {}
+    let ver = 0;
+    try { ver = (typeof Api !== 'undefined' && Api._clientVer) ? Api._clientVer() : 0; } catch (e) {}
+    const screen = (typeof window !== 'undefined' ? window.innerWidth : 0) + 'x'
+      + (typeof window !== 'undefined' ? window.innerHeight : 0);
+
+    const summary = who + ' 在第 ' + (day + 1) + ' 天 · 第 ' + (step + 1) + ' 步'
+      + (kind ? '（' + kind + '）' : '') + (q ? '「' + q + '」' : '')
+      + ' 卡住了：' + typeCn + '。'
+      + (detailCn ? detailCn + '。' : '')
+      + '设备 ' + dev + ' · ' + time + '。系统已自动放行，孩子能继续做，这条只是把现场告诉你。';
+    const snapshot = JSON.stringify({
+      question: q, kind: kind, visible: visible, screen: screen, ver: ver, time: time,
+    }).slice(0, 1800);
+    let shot = '';
+    try {
+      shot = this._drawIssueShot({
+        who: who, where: '第 ' + (day + 1) + ' 天 · 第 ' + (step + 1) + ' 步'
+          + (kind ? ' · ' + kind : ''),
+        question: q, typeCn: typeCn, detailCn: detailCn,
+        dev: dev, screen: screen, visible: visible, time: time,
+      }) || '';
+    } catch (e) {}
+    return { summary: summary, snapshot: snapshot, shot: shot };
+  },
+
+  // 纯 Canvas 自绘，不引第三方库（PWA 要离线可用、体积和 iOS 兼容都伤不起）。
+  // 640x420 的 jpeg 压到 0.62，一般 25~50KB，base64 后仍远小于 200KB 上限。
+  _drawIssueShot(d) {
+    const cv = document.createElement('canvas');
+    cv.width = 640; cv.height = 420;
+    const x = cv.getContext('2d');
+    if (!x) return '';
+    const font = '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    const wrap = function (text, size, color, y, maxW, lineH, maxLines, bold) {
+      x.fillStyle = color;
+      x.font = (bold ? '600 ' : '') + size + 'px ' + font;
+      let line = '', yy = y, lines = 0;
+      const s = String(text || '');
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (x.measureText(line + ch).width > maxW) {
+          x.fillText(line, 32, yy);
+          lines++; yy += lineH; line = ch;
+          if (lines >= maxLines) return yy;
+        } else line += ch;
+      }
+      if (line) { x.fillText(line, 32, yy); yy += lineH; }
+      return yy;
+    };
+    x.fillStyle = '#FFF9F5'; x.fillRect(0, 0, 640, 420);
+    x.fillStyle = '#FF8C42'; x.fillRect(0, 0, 640, 62);
+    x.fillStyle = '#FFFFFF'; x.font = '600 25px ' + font;
+    x.fillText('学生问题现场 · 自动生成', 32, 40);
+    x.font = '15px ' + font; x.fillText(String(d.time || ''), 455, 39);
+
+    x.fillStyle = '#FFFFFF';
+    x.fillRect(20, 78, 600, 322);
+    x.strokeStyle = '#FFE0CC'; x.lineWidth = 1;
+    x.strokeRect(20.5, 78.5, 599, 321);
+
+    let y = 118;
+    x.fillStyle = '#3D2E1F'; x.font = '600 27px ' + font;
+    x.fillText(String(d.who || '同学') + ' 卡住了', 32, y);
+    y += 30;
+    x.fillStyle = '#8C7B6B'; x.font = '16px ' + font;
+    x.fillText(String(d.where || ''), 32, y);
+    y += 22;
+    x.strokeStyle = '#F0E6DC'; x.beginPath(); x.moveTo(32, y); x.lineTo(608, y); x.stroke();
+    y += 28;
+
+    x.fillStyle = '#E67329'; x.font = '600 15px ' + font; x.fillText('卡住的题', 32, y);
+    y = wrap(d.question || '（当前屏没有题干）', 20, '#3D2E1F', y + 26, 570, 27, 2, false) + 8;
+    x.fillStyle = '#E67329'; x.font = '600 15px ' + font; x.fillText('什么现象', 32, y);
+    y = wrap(d.typeCn + (d.detailCn ? ' · ' + d.detailCn : ''), 18, '#3D2E1F', y + 25, 570, 25, 2, false) + 6;
+    x.fillStyle = '#E67329'; x.font = '600 15px ' + font; x.fillText('设备 / 屏幕', 32, y);
+    y = wrap((d.dev || '') + ' · ' + (d.screen || ''), 17, '#5B5B63', y + 24, 570, 24, 1, false) + 4;
+    if (y < 350) {
+      x.fillStyle = '#E67329'; x.font = '600 15px ' + font; x.fillText('当时屏幕上还有', 32, y);
+      wrap(d.visible || '（无文字）', 15, '#8E8E97', y + 23, 570, 21, 2, false);
+    }
+    x.fillStyle = '#52A41A'; x.font = '600 16px ' + font;
+    x.fillText('系统已自动放行，孩子能继续做', 32, 386);
+    try { return (cv.toDataURL('image/jpeg', 0.62) || '').split(',')[1] || ''; }
+    catch (e) { return ''; }
   },
 
   // v246：后台同步 / 云端恢复的重绘会掐断正在播放的示范音 —— 家长反复报的
@@ -2514,7 +2646,11 @@ const App = {
       try { self._bindCheckinUpload(); } catch (e) {}
       // v208：上报这台手机的型号 / 浏览器；老师端拉设备档案。
       try { self._reportDevice(); } catch (e) {}
-      if (self.isTeacher()) { try { self._pullDeviceList(); } catch (e) {} }
+      if (self.isTeacher()) {
+        try { self._pullDeviceList(); } catch (e) {}
+        // v247：实时告警 —— 系统推送订阅 + 页面轮询兜底 + 桌面图标角标。
+        try { self._alertInit(); } catch (e) {}
+      }
       // 云同步 + 自动轮询（老师：下载名单再合并上传；学生：取班级分配）
       try {
         if (self.isTeacher()) {
@@ -5987,6 +6123,8 @@ const App = {
 
   async renderIssues() {
     const esc = this._escHtml.bind(this);
+    // v247：老师打开这一页 = 已读，桌面图标角标立刻清零。
+    try { this._alertSeen(); } catch (e) {}
     const status = this.state.issueStatus || 'open';
     const phone = this.state.issuePhone || '';
     const filters = [
@@ -6001,6 +6139,9 @@ const App = {
     const weekAll = await Api.listIssues(this.state.phone, { status: '', week_idx: week });
     this.state.weekIssues = weekAll || [];
     html += this._renderWeekIssueStrip(this._weekIssueSummary(this.state.weekIssues));
+
+    // v247：实时提醒开关放在最上面 —— 以前这些是「事后工单」，现在要当场播报。
+    html += this._renderAlertSettings();
 
     html += '<div class="flex gap-8 mb-8" style="flex-wrap:wrap">';
     filters.forEach(f => {
@@ -6049,9 +6190,14 @@ const App = {
     html += '<div class="card">';
     this.state.issues.forEach(it => {
       const when = it.created_at ? String(it.created_at).replace('T', ' ').slice(0, 16) : '';
-      html += '<div style="padding:10px 0;border-bottom:1px solid var(--line,#eee)">';
+      const rel = this._alertRelative(it.created_at);
+      const focus = this.state.issueFocus === it.id;
+      html += '<div class="amy-issue-row' + (focus ? ' amy-issue-flash' : '') + '"'
+        + ' data-issue-row="' + esc(it.id) + '"'
+        + ' style="padding:10px 0;border-bottom:1px solid var(--line,#eee)">';
       html += '<div style="font-size:13px;font-weight:600">' + esc(it.student_name || it.phone)
         + ' · ' + esc(this._issueTypeLabel(it.issue_type))
+        + (rel ? ' · <span style="color:var(--danger)">' + esc(rel) + '</span>' : '')
         + (it.occurrences > 1 ? ' · 出现 ' + Number(it.occurrences) + ' 次' : '') + '</div>';
       html += '<div class="fs-12 text-sub">' + esc(it.device_label || '设备未知')
         + ' · ' + esc(when)
@@ -6061,6 +6207,13 @@ const App = {
         + (Number(it.step_idx) >= 0 ? ' · 第' + (Number(it.step_idx) + 1) + '步' : '')
         + '</div>';
       if (it.question) html += '<div style="margin:6px 0;font-size:13px">' + esc(it.question) + '</div>';
+      // v247：一句话说明 + 自动生成的现场卡，老师不用再猜孩子当时看到了什么。
+      if (it.summary) html += '<div class="amy-issue-summary">' + esc(it.summary) + '</div>';
+      if (it.has_shot) {
+        html += '<a href="' + esc(Api.alertShotUrl(it.id)) + '" target="_blank" rel="noopener">'
+          + '<img class="amy-issue-shot" src="' + esc(Api.alertShotUrl(it.id))
+          + '" alt="问题现场卡" loading="lazy"></a>';
+      }
       if (it.detail) html += '<div class="fs-12 text-sub">' + esc(it.detail) + '</div>';
       if (it.status === 'open') {
         html += '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
@@ -6079,6 +6232,258 @@ const App = {
   setIssueStatus(v) { this.state.issueStatus = v; this.renderContent(); },
   setIssuePhone(v) { this.state.issuePhone = v; this.renderContent(); },
 
+  // ===== v247：实时告警（老师端，微信式消息 + 桌面图标角标）==============
+  //
+  // 家长 2026-12-06：「待处理点完也没什么反应，学生那时候早卡到另一题了，
+  // 再改已经迟了」。所以异常处理从「事后工单」改成「当场播报」：
+  //   · 学生一卡住，Worker 立刻给订阅过的老师设备发系统推送（App 关着也弹）
+  //   · 页面活着时还有 12 秒轮询兜底（安卓 / 微信里也能看到）
+  //   · 新消息从顶部一条条堆出来，桌面图标显示未读数字，点消息直达现场图
+  // 所有通知逻辑都包 try/catch，坏掉也绝不影响老师看作业、判过。
+
+  _alertStack() {
+    let el = document.getElementById('amy-alert-stack');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'amy-alert-stack';
+      el.className = 'amy-alert-stack';
+      document.body.appendChild(el);
+    }
+    return el;
+  },
+
+  _alertSetBadge(n) {
+    try {
+      if (typeof navigator === 'undefined' || !navigator.setAppBadge) return;
+      if (n > 0) navigator.setAppBadge(n);
+      else if (navigator.clearAppBadge) navigator.clearAppBadge();
+    } catch (e) {}
+  },
+
+  _alertInit() {
+    if (!this.isTeacher() || this._alertStarted) return;
+    this._alertStarted = true;
+    const self = this;
+    this._alertSince = '';
+    this._alertSeenIds = this._alertSeenIds || {};
+    try {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('message', function (e) {
+          if (!e.data) return;
+          if (e.data.type === 'amy-alert-badge') self._alertSetBadge(Number(e.data.count) || 0);
+          if (e.data.type === 'amy-alert-open' && e.data.id) self._alertOpen(e.data.id);
+          if (e.data.type === 'amy-alert-refresh') self._alertPoll();
+        });
+      }
+    } catch (e) {}
+    try {
+      this._alertTimer = setInterval(function () { self._alertPoll(); }, 12000);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') self._alertPoll();
+      });
+    } catch (e) {}
+    // 从系统通知点进来：index.html?tab=issues&issue=xxx
+    try {
+      const q = new URLSearchParams(location.search);
+      const focus = q.get('issue');
+      if (focus) {
+        this.state.issueFocus = focus;
+        setTimeout(function () { self._alertOpen(focus); }, 900);
+      }
+    } catch (e) {}
+    setTimeout(function () { self._alertPoll(); }, 1500);
+  },
+
+  async _alertPoll() {
+    if (!this.isTeacher() || !this.state.phone) return;
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+    const data = await Api.fetchAlerts(this.state.phone, this._alertSince || '');
+    if (!data || !data.ok) return;
+    const first = !this._alertSince;
+    this._alertSince = data.now || this._alertSince;
+    this._alertSetBadge(Number(data.unread) || 0);
+    const self = this;
+    // 首次进入只把「最近 15 分钟」当新消息堆出来，历史记录不刷屏。
+    const list = (data.alerts || []).filter(function (a) {
+      if (!a || !a.id || self._alertSeenIds[a.id]) return false;
+      if (first) {
+        const t = new Date(a.created_at).getTime();
+        if (!t || Date.now() - t > 15 * 60 * 1000) return false;
+      }
+      return true;
+    });
+    list.slice(0, 5).forEach(function (a) {
+      self._alertSeenIds[a.id] = 1;
+      self._alertShow(a);
+    });
+  },
+
+  _alertRelative(iso) {
+    const t = new Date(iso).getTime();
+    if (!t) return '';
+    const s = Math.max(0, Math.floor((Date.now() - t) / 1000));
+    if (s < 60) return '刚刚';
+    if (s < 3600) return Math.floor(s / 60) + ' 分钟前';
+    if (s < 86400) return Math.floor(s / 3600) + ' 小时前';
+    return String(iso).replace('T', ' ').slice(5, 16);
+  },
+
+  _alertShow(a) {
+    const stack = this._alertStack();
+    const el = document.createElement('div');
+    el.className = 'amy-alert-card';
+    el.setAttribute('data-issue', a.id);
+    const esc = this._escHtml.bind(this);
+    const shot = a.has_shot
+      ? '<img class="amy-alert-shot" src="' + esc(Api.alertShotUrl(a.id)) + '" alt="问题现场卡">'
+      : '';
+    el.innerHTML =
+      '<div class="amy-alert-hd"><span class="amy-alert-dot">🚨</span>'
+      + '<b>' + esc(a.title || '学生异常') + '</b>'
+      + '<span class="amy-alert-time">' + esc(this._alertRelative(a.created_at)) + '</span>'
+      + '<button class="amy-alert-x" aria-label="关闭">×</button></div>'
+      + '<div class="amy-alert-body">' + esc(a.body || '') + '</div>'
+      + shot
+      + '<div class="amy-alert-ft"><button class="amy-alert-go">查看现场 →</button>'
+      + '<button class="amy-alert-read">知道了</button></div>';
+    el.querySelector('.amy-alert-x').onclick = function () { el.remove(); };
+    el.querySelector('.amy-alert-read').onclick = function () { el.remove(); App._alertSeen(); };
+    el.querySelector('.amy-alert-go').onclick = function () { App._alertOpen(a.id); el.remove(); };
+    stack.insertBefore(el, stack.firstChild);
+    while (stack.children.length > 5) stack.removeChild(stack.lastChild);
+    // 页面在前台时再弹一条系统通知。iOS 页面内 new Notification 会抛错，
+    // 吞掉即可 —— 那条由 Service Worker 的 push 事件负责。
+    try {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        const n = new Notification(a.title || '学生异常', {
+          body: String(a.body || '').slice(0, 180),
+          icon: 'icons/icon-192.png', tag: 'amy-issue-' + a.id,
+        });
+        n.onclick = function () { App._alertOpen(a.id); n.close(); };
+      }
+    } catch (e) {}
+  },
+
+  _alertFeedback(msg) {
+    this.showToast(msg, 'info');
+    try {
+      const stack = this._alertStack();
+      const el = document.createElement('div');
+      el.className = 'amy-alert-card amy-alert-ok';
+      el.innerHTML = '<div class="amy-alert-body">' + this._escHtml(msg) + '</div>';
+      stack.insertBefore(el, stack.firstChild);
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 6000);
+    } catch (e) {}
+  },
+
+  async _alertSeen() {
+    try { await Api.markAlertsSeen(this.state.phone); } catch (e) {}
+    this._alertSetBadge(0);
+  },
+
+  async _alertOpen(id) {
+    this.state.issueFocus = id;
+    try {
+      if (this.state.currentTab === 'issues') this.renderContent();
+      else await this.switchTab('issues');
+    } catch (e) { try { this.renderContent(); } catch (e2) {} }
+    this._alertSeen();
+    const self = this;
+    setTimeout(function () {
+      const el = document.querySelector('[data-issue-row="' + id + '"]');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('amy-issue-flash');
+      }
+    }, 700);
+  },
+
+  _alertKeyToBytes(key) {
+    const s = String(key).replace(/-/g, '+').replace(/_/g, '/');
+    const pad = s.length % 4 ? '='.repeat(4 - (s.length % 4)) : '';
+    const raw = atob(s + pad);
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  },
+
+  async enableRealtimeAlerts() {
+    const setStatus = function (t) {
+      const s = document.getElementById('amy-alert-status');
+      if (s) s.textContent = t;
+    };
+    try {
+      if (typeof Notification === 'undefined' || !('PushManager' in window)
+          || !('serviceWorker' in navigator)) {
+        setStatus('⚠️ 这个浏览器不支持后台推送，已自动改用「打开 App 就弹消息」');
+        this.showToast('已开启页面内实时提醒', 'info');
+        return;
+      }
+      setStatus('正在申请通知权限…');
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') {
+        setStatus('⚠️ 通知权限没给，页面内提醒仍会弹。到手机 设置 → 通知 允许本应用即可。');
+        this.showToast('没拿到通知权限，页面内提醒仍会弹', 'warn');
+        return;
+      }
+      const cfg = await Api.pushConfig();
+      if (!cfg || !cfg.enabled || !cfg.key) {
+        setStatus('⚠️ 后台推送还没配好，已自动改用「打开 App 就弹消息」');
+        return;
+      }
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: this._alertKeyToBytes(cfg.key),
+        });
+      }
+      const r = await Api.pushSubscribe(this.state.phone, sub.toJSON(),
+        (navigator.userAgent || '').slice(0, 300));
+      if (!r || !r.ok) { setStatus('⚠️ 登记失败，页面内提醒仍会弹'); return; }
+      // 老师号写进 SW 也能读到的缓存：SW 收到 push 时要带它去拉通知文案。
+      try {
+        const cache = await caches.open('amy-alert-meta-v1');
+        await cache.put('/__alert_teacher__', new Response(this.state.phone));
+      } catch (e) {}
+      setStatus('✅ 后台实时提醒已开启：App 关着也会像微信一样弹消息');
+      this.showToast('✅ 已开启，有学生卡住会立刻弹消息', 'info');
+      this.renderContent();
+    } catch (e) {
+      setStatus('⚠️ 开启失败（' + String((e && e.message) || e).slice(0, 60) + '），页面内提醒仍会弹');
+    }
+  },
+
+  async testRealtimeAlert() {
+    const r = await Api.pushTest(this.state.phone);
+    if (!r || !r.ok) { this.showToast('⚠️ 测试发送失败', 'warn'); return; }
+    if (r.skipped) { this.showToast('后台推送未配置，页面内提醒正常', 'warn'); return; }
+    this.showToast('📨 已发往 ' + (r.sent || 0) + ' 台设备，看手机通知栏', 'info');
+  },
+
+  _renderAlertSettings() {
+    const esc = this._escHtml.bind(this);
+    const supported = (typeof Notification !== 'undefined' && 'PushManager' in window);
+    const perm = (typeof Notification !== 'undefined') ? Notification.permission : 'unsupported';
+    let status;
+    if (!supported) status = '⚠️ 当前浏览器不支持后台推送，已自动启用「打开 App 就弹消息」';
+    else if (perm === 'granted') status = '✅ 通知已授权；点一次「开启实时提醒」把这台设备绑定上';
+    else if (perm === 'denied') status = '⚠️ 通知被拒了：手机 设置 → 通知 里允许本应用，或直接用页面内提醒';
+    else status = '🔔 还没开启：点下面的按钮，允许通知后就能像微信一样收消息';
+    return '<div class="card mb-16 amy-alert-settings">'
+      + '<div class="card-title fs-12">🔔 实时提醒 <span class="text-sub">（学生卡住当场就推给你，不用等事后再点）</span></div>'
+      + '<div id="amy-alert-status" class="fs-12 mt-8">' + esc(status) + '</div>'
+      + '<div class="flex gap-8 mt-8" style="flex-wrap:wrap">'
+      + '<button class="btn btn-sm" onclick="App.enableRealtimeAlerts()">🔔 开启实时提醒</button>'
+      + '<button class="btn btn-outline btn-sm" onclick="App.testRealtimeAlert()">📨 发一条测试通知</button>'
+      + '<button class="btn btn-outline btn-sm" onclick="App._alertSeen()">清空未读</button>'
+      + '</div>'
+      + '<div class="fs-12 text-sub mt-8">手机桌面图标会显示未读条数；点通知直接跳到这条异常的现场图。'
+      + 'iPhone 需 iOS 16.4+ 且把本页「添加到主屏幕」；微信里直接打开只能收到页面内提醒。</div>'
+      + '</div>';
+  },
+
   async resolveIssue(id, action) {
     const msg = action === 'pass'
       ? '确认判过？学生下次打开会自动从这道题继续。'
@@ -6086,7 +6491,12 @@ const App = {
     if (typeof confirm === 'function' && !confirm(msg)) return;
     const r = await Api.resolveIssue(id, action, action === 'pass' ? '老师判过' : '老师已处理', this.state.phone);
     if (!r) { this.showToast('⚠️ 处理失败，请重试', 'warn'); return; }
-    this.showToast(action === 'pass' ? '✅ 已判过，学生下次打开自动继续' : '✅ 已标记处理');
+    // v247：老师原话「点完没太大反应」。给一条明确、醒目、说清当下状态的
+    // 回执并清角标。学生端当时就已自动放行继续做了，这个按钮不再是补救。
+    this._alertFeedback(action === 'pass'
+      ? '✅ 已判过 · 这条现场已归档；学生端卡住时系统就自动放行了，不用再等老师点'
+      : '✅ 已标记处理 · 未读已清，这条不会再提醒');
+    try { this._alertSeen(); } catch (e) {}
     this.renderContent();
   },
 

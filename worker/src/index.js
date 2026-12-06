@@ -86,14 +86,20 @@ export default {
     }
 
     // v244：出错留痕、老师手动判过、跨设备做题进度。
+    // v247：把 ctx 传进去 —— 异常入库后要用 waitUntil 异步把「现场图 + 说明」
+    // 推给老师，绝不能让推送网络等待卡住孩子的上报请求。
     if (url.pathname.startsWith('/api/issues')) {
-      return cors(await issuesApi(request, url, env), env);
+      return cors(await issuesApi(request, url, env, ctx), env);
     }
     if (url.pathname.startsWith('/api/manual-pass')) {
       return cors(await manualPassApi(request, url, env), env);
     }
     if (url.pathname.startsWith('/api/progress')) {
       return cors(await progressApi(request, url, env), env);
+    }
+    // v247：实时告警 —— 现场图 / 人话说明 / 系统推送订阅 / 未读角标。
+    if (url.pathname.startsWith('/api/push') || url.pathname.startsWith('/api/alerts')) {
+      return cors(await alertsApi(request, url, env, ctx), env);
     }
 
     return cors(json({ error: 'not_found' }, 404), env);
@@ -2969,7 +2975,14 @@ async function ensureSupportTables(db) {
        teacher       TEXT,
        occurrences   INTEGER NOT NULL DEFAULT 1,
        created_at    TEXT NOT NULL,
-       resolved_at   TEXT
+       resolved_at   TEXT,
+       -- v247：异常发生当下的「现场」。summary 是给老师看的一句话说明，
+       -- shot 是自动画出来的现场卡（jpeg base64），snapshot 是现场结构化数据，
+       -- pushed 标记这条有没有广播过。
+       summary       TEXT,
+       shot          TEXT,
+       snapshot      TEXT,
+       pushed        INTEGER NOT NULL DEFAULT 0
      )`
   ).run();
   await db.prepare(
@@ -3012,6 +3025,32 @@ async function ensureSupportTables(db) {
   await db.prepare('CREATE INDEX IF NOT EXISTS idx_issues_status ON student_issues(status, created_at)').run();
   await db.prepare('CREATE INDEX IF NOT EXISTS idx_issues_phone ON student_issues(phone)').run();
   await db.prepare('CREATE INDEX IF NOT EXISTS idx_manual_pass_phone ON manual_passes(phone)').run();
+  // v247：线上是老库（CREATE TABLE IF NOT EXISTS 不会补列），逐列幂等补。
+  // SQLite 不支持一次 ADD 多列，且重复 ADD 会抛错 —— 一律吞掉，判空靠读时兜底。
+  const addCols = [
+    'ALTER TABLE student_issues ADD COLUMN summary TEXT',
+    'ALTER TABLE student_issues ADD COLUMN shot TEXT',
+    'ALTER TABLE student_issues ADD COLUMN snapshot TEXT',
+    'ALTER TABLE student_issues ADD COLUMN pushed INTEGER NOT NULL DEFAULT 0',
+  ];
+  for (const sql of addCols) { try { await db.prepare(sql).run(); } catch (e) {} }
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS push_subscriptions (
+       endpoint   TEXT PRIMARY KEY,
+       teacher    TEXT NOT NULL,
+       p256dh     TEXT,
+       auth       TEXT,
+       ua         TEXT,
+       created_at TEXT NOT NULL
+     )`
+  ).run();
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS alert_state (
+       teacher   TEXT PRIMARY KEY,
+       seen_at   TEXT NOT NULL,
+       updated_at TEXT NOT NULL
+     )`
+  ).run();
   supportTablesReady = true;
 }
 
@@ -3037,7 +3076,7 @@ function mergeLedger(oldJson, incoming, cap) {
   return JSON.stringify(rows.slice(-cap));
 }
 
-async function issuesApi(request, url, env) {
+async function issuesApi(request, url, env, ctx) {
   const db = env.DB;
   if (!db) return json({ error: 'no_db' }, 500);
   const path = url.pathname;
@@ -3059,6 +3098,14 @@ async function issuesApi(request, url, env) {
     const day = intOr(b.day_idx, -1);
     const detail = clean(b.detail, 600);
     const device = clean(b.device_label, 120);
+    // v247：学生端自动生成的「现场」—— 一句话说明 + 结构化快照 + 现场卡 jpeg。
+    // shot 是纯 base64（学生端已去掉 data: 前缀）。只认字符白名单 + 200KB 上限，
+    // 避免有人往 D1 里塞任意大文件；拿不到就当没有图，绝不让学生上报失败。
+    const summary = clean(b.summary, 600);
+    const snapshot = clean(b.snapshot, 2000);
+    let shot = String(b.shot == null ? '' : b.shot).trim();
+    if (shot.indexOf('data:image') === 0) shot = shot.slice(shot.indexOf(',') + 1);
+    if (shot.length > 200000 || !/^[A-Za-z0-9+/=\s]+$/.test(shot)) shot = '';
     const cutoff = new Date(Date.now() - 120000).toISOString();
     const dup = await db.prepare(
       `SELECT id FROM student_issues
@@ -3069,8 +3116,12 @@ async function issuesApi(request, url, env) {
     if (dup) {
       await db.prepare(
         `UPDATE student_issues SET occurrences = occurrences + 1, detail = ?1,
-           device_label = ?2, client_ver = ?3, ua = ?4 WHERE id = ?5`
-      ).bind(detail, device, intOr(b.client_ver, 0), clean(b.ua, 400), dup.id).run();
+           device_label = ?2, client_ver = ?3, ua = ?4,
+           summary = COALESCE(?6, summary), shot = COALESCE(?7, shot),
+           snapshot = COALESCE(?8, snapshot) WHERE id = ?5`
+      ).bind(detail, device, intOr(b.client_ver, 0), clean(b.ua, 400), dup.id,
+             summary || null, shot || null, snapshot || null).run();
+      // 同一题 2 分钟内只累加次数、不重复推 —— 真推了老师手机会像刷屏。
       return json({ ok: true, deduped: true, id: dup.id });
     }
     const id = supportId();
@@ -3078,14 +3129,20 @@ async function issuesApi(request, url, env) {
       `INSERT INTO student_issues
          (id, student_id, student_name, student_class, phone, device_label, device_id,
           week_idx, day_idx, module_idx, q_idx, step_idx, step_kind, question,
-          issue_type, detail, client_ver, ua, status, occurrences, created_at)
-       VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,'open',1,?19)`
+          issue_type, detail, client_ver, ua, status, occurrences, created_at,
+          summary, shot, snapshot, pushed)
+       VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,'open',1,?19,?20,?21,?22,0)`
     ).bind(
       id, sid, clean(b.student_name, 60), clean(b.student_class, 60), phone,
       device, clean(b.device_id, 120), intOr(b.week_idx, 0), day, mi, qi,
       intOr(b.step_idx, -1), clean(b.step_kind, 30), clean(b.question, 300),
-      type, detail, intOr(b.client_ver, 0), clean(b.ua, 400), now
+      type, detail, intOr(b.client_ver, 0), clean(b.ua, 400), now,
+      summary, shot, snapshot
     ).run();
+    // 先回包给孩子，再在后台把这条播报给老师。推送走网络，绝不能拖住上报。
+    if (ctx && typeof ctx.waitUntil === 'function') {
+      ctx.waitUntil(pushIssueAlert(env, id).catch(function () {}));
+    }
     return json({ ok: true, id: id });
   }
 
@@ -3096,7 +3153,15 @@ async function issuesApi(request, url, env) {
     const rawStatus = url.searchParams.get('status');
     const status = rawStatus === null ? 'open' : clean(rawStatus, 20);
     const phone = clean(url.searchParams.get('phone'), 30);
-    let sql = 'SELECT * FROM student_issues WHERE 1=1';
+    // v247：显式列，绝不 SELECT * —— shot 是现场卡 jpeg 的 base64，
+    // 一条几十 KB，200 条能把老师手机拖死。列表只要「有没有图」这个标记。
+    let sql = `SELECT id, student_id, student_name, student_class, phone,
+                      device_label, device_id, week_idx, day_idx, module_idx,
+                      q_idx, step_idx, step_kind, question, issue_type, detail,
+                      client_ver, ua, status, resolution, teacher, occurrences,
+                      created_at, resolved_at, summary, snapshot, pushed,
+                      CASE WHEN shot IS NOT NULL AND shot <> '' THEN 1 ELSE 0 END AS has_shot
+                 FROM student_issues WHERE 1=1`;
     const args = [];
     if (status) { sql += ' AND status = ?1'; args.push(status); }
     if (phone) { sql += ' AND phone = ?' + (args.length + 1); args.push(phone); }
@@ -3136,6 +3201,240 @@ async function issuesApi(request, url, env) {
       }, now);
     }
     return json({ ok: true, status: status });
+  }
+
+  return json({ error: 'not_found' }, 404);
+}
+
+// ===== v247：实时告警 —— 让老师在「学生卡住的当下」就收到 =====
+//
+// 家长 2026-12-06：老师端异常处理是「事后工单」，等老师点开待处理，孩子
+// 早被自动放行到下一题了，点按钮已经没意义。现在异常一入库就主动播报：
+//   · 学生端自动画一张「现场卡」+ 一句人话说明（不用真的截屏，网页截不了自己）
+//   · Worker 用 VAPID 给订阅过的老师设备发系统推送（主屏 PWA 关着也能弹）
+//   · 老师端还有轮询 + 页面内横幅 + 图标角标做兜底（安卓/微信里也能看到）
+//
+// 推送刻意**不带 payload**：RFC 8291 的 aes128gcm 加密在 Workers 上又长又脆；
+// 无 body 的 push 只需 VAPID 的 JWT 签名，Service Worker 收到后自己拉
+// /api/alerts/latest 拿文案和图。少一大半代码，也少一大半线上事故。
+
+function b64url(v) {
+  let s;
+  if (typeof v === 'string') {
+    s = btoa(unescape(encodeURIComponent(v)));
+  } else {
+    const bytes = new Uint8Array(v);
+    let raw = '';
+    for (let i = 0; i < bytes.length; i++) raw += String.fromCharCode(bytes[i]);
+    s = btoa(raw);
+  }
+  return s.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+// VAPID Authorization 头。私钥是 P-256 JWK，放在 wrangler secret 里，
+// 绝不写进代码（仓库是公开的）。WebCrypto 的 ECDSA 签名返回 raw r||s，
+// 正好就是 JWT ES256 要的格式，不用做 DER 转换。
+async function vapidAuth(endpoint, env) {
+  const aud = new URL(endpoint).origin;
+  const exp = Math.floor(Date.now() / 1000) + 12 * 3600;
+  const h = b64url(JSON.stringify({ typ: 'JWT', alg: 'ES256' }));
+  const p = b64url(JSON.stringify({ aud: aud, exp: exp, sub: 'mailto:teacher@amyeng.top' }));
+  const signingInput = h + '.' + p;
+  const jwk = typeof env.VAPID_PRIVATE_KEY === 'string'
+    ? JSON.parse(env.VAPID_PRIVATE_KEY) : env.VAPID_PRIVATE_KEY;
+  const key = await crypto.subtle.importKey(
+    'jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign(
+    { name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(signingInput));
+  return 'vapid t=' + signingInput + '.' + b64url(sig) + ', k=' + env.VAPID_PUBLIC_KEY;
+}
+
+async function broadcastPush(env) {
+  // 没配 VAPID secret 就整段跳过：告警接口、轮询、页面横幅照常工作，
+  // 只是没有「网页关着也能弹」的系统通知，绝不影响孩子上报。
+  if (!env.VAPID_PRIVATE_KEY || !env.VAPID_PUBLIC_KEY) return { sent: 0, skipped: true };
+  const rows = await env.DB.prepare('SELECT endpoint FROM push_subscriptions').all();
+  const subs = (rows && rows.results) || [];
+  let sent = 0;
+  await Promise.all(subs.map(async (s) => {
+    try {
+      const authorization = await vapidAuth(s.endpoint, env);
+      const res = await fetch(s.endpoint, {
+        method: 'POST',
+        headers: { 'TTL': '86400', 'Authorization': authorization },
+      });
+      // 订阅过期 / 用户撤销授权：删掉，别一直给死端点发。
+      if (res.status === 404 || res.status === 410 || res.status === 403) {
+        await env.DB.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?1')
+          .bind(s.endpoint).run();
+      } else if (res.ok) sent++;
+    } catch (e) { /* 单台设备发不出去不能拖垮其他设备 */ }
+  }));
+  return { sent: sent, skipped: false };
+}
+
+async function pushIssueAlert(env, id) {
+  try {
+    await env.DB.prepare('UPDATE student_issues SET pushed = 1 WHERE id = ?1').bind(id).run();
+    await broadcastPush(env);
+  } catch (e) { /* 推送失败不影响异常已经落库 */ }
+}
+
+const ISSUE_CN = {
+  tts_no_sound: '示范音没出声', mic_failed: '麦克风打不开',
+  transcribe_failed: '语音识别失败', read_stuck: '连续读不过',
+  gate_stuck: '反复不过', sync_failed: '同步失败', manual: '老师判过',
+};
+
+function alertTitle(r) {
+  return '🚨 ' + (r.student_name || '有学生') + ' 卡住了';
+}
+
+function alertBody(r) {
+  if (r.summary) return String(r.summary).slice(0, 600);
+  const who = r.student_name || '有学生';
+  const where = '第' + (Number(r.day_idx) + 1) + '天 第' + (Number(r.step_idx) + 1) + '步';
+  const what = ISSUE_CN[r.issue_type] || '出现异常';
+  const q = r.question ? '「' + String(r.question).slice(0, 60) + '」' : '';
+  const dev = r.device_label ? ' · ' + r.device_label : '';
+  return who + ' 在 ' + where + q + ' ' + what + dev
+    + '。系统已自动放行，孩子能继续做，这条只是把现场告诉你。';
+}
+
+function mapAlertRows(rows) {
+  return ((rows && rows.results) || []).map(function (r) {
+    return {
+      id: r.id, student_name: r.student_name || '', student_class: r.student_class || '',
+      issue_type: r.issue_type || '', day_idx: r.day_idx, module_idx: r.module_idx,
+      q_idx: r.q_idx, step_idx: r.step_idx, step_kind: r.step_kind || '',
+      question: r.question || '', detail: r.detail || '', summary: r.summary || '',
+      snapshot: r.snapshot || '', device_label: r.device_label || '',
+      occurrences: r.occurrences || 1, created_at: r.created_at,
+      has_shot: !!r.has_shot, title: alertTitle(r), body: alertBody(r),
+    };
+  });
+}
+
+async function alertsApi(request, url, env, ctx) {
+  const db = env.DB;
+  if (!db) return json({ error: 'no_db' }, 500);
+  const path = url.pathname;
+  const clean = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 120);
+  const now = new Date().toISOString();
+  const EPOCH = '1970-01-01T00:00:00.000Z';
+  await ensureSupportTables(db);
+
+  // 前端订阅前先问：这台 Worker 配好系统推送没有。
+  if (path === '/api/push/config' && request.method === 'GET') {
+    return json({
+      ok: true,
+      enabled: !!(env.VAPID_PRIVATE_KEY && env.VAPID_PUBLIC_KEY),
+      key: env.VAPID_PUBLIC_KEY || '',
+    });
+  }
+
+  // 老师端主屏 PWA 点「开启实时提醒」后登记订阅。
+  if (path === '/api/push/subscribe' && request.method === 'POST') {
+    const b = await readJsonBody(request);
+    if (!b || !isTeacher(b)) return json({ error: 'forbidden' }, 403);
+    const sub = b.subscription || {};
+    const ep = clean(sub.endpoint, 500);
+    const keys = sub.keys || {};
+    if (!ep || ep.indexOf('https://') !== 0) return json({ error: 'bad_endpoint' }, 400);
+    await db.prepare(
+      `INSERT INTO push_subscriptions (endpoint, teacher, p256dh, auth, ua, created_at)
+       VALUES (?1,?2,?3,?4,?5,?6)
+       ON CONFLICT(endpoint) DO UPDATE SET teacher=excluded.teacher,
+         p256dh=excluded.p256dh, auth=excluded.auth, ua=excluded.ua`
+    ).bind(ep, clean(b.teacher, 30), clean(keys.p256dh, 200), clean(keys.auth, 200),
+           clean(b.ua, 300), now).run();
+    return json({ ok: true });
+  }
+
+  if (path === '/api/push/unsubscribe' && request.method === 'POST') {
+    const b = await readJsonBody(request);
+    if (!b || !isTeacher(b)) return json({ error: 'forbidden' }, 403);
+    await db.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?1')
+      .bind(clean(b.endpoint, 500)).run();
+    return json({ ok: true });
+  }
+
+  // 老师端「发一条测试通知」自检：确认手机真的能收到。
+  if (path === '/api/push/test' && request.method === 'POST') {
+    const b = await readJsonBody(request);
+    if (!b || !isTeacher(b)) return json({ error: 'forbidden' }, 403);
+    const r = await broadcastPush(env);
+    return json(Object.assign({ ok: true }, r));
+  }
+
+  // 页面开着时的兜底轮询：拿新异常 + 未读数（给桌面图标角标用）。
+  if (path === '/api/alerts' && request.method === 'GET') {
+    const teacher = clean(url.searchParams.get('teacher'), 30);
+    if (!isTeacherPhone(teacher)) return json({ error: 'forbidden' }, 403);
+    const since = clean(url.searchParams.get('since'), 40) || EPOCH;
+    const rows = await db.prepare(
+      `SELECT id, student_name, student_class, issue_type, day_idx, module_idx,
+              q_idx, step_idx, step_kind, question, detail, summary, snapshot,
+              device_label, occurrences, created_at,
+              CASE WHEN shot IS NOT NULL AND shot <> '' THEN 1 ELSE 0 END AS has_shot
+         FROM student_issues WHERE status = 'open' AND created_at > ?1
+         ORDER BY created_at DESC LIMIT 20`
+    ).bind(since).all();
+    const seen = await db.prepare('SELECT seen_at FROM alert_state WHERE teacher = ?1')
+      .bind(teacher).first();
+    const cnt = await db.prepare(
+      'SELECT COUNT(*) AS n FROM student_issues WHERE status = ?1 AND created_at > ?2'
+    ).bind('open', (seen && seen.seen_at) || EPOCH).first();
+    return json({ ok: true, alerts: mapAlertRows(rows),
+                  unread: (cnt && cnt.n) || 0, now: now });
+  }
+
+  // Service Worker 收到 push 后拉这一条拿通知文案。只吐最小化字段，
+  // 不带手机号 / UA / 设备 id；teacher 走白名单校验。
+  if (path === '/api/alerts/latest' && request.method === 'GET') {
+    const teacher = clean(url.searchParams.get('teacher'), 30);
+    if (!isTeacherPhone(teacher)) return json({ ok: true, empty: true });
+    const r = await db.prepare(
+      `SELECT id, student_name, issue_type, day_idx, step_idx, question, summary,
+              detail, device_label, created_at,
+              CASE WHEN shot IS NOT NULL AND shot <> '' THEN 1 ELSE 0 END AS has_shot
+         FROM student_issues WHERE status = 'open' ORDER BY created_at DESC LIMIT 1`
+    ).first();
+    const stale = !r || (Date.now() - new Date(r.created_at).getTime() > 30 * 60 * 1000);
+    if (stale) {
+      return json({ ok: true, empty: true, id: '',
+        title: '✅ 实时提醒已开启',
+        body: '学生一卡住，这里会立刻弹出「谁 · 哪道题 · 现场图」' });
+    }
+    return json({ ok: true, empty: false, id: r.id,
+      title: alertTitle(r), body: alertBody(r), has_shot: !!r.has_shot,
+      url: './index.html?tab=issues&issue=' + r.id });
+  }
+
+  // 通知 / 老师端页面里显示现场卡。图片单独取，列表接口不塞 base64。
+  if (path === '/api/alerts/shot' && request.method === 'GET') {
+    const id = clean(url.searchParams.get('id'), 80);
+    if (!id) return new Response('', { status: 400 });
+    const r = await db.prepare('SELECT shot FROM student_issues WHERE id = ?1').bind(id).first();
+    if (!r || !r.shot) return new Response('', { status: 404 });
+    try {
+      const bin = Uint8Array.from(atob(r.shot), function (c) { return c.charCodeAt(0); });
+      return new Response(bin, { status: 200, headers: {
+        'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400',
+      } });
+    } catch (e) { return new Response('', { status: 404 }); }
+  }
+
+  // 老师看过 / 点开异常页 → 清未读角标。
+  if (path === '/api/alerts/seen' && request.method === 'POST') {
+    const b = await readJsonBody(request);
+    if (!b || !isTeacher(b)) return json({ error: 'forbidden' }, 403);
+    await db.prepare(
+      `INSERT INTO alert_state (teacher, seen_at, updated_at) VALUES (?1,?2,?2)
+       ON CONFLICT(teacher) DO UPDATE SET seen_at=excluded.seen_at,
+         updated_at=excluded.updated_at`
+    ).bind(clean(b.teacher, 30), now).run();
+    return json({ ok: true });
   }
 
   return json({ error: 'not_found' }, 404);
