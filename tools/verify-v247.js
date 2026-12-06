@@ -31,10 +31,10 @@ async function main() {
   const deploy = read('tools/deploy-cf.sh');
 
   console.log('\n【1】版本钉子 247');
-  ok(/name="app-version" content="248"/.test(html), 'index.html meta = 247');
-  ok(/var CACHE_NAME = 'amy-english-v248';/.test(sw) && /var V = 248;/.test(sw),
+  ok(/name="app-version" content="249"/.test(html), 'index.html meta = 247');
+  ok(/var CACHE_NAME = 'amy-english-v249';/.test(sw) && /var V = 249;/.test(sw),
      'sw.js 缓存名 + V 都是 247');
-  ok((html.match(/\?v=248/g) || []).length === 10, '首页 10 处脚本引用 ?v=248');
+  ok((html.match(/\?v=249/g) || []).length === 11, '首页 11 处脚本引用 ?v=249');
   ok(!/\?v=246/.test(html) && !/amy-english-v246/.test(sw), '没有 246 版本引用残留');
   // v246 历史注释 / rgba(47,125,246,.10) 颜色值必须原样保留，不能误伤
   ok(/v246：把真实视口高度钉进/.test(html) && /rgba\(47,125,246,\.10\)/.test(html),
@@ -43,14 +43,14 @@ async function main() {
   console.log('\n【2】学生端：异常瞬间自动生成现场');
   ok(/_issueLiveShot\(type, detail, extra/.test(app), '_issue 调用 _issueLiveShot');
   ok(/_drawIssueShot\(d\) \{/.test(app), '有 Canvas 自绘现场卡函数');
-  ok(/cv\.width = 640; cv\.height = 420;/.test(app), '现场卡尺寸固定 640x420');
-  ok(/toDataURL\('image\/jpeg', 0\.62\)/.test(app), '输出压缩 jpeg（控制包体）');
+  ok(/cv\.width = 960; cv\.height = 630;/.test(app), '现场卡 1.5 倍高清 960x630');
+  ok(/toDataURL\('image\/jpeg', 0\.82\)/.test(app), '输出压缩 jpeg（控制包体）');
   ok(/summary: live\.summary \|\| ''/.test(app)
      && /snapshot: live\.snapshot \|\| ''/.test(app)
      && /shot: live\.shot \|\| ''/.test(app), '三个现场字段都随异常上报');
   ok(/let live = \{\};[\s\S]{0,200}try \{[\s\S]{0,300}_issueLiveShot/.test(app),
      '现场生成整体包在 try/catch 里');
-  ok(!/await Api\.reportIssue/.test(app), '上报仍是 fire-and-forget，不阻塞孩子做题');
+  ok(!/await Api\.reportIssue\(/.test(app), '上报仍是 fire-and-forget，不阻塞孩子做题');
   ok(/let visible = '';[\s\S]{0,300}content-area/.test(app),
      '采集了当时屏幕上可见的文字');
   ok(/系统已自动放行/.test(app), '说明里讲清「孩子已能继续做」，不让老师白着急');
@@ -88,8 +88,8 @@ async function main() {
      '刻意不加密 payload（无 body push，SW 自己拉文案）');
   ok(/ctx\.waitUntil\(pushIssueAlert/.test(worker), '异常入库后异步广播');
   ok(/issuesApi\(request, url, env, ctx\)/.test(worker), 'ctx 已传进 issuesApi');
-  ok(/shot\.length > 200000/.test(worker) && /A-Za-z0-9\+\/=\\s/.test(worker),
-     '现场图有 200KB 上限 + base64 字符白名单');
+  ok(/shot\.length > 900000/.test(worker) && /A-Za-z0-9\+\/=\\s/.test(worker),
+     '现场图有 900KB 上限 + base64 字符白名单（够真实屏幕截图）');
   ok(!/SELECT \* FROM student_issues WHERE 1=1/.test(worker),
      '老师端列表不再 SELECT *（否则图片 base64 撑爆页面）');
   ok(/CASE WHEN shot IS NOT NULL AND shot <> '' THEN 1 ELSE 0 END AS has_shot/.test(worker),
@@ -113,7 +113,7 @@ async function main() {
   ok(/opts\.image = '\.\/api\/alerts\/shot\?id='/.test(sw), '通知挂上现场大图');
   ok(/tab=issues&issue=/.test(sw), '点通知直接跳到那条异常');
   ok(/amy-alert-refresh/.test(sw), '通知页面刷新横幅与角标');
-  ok(/var V = 248;/.test(sw), 'SW 版本同步 247');
+  ok(/var V = 249;/.test(sw), 'SW 版本同步 247');
 
   console.log('\n【5】老师端：订阅 / 轮询 / 微信式横幅 / 角标 / 现场卡');
   ok(/_alertInit\(\)/.test(app) && /_alertInit\(\); \} catch \(e\) \{\}/.test(app),
@@ -145,8 +145,8 @@ async function main() {
   });
   ok(/\.amy-alert-stack\{/.test(html) && /\.amy-alert-card\{/.test(html)
      && /\.amy-issue-shot\{/.test(html), '告警样式已注入');
-  ok(/门禁 8\/9/.test(deploy) && /verify-v247\.js/.test(deploy),
-     '发版门禁升到 9 道，含 v247');
+  ok(/门禁 8\/\d+/.test(deploy) && /verify-v247\.js/.test(deploy),
+     '发版门禁含 v247（第 8 道，当前共 10 道）');
 
   console.log('\n【7】行为测试：真跑一遍 VAPID 的 P-256 签名 / 验签');
   try {

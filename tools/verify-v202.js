@@ -129,9 +129,9 @@ ok('CSS 给同一条状态栏加了名次、姓名、错题、打卡的样式', 
   assert(!/:has\(/.test(blockCssOnly) && !/100dvh/.test(blockCssOnly), '融合样式用了老浏览器不支持的语法');
 });
 ok('版本钉子统一到 v202', () => {
-  assert(/name="app-version" content="248"/.test(html));
-  assert.strictEqual((html.match(/\?v=248/g) || []).length, 10, '首页 10 处脚本引用');
-  assert(/var CACHE_NAME = 'amy-english-v248';/.test(swSrc) && /var V = 248;/.test(swSrc));
+  assert(/name="app-version" content="249"/.test(html));
+  assert.strictEqual((html.match(/\?v=249/g) || []).length, 11, '首页 11 处脚本引用');
+  assert(/var CACHE_NAME = 'amy-english-v249';/.test(swSrc) && /var V = 249;/.test(swSrc));
 });
 
 // ------------------------------------------------------------- 真跑融合数据

@@ -32,14 +32,14 @@ async function main() {
   const deploy = read('tools/deploy-cf.sh');
 
   console.log('[1] 版本号 248');
-  ok(/app-version" content="248"/.test(html), 'index.html 已是 v248');
-  ok((html.match(/\?v=248/g) || []).length === 10, '首页 10 处脚本引用都是 ?v=248');
+  ok(/app-version" content="249"/.test(html), 'index.html 已是 v248');
+  ok((html.match(/\?v=249/g) || []).length === 11, '首页 11 处脚本引用都是 ?v=249');
   ok(!/\?v=247/.test(html), '没有残留 ?v=247');
-  ok(/var CACHE_NAME = 'amy-english-v248';/.test(sw) && /var V = 248;/.test(sw),
+  ok(/var CACHE_NAME = 'amy-english-v249';/.test(sw) && /var V = 249;/.test(sw),
     'sw.js 缓存名 / 版本号已升');
-  ok(/门禁 9\/9/.test(deploy) && /node tools\/verify-v248\.js/.test(deploy),
-    'v248 已接入发版门禁 9/9');
-  ok(/九道发版门禁全部通过/.test(deploy), '部署脚本文案同步为九道');
+  ok(/门禁 9\/10/.test(deploy) && /node tools\/verify-v248\.js/.test(deploy),
+    'v248 已接入发版门禁 9/10');
+  ok(/十道发版门禁全部通过/.test(deploy), '部署脚本文案同步为九道');
 
   console.log('[2] 服务端：留痕 / 体检 / 不再误删订阅');
   ok(/CREATE TABLE IF NOT EXISTS push_log/.test(worker), 'push_log 表已建');
@@ -93,7 +93,7 @@ async function main() {
   ok(/async _alertRefreshStatus\(\)/.test(app) && /Api\.pushStatus\(this\.state\.phone\)/
     .test(app), '体检结果可刷新');
   ok(/_alertDiagHtml\(s\)/.test(app) && /key_match/.test(app)
-    && /已绑定 /.test(app), '设置区显示密钥配对与已绑定台数');
+    && /后台推送设备 /.test(app), '设置区显示密钥配对与后台推送设备台数');
   ok(/const step = function \(name, detail\)/.test(app)
     && /Api\.pushDiag\(self\.state\.phone, name/.test(app), '开启流程每一步上报');
   ok(/self\.showToast\('⚠️ ' \+ msg, 'warn'\)/.test(app), '失败分支必弹醒目提示');
@@ -108,7 +108,7 @@ async function main() {
     .test(app), '★ 点测试时自动补登记，自愈上次失败');
   ok(/已发往 ' \+ n \+ ' 台设备/.test(app)
     && /服务器有 ' \+ total/.test(app)
-    && /服务器还没绑定任何设备/.test(app), '三种结果都写清楚');
+    && /后台推送设备 0 台/.test(app), '三种结果都写清楚');
   ok(/Number\(r\.total \|\| 0\)/.test(app) && /r\.errors && r\.errors\[0\]/.test(app),
     '把订阅总数与失败原因呈现给老师');
   ok(/await this\._alertRefreshStatus\(\)/.test(app), '测试后刷新体检结果');

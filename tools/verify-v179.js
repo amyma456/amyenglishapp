@@ -99,11 +99,11 @@ ok(/_stallBump\(wkey\) >= self\.STALL_PASS_TRIES[\s\S]{0,400}_markWritingSentenc
 ok(appSrc.includes('这句先通过啦'), 'v195：放行时用结果导向的短句告诉孩子发生了什么');
 
 console.log('\n--- F. 版本钉 ---');
-ok(/<meta name="app-version" content="248">/.test(idxSrc), 'index.html app-version = 179');
-ok((idxSrc.match(/\?v=248/g) || []).length === 10, 'index.html 十处 ?v=248');
-ok(!/\.js\?v=(?!248)\d{2,3}/.test(idxSrc), '没有残留旧 ?v=（脚本引用只有 188）');
-ok(/var CACHE_NAME = 'amy-english-v248'/.test(swSrc), 'sw.js CACHE_NAME = v179');
-ok(/var V = 248;/.test(swSrc), 'sw.js V = 179');
+ok(/<meta name="app-version" content="249">/.test(idxSrc), 'index.html app-version = 179');
+ok((idxSrc.match(/\?v=249/g) || []).length === 11, 'index.html 十一处 ?v=249');
+ok(!/\.js\?v=(?!249)\d{2,3}/.test(idxSrc), '没有残留旧 ?v=（脚本引用只有 188）');
+ok(/var CACHE_NAME = 'amy-english-v249'/.test(swSrc), 'sw.js CACHE_NAME = v179');
+ok(/var V = 249;/.test(swSrc), 'sw.js V = 179');
 
 console.log('\n--- G. 真跑一遍：识别一直不回来，看门狗到点必须结算 ---');
 (async function () {

@@ -727,7 +727,9 @@ const App = {
           question: question, day: day, mi: mi, qi: qi, label: label, who: who, dev: dev,
         }) || {};
       } catch (e) {}
-      Api.reportIssue({
+      // 先报（带着自绘现场卡，保证老师立刻有东西看），拿到 id 后再把那一刻的
+      // 真实屏幕截图补传到同一条记录 —— 老师最后看到的是孩子当时真正的那一屏。
+      const p = Api.reportIssue({
         student_id: this._myStudentId(),
         student_name: who.name,
         student_class: who.klass,
@@ -749,12 +751,99 @@ const App = {
         snapshot: live.snapshot || '',
         shot: live.shot || '',
       });
+      if (p && typeof p.then === 'function') {
+        p.then((r) => {
+          if (r && r.id) { try { this._captureRealShot(r.id); } catch (e) {} }
+        }).catch(function () {});
+      }
     } catch (e) {}
   },
 
-  // v247：浏览器不允许网页给自己截屏，所以「自己生成截图」改成由系统按
-  // 这一刻的现场自动画一张卡片 —— 对老师来说比像素截图更有用：谁、第几天
-  // 第几步、卡在哪个句子、什么现象、什么设备、几点、屏幕上当时还有什么字。
+  // v249：家长 2026-12-06 ——「别再画卡片了，把孩子卡住那一屏的真实图片
+  // 推到后台，要非常清晰，第几题卡了自己就能看见」。
+  // 网页确实不能调用系统截屏，但可以把当前这一屏 DOM 渲成 Canvas：这是
+  // 孩子当时真正看到的画面（题目、选项、按钮、高亮都在）。本地打包的
+  // html2canvas 只在这一刻异步跑一次，2.5 秒超时；失败/旧缓存/不支持时
+  // 自动保留下面那张自绘高清现场卡，绝不影响上报和孩子继续做题。
+  async _captureRealShot(id) {
+    try {
+      if (typeof window === 'undefined' || typeof window.html2canvas !== 'function') return;
+      const area = document.getElementById('content-area') || document.querySelector('.stage');
+      if (!area) return;
+      const box = area.getBoundingClientRect();
+      if (!box || box.width < 60 || box.height < 60) return;
+      const scale = Math.max(1, Math.min(2, 1080 / box.width));
+      const job = window.html2canvas(area, {
+        scale: scale,
+        backgroundColor: '#FFFFFF',
+        useCORS: true,
+        logging: false,
+        removeContainer: true,
+        scrollX: 0,
+        scrollY: -window.scrollY,
+        windowWidth: document.documentElement.clientWidth,
+        windowHeight: document.documentElement.clientHeight,
+        onclone: function (doc) {
+          const kill = ['.app-toast', '.amy-alert-card', '.amy-alert-settings',
+            '#install-banner', '.rec-dock', '.amy-latest-shot', '[data-no-shot]'];
+          kill.forEach(function (sel) {
+            const list = doc.querySelectorAll(sel);
+            for (let i = 0; i < list.length; i++) list[i].style.display = 'none';
+          });
+          try { doc.body.style.background = '#FFFFFF'; } catch (e) {}
+        },
+      });
+      const cv = await Promise.race([
+        job,
+        new Promise(function (_, rej) {
+          setTimeout(function () { rej(new Error('screenshot timeout')); }, 2500);
+        }),
+      ]);
+      if (!cv || !cv.width || !cv.height) return;
+      let out = cv;
+      if (cv.width > 1200 || cv.height > 1800) {
+        const k = Math.min(1200 / cv.width, 1800 / cv.height, 1);
+        const c2 = document.createElement('canvas');
+        c2.width = Math.round(cv.width * k); c2.height = Math.round(cv.height * k);
+        const g2 = c2.getContext('2d');
+        if (g2) { g2.drawImage(cv, 0, 0, c2.width, c2.height); out = c2; }
+      }
+      // 顶部压一条醒目的橙色标签：第几天 / 第几模块 / 第几题 / 第几步 / 谁 / 时间。
+      // 这样老师不用放大找，一眼就知道孩子卡在哪一题。
+      const day = Number(this.state.currentDay) || 0;
+      const step = Number(this.state.stepIdx) || 0;
+      let mi = -1, qi = -1;
+      try { const st = (this._buildSteps(day) || [])[step] || {}; mi = st.mi; qi = st.qi; } catch (e) {}
+      let who = '同学';
+      try { who = (this._myWho() || {}).name || '同学'; } catch (e) {}
+      const dd = new Date();
+      const p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+      const tag = '第 ' + (day + 1) + ' 天 · 模块 ' + (Number(mi) + 1)
+        + ' · 第 ' + (Number(qi) + 1) + ' 题 · 第 ' + (step + 1) + ' 步';
+      const sub = who + ' 卡住了 · ' + (dd.getMonth() + 1) + '/' + dd.getDate() + ' '
+        + p2(dd.getHours()) + ':' + p2(dd.getMinutes());
+      const barH = Math.max(76, Math.round(out.width * 0.105));
+      const c3 = document.createElement('canvas');
+      c3.width = out.width; c3.height = out.height + barH;
+      const g = c3.getContext('2d');
+      if (!g) return;
+      const font = '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+      g.fillStyle = '#FF8C42'; g.fillRect(0, 0, c3.width, barH);
+      g.fillStyle = '#FFFFFF';
+      g.font = '600 ' + Math.round(barH * 0.30) + 'px ' + font;
+      g.fillText(tag, Math.round(barH * 0.28), Math.round(barH * 0.42));
+      g.font = Math.round(barH * 0.22) + 'px ' + font;
+      g.fillText(sub, Math.round(barH * 0.28), Math.round(barH * 0.78));
+      g.fillStyle = '#FFFFFF'; g.fillRect(0, barH, c3.width, c3.height - barH);
+      g.drawImage(out, 0, barH);
+      const b64 = String(c3.toDataURL('image/jpeg', 0.86) || '').split(',')[1] || '';
+      if (!b64 || b64.length > 900000) return;   // 服务端同一把尺子
+      await Api.reportIssueShot(id, b64);
+    } catch (e) {}
+  },
+
+  // v247：异常发生这一刻自动生成「现场卡 + 一句话说明」，让老师当场收到。
+  // v249：即便真实屏幕截图没成功，这张兜底卡也是 2 倍高清、明确写第几题。
   _issueLiveShot(type, detail, extra, ctx) {
     if (typeof document === 'undefined') return null;
     const c = ctx || {};
@@ -791,8 +880,12 @@ const App = {
     const screen = (typeof window !== 'undefined' ? window.innerWidth : 0) + 'x'
       + (typeof window !== 'undefined' ? window.innerHeight : 0);
 
-    const summary = who + ' 在第 ' + (day + 1) + ' 天 · 第 ' + (step + 1) + ' 步'
-      + (kind ? '（' + kind + '）' : '') + (q ? '「' + q + '」' : '')
+    const miN = Number(c.mi), qiN = Number(c.qi);
+    const whereTag = '第 ' + (day + 1) + ' 天'
+      + (isFinite(miN) && miN >= 0 ? ' · 模块 ' + (miN + 1) : '')
+      + (isFinite(qiN) && qiN >= 0 ? ' · 第 ' + (qiN + 1) + ' 题' : '')
+      + ' · 第 ' + (step + 1) + ' 步' + (kind ? ' · ' + kind : '');
+    const summary = who + ' 在 ' + whereTag + (q ? '「' + q + '」' : '')
       + ' 卡住了：' + typeCn + '。'
       + (detailCn ? detailCn + '。' : '')
       + '设备 ' + dev + ' · ' + time + '。系统已自动放行，孩子能继续做，这条只是把现场告诉你。';
@@ -802,8 +895,7 @@ const App = {
     let shot = '';
     try {
       shot = this._drawIssueShot({
-        who: who, where: '第 ' + (day + 1) + ' 天 · 第 ' + (step + 1) + ' 步'
-          + (kind ? ' · ' + kind : ''),
+        who: who, where: whereTag,
         question: q, typeCn: typeCn, detailCn: detailCn,
         dev: dev, screen: screen, visible: visible, time: time,
       }) || '';
@@ -811,13 +903,15 @@ const App = {
     return { summary: summary, snapshot: snapshot, shot: shot };
   },
 
-  // 纯 Canvas 自绘，不引第三方库（PWA 要离线可用、体积和 iOS 兼容都伤不起）。
-  // 640x420 的 jpeg 压到 0.62，一般 25~50KB，base64 后仍远小于 200KB 上限。
+  // 纯 Canvas 自绘兜底卡：不依赖任何外部库，PWA 离线也能用。
+  // v249 改成 1.5 倍高清（逻辑仍是 640x420，实际输出 960x630），iPad 上放大看
+  // 也不糊；顶部明确写「第几天 · 模块几 · 第几题 · 第几步」。
   _drawIssueShot(d) {
     const cv = document.createElement('canvas');
-    cv.width = 640; cv.height = 420;
+    cv.width = 960; cv.height = 630;
     const x = cv.getContext('2d');
     if (!x) return '';
+    x.scale(1.5, 1.5);
     const font = '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
     const wrap = function (text, size, color, y, maxW, lineH, maxLines, bold) {
       x.fillStyle = color;
@@ -868,7 +962,7 @@ const App = {
     }
     x.fillStyle = '#52A41A'; x.font = '600 16px ' + font;
     x.fillText('系统已自动放行，孩子能继续做', 32, 386);
-    try { return (cv.toDataURL('image/jpeg', 0.62) || '').split(',')[1] || ''; }
+    try { return (cv.toDataURL('image/jpeg', 0.82) || '').split(',')[1] || ''; }
     catch (e) { return ''; }
   },
 
@@ -6317,7 +6411,9 @@ const App = {
     const esc = this._escHtml.bind(this);
     const lines = [];
     lines.push('服务端：密钥 ' + (s.key_match ? '✅ 配对' : '⚠️ 不配对（会收不到）')
-      + ' · 已绑定 ' + Number(s.subs || 0) + ' 台设备');
+      + ' · 后台推送设备 ' + Number(s.subs || 0) + ' 台');
+    lines.push('（这一项只管「App 关着时手机通知栏弹不弹」；学生卡住的现场图和页面内提醒'
+      + '不受影响，照常送到这个后台。）');
     const logs = s.logs || [];
     if (logs.length) {
       lines.push('最近操作记录（新→旧）：');
@@ -6339,8 +6435,9 @@ const App = {
     const esc = this._escHtml.bind(this);
     const url = Api.alertShotUrl(s.id);
     return '<div class="amy-latest-shot">'
-      + '<div class="fs-12" style="font-weight:600;margin-bottom:6px">🖼 最近一次现场 · '
-      + esc(s.title || '') + '</div>'
+      + '<div class="fs-12" style="font-weight:600;margin-bottom:6px">'
+      + (s.real_shot ? '📷 最近一次现场 · 学生卡住那一屏的真实截图' : '🖼 最近一次现场 · 自动现场卡')
+      + ' · ' + esc(s.title || '') + '</div>'
       + '<a href="' + esc(url) + '" target="_blank" rel="noopener">'
       + '<img src="' + esc(url) + '" alt="学生卡住那一刻的现场图"></a>'
       + '<div class="fs-12 text-sub mt-8">' + esc(s.body || '') + '</div>'
@@ -6587,8 +6684,18 @@ const App = {
         + ((r.errors && r.errors[0]) || '推送服务没响应')
         + '。多半是网络或密钥问题，留痕已记下，我这边能查。';
     } else {
-      msg = '⚠️ 服务器还没绑定任何设备 —— 说明「开启实时提醒」那一步没成功。'
-        + '请点上面的「🔔 开启实时提醒」，看它提示什么；下面的体检结果会写明卡在哪一步。';
+      // v249：家长看到这行绿字以为「没绑定 = 收不到学生截图」，其实两件事无关。
+      // 现场图走的是异常上报接口，从来不依赖老师设备订阅；订阅只管关着 App 时
+      // 系统通知栏能不能弹。微信/普通网页本来就不支持后台推送，别再吓人了。
+      const supported = (typeof Notification !== 'undefined' && 'PushManager' in window);
+      msg = 'ℹ️ 后台推送设备 0 台 —— 这只影响「App 关着时手机通知栏弹消息」，'
+        + '学生卡住的现场图不受影响，已经照常送到这个后台了（下面那张就是）。';
+      if (!supported) {
+        msg += '你现在是在微信 / 普通网页里打开的，这类浏览器本身不支持后台推送，'
+          + '不是绑定失败；页面内实时提醒和现场图都是正常的。';
+      } else {
+        msg += '想要通知栏弹消息，点「🔔 开启实时提醒」并允许通知即可。';
+      }
     }
     // ④ 把「他卡住的那张图」一起推到后台，让老师一眼看到图片确实送到了。
     let shotUrl = '';
@@ -6596,7 +6703,9 @@ const App = {
       const ls = await Api.latestShot(this.state.phone);
       if (ls && ls.ok && !ls.empty && ls.id) {
         shotUrl = Api.alertShotUrl(ls.id);
-        msg += '；下面这张就是最近一位学生卡住时推到你后台的现场图';
+        msg += ls.real_shot
+          ? '；下面这张就是最近一位学生卡住那一屏的真实截图，第几题一眼能看见'
+          : '；下面这张就是最近一位学生卡住时推到你后台的现场图';
       }
     } catch (e) {}
     this._alertFeedback(msg, shotUrl);
@@ -6629,8 +6738,10 @@ const App = {
       + '</div>'
       + '<div id="amy-alert-diag" class="fs-12 text-sub mt-8 amy-alert-diag">' + diag + '</div>'
       + '<div id="amy-latest-shot" class="mt-8">正在读取最近一次现场图…</div>'
-      + '<div class="fs-12 text-sub mt-8">手机桌面图标会显示未读条数；点通知直接跳到这条异常的现场图。'
-      + 'iPhone 需 iOS 16.4+ 且把本页「添加到主屏幕」；微信里直接打开只能收到页面内提醒。</div>'
+      + '<div class="fs-12 text-sub mt-8">学生卡住时系统会自动截下那一屏真实画面（第几天 / 第几题 / '
+      + '第几步都标在图上），直接送到上面这里，<b>不需要绑定任何设备</b>。'
+      + '桌面图标未读数字、关着 App 也能弹的通知栏消息才需要「开启实时提醒」；'
+      + 'iPhone 需 iOS 16.4+ 且把本页「添加到主屏幕」，微信里打开只有页面内提醒。</div>'
       + '</div>';
   },
 

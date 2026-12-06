@@ -3115,7 +3115,8 @@ async function issuesApi(request, url, env, ctx) {
     const snapshot = clean(b.snapshot, 2000);
     let shot = String(b.shot == null ? '' : b.shot).trim();
     if (shot.indexOf('data:image') === 0) shot = shot.slice(shot.indexOf(',') + 1);
-    if (shot.length > 200000 || !/^[A-Za-z0-9+/=\s]+$/.test(shot)) shot = '';
+    // v249：真实屏幕截图比自绘卡大，上限放宽到 900KB（仍拒收任意大文件）。
+    if (shot.length > 900000 || !/^[A-Za-z0-9+/=\s]+$/.test(shot)) shot = '';
     const cutoff = new Date(Date.now() - 120000).toISOString();
     const dup = await db.prepare(
       `SELECT id FROM student_issues
@@ -3154,6 +3155,29 @@ async function issuesApi(request, url, env, ctx) {
       ctx.waitUntil(pushIssueAlert(env, id).catch(function () {}));
     }
     return json({ ok: true, id: id });
+  }
+
+  // v249：学生端先报一条带自绘现场卡的异常（保证老师立刻有图），随后把
+  // 「孩子卡住那一刻的真实屏幕截图」补写到同一条记录上，只换图不重推，
+  // 免得同一条异常在老师手机上刷两遍。
+  if (path === '/api/issues/shot' && request.method === 'POST') {
+    const b = await readJsonBody(request);
+    if (!b) return json({ error: 'bad_json' }, 400);
+    const id = clean(b.id, 80);
+    let shot = String(b.shot == null ? '' : b.shot).trim();
+    if (shot.indexOf('data:image') === 0) shot = shot.slice(shot.indexOf(',') + 1);
+    if (!id || shot.length > 900000 || !/^[A-Za-z0-9+/=\s]+$/.test(shot)) {
+      return json({ error: 'bad_shot' }, 400);
+    }
+    const row = await db.prepare('SELECT id, snapshot FROM student_issues WHERE id = ?1').bind(id).first();
+    if (!row) return json({ error: 'not_found' }, 404);
+    let snap = {};
+    try { snap = JSON.parse(row.snapshot || '{}') || {}; } catch (e) { snap = {}; }
+    snap.real_shot = 1;
+    snap.shot_at = now;
+    await db.prepare('UPDATE student_issues SET shot = ?1, snapshot = ?2 WHERE id = ?3')
+      .bind(shot, JSON.stringify(snap).slice(0, 2000), id).run();
+    return json({ ok: true, real_shot: 1 });
   }
 
   // 老师端：手机上直接看异常清单。
@@ -3508,15 +3532,17 @@ async function alertsApi(request, url, env, ctx) {
     if (!isTeacherPhone(teacher)) return json({ ok: true, empty: true });
     const r = await db.prepare(
       `SELECT id, student_name, issue_type, day_idx, step_idx, question, summary,
-              device_label, created_at
+              device_label, created_at, snapshot
          FROM student_issues
         WHERE shot IS NOT NULL AND shot <> ''
         ORDER BY created_at DESC LIMIT 1`
     ).first();
     if (!r) return json({ ok: true, empty: true });
+    let realShot = 0;
+    try { realShot = (JSON.parse(r.snapshot || '{}') || {}).real_shot ? 1 : 0; } catch (e) {}
     return json({ ok: true, empty: false, id: r.id,
       title: alertTitle(r), body: alertBody(r), at: r.created_at,
-      device_label: r.device_label || '' });
+      device_label: r.device_label || '', real_shot: realShot });
   }
 
   // 通知 / 老师端页面里显示现场卡。图片单独取，列表接口不塞 base64。

@@ -115,11 +115,11 @@ section('4. 周包自动出题工具链');
 
 section('5. 版本号 v164 全线一致');
 {
-  const refs = (htmlSrc.match(/\?v=248/g) || []).length;
-  ok(refs === 10, 'index.html 10 个脚本引用都是 v164', refs);
-  ok(/app-version"\s+content="248"/.test(htmlSrc), 'app-version = 164');
-  ok(/amy-english-v248/.test(swSrc), 'sw.js CACHE_NAME 升到 v164');
-  ok(/var V = 248;/.test(swSrc), 'sw.js var V = 164');
+  const refs = (htmlSrc.match(/\?v=249/g) || []).length;
+  ok(refs === 11, 'index.html 11 个脚本引用都是 v164', refs);
+  ok(/app-version"\s+content="249"/.test(htmlSrc), 'app-version = 164');
+  ok(/amy-english-v249/.test(swSrc), 'sw.js CACHE_NAME 升到 v164');
+  ok(/var V = 249;/.test(swSrc), 'sw.js var V = 164');
   ok(htmlSrc.indexOf('v=163') < 0, 'index.html 没有残留 v163');
 }
 

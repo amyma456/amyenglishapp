@@ -71,9 +71,9 @@ ok(/this\._markReadPass\(day, mi, qi, Number\(p\.score\) \|\| 60\)/.test(appSrc)
 section('5. 版本一致（手机缓存能刷新）');
 const meta = (html.match(/app-version" content="(\d+)"/) || [])[1];
 const sv = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '248' && sv === '248', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
+ok(meta === '249' && sv === '249', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || []).map(s => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length > 0 && refs.every(v => v === '248'), '所有脚本 ?v=248', refs.length + ' 处');
+ok(refs.length > 0 && refs.every(v => v === '249'), '所有脚本 ?v=249', refs.length + ' 处');
 ok(/Math\.max\(prev\.stepIdx, this\.state\.stepIdx\)/.test(appSrc), '旧保险：位置单调不减仍在');
 ok(/_READ_KEY: 'amy-read-v1'/.test(appSrc), '旧保险：已读键没变');
 

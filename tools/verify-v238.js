@@ -120,9 +120,9 @@ section('[5] 周包与题库一致');
 }
 
 section('[6] 版本号 241 全线一致');
-ok(/app-version" content="248"/.test(htmlSrc), '★ index.html app-version=241');
-ok((htmlSrc.match(/\?v=248/g) || []).length === 10, '★ index.html 10 处 ?v=248', (htmlSrc.match(/\?v=248/g) || []).length);
-ok(/amy-english-v248/.test(swSrc) && /var V = 248;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 241');
+ok(/app-version" content="249"/.test(htmlSrc), '★ index.html app-version=241');
+ok((htmlSrc.match(/\?v=249/g) || []).length === 11, '★ index.html 11 处 ?v=249', (htmlSrc.match(/\?v=249/g) || []).length);
+ok(/amy-english-v249/.test(swSrc) && /var V = 249;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 241');
 ok(!/amy-english-v23[0-7]/.test(swSrc), '★ sw.js 无 23x 旧缓存名残留（字符类）');
 ok(!/\?v=23[0-7]\b/.test(htmlSrc), '★ index.html 无 23x 旧 ?v= 残留（字符类）');
 ok(!/content="23[0-7]"/.test(htmlSrc), '★ index.html 无 23x 旧 meta 残留（字符类）');

@@ -3817,6 +3817,21 @@ const Api = {
     } catch (e) { console.warn('reportIssue failed:', e); return null; }
   },
 
+  // v249：先用自绘现场卡把异常报上去（保证一定有图、不阻塞孩子），
+  // 再把那一刻的「真实屏幕截图」补传到同一条记录上。截图失败就留着自绘卡。
+  async reportIssueShot(id, shot) {
+    try {
+      if (!id || !shot) return null;
+      const res = await fetch(this._classUrl('/api/issues/shot'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id, shot: shot, client_ver: this._clientVer() }),
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  },
+
   async listIssues(teacherPhone, opts) {
     try {
       const q = opts || {};

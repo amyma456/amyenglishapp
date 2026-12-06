@@ -102,8 +102,8 @@ section('[6] 版本钉子（跟随当前发版滚动）');
   ok(Number(ver) >= 219, 'index.html app-version >= 219（当前 ' + ver + '）');
   // v220：<head> 多了 3 条 preload（也带 ?v=），全文计数不再等于 7。
   // 改为只数 <script src> 的 7 个 defer 脚本引用。
-  ok((htmlSrc.match(new RegExp('<script[^>]+src="[^"]+\\.js\\?v=' + ver + '\\b', 'g')) || []).length === 7,
-    'index.html 7 处脚本引用 ?v=' + ver);
+  ok((htmlSrc.match(new RegExp('<script[^>]+src="[^"]+\\.js\\?v=' + ver + '\\b', 'g')) || []).length === 8,
+    'index.html 8 处脚本引用 ?v=' + ver);
   ok(swSrc.indexOf("'amy-english-v" + ver + "'") > 0
     && new RegExp('var V = ' + ver + ';').test(swSrc), 'sw.js 缓存名与 V 都是 ' + ver);
 }

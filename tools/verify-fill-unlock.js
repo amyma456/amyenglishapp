@@ -333,8 +333,8 @@ console.log('\n=== 8. 静态检查：新写法在位 ===');
   }
   ok(bareOk, '学生路径上不再有"只显示正确、不给下一步"的写法（老师端预览保留原样）');
 
-  ok(/name="app-version" content="248"/.test(htmlSrc), '版本号升到 144');
-  ok(/amy-english-v248/.test(swSrc), 'Service Worker 缓存名同步到 v144（不然手机上还是旧版）');
+  ok(/name="app-version" content="249"/.test(htmlSrc), '版本号升到 144');
+  ok(/amy-english-v249/.test(swSrc), 'Service Worker 缓存名同步到 v144（不然手机上还是旧版）');
 }
 
 console.log('\n' + (fail ? '❌ ' + fail + ' 项未通过' : '✅ 全部通过'));
