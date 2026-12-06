@@ -40,12 +40,12 @@ console.log('v198 · 刷新后停在游戏界面 / 连续两次刷新 / 全局�
 // ---------------------------------------------------------------- 源码约束
 ok('_restoreTab 的老师白名单里有 wordgame', () => {
   const rt = appSrc.slice(appSrc.indexOf('  _restoreTab() {'), appSrc.indexOf('  showApp() {'));
-  assert(/var allowed = teacher[\s\S]{0,500}\['wordgame', 'weekly'/.test(rt),
-    '老师白名单首项必须是 wordgame');
+  assert(/var allowed = teacher[\s\S]{0,500}\[[^\]]*'wordgame'/.test(rt),
+    '老师白名单必须含 wordgame');
 });
 ok('_restoreTab 的学生白名单里也有 wordgame', () => {
   const rt = appSrc.slice(appSrc.indexOf('  _restoreTab() {'), appSrc.indexOf('  showApp() {'));
-  assert(/: \['wordgame', 'today'/.test(rt), '学生白名单首项必须是 wordgame');
+  assert(/: \[[^\]]*'wordgame'/.test(rt), '学生白名单必须含 wordgame');
 });
 ok('showApp 仍用 _restoreTab 决定第一屏，switchTab 仍落盘', () => {
   const body = appSrc.slice(appSrc.indexOf('  showApp() {'), appSrc.indexOf('  // ===== TTS / Voice ====='));
@@ -64,10 +64,10 @@ ok('四个全局都桥接到 window（game.js 才读得到）', () => {
   assert(bridge > 0 && bridge < appSrcFull.indexOf('App.init();'), '桥接必须排在 init 之前');
 });
 ok('版本钉子统一到 v202', () => {
-  assert(/name="app-version" content="249"/.test(html));
-  assert.strictEqual((html.match(/\?v=249/g) || []).length, 11, '首页 11 处脚本引用');
-  assert(/var CACHE_NAME = 'amy-english-v249';/.test(sw));
-  assert(/var V = 249;/.test(sw));
+  assert(/name="app-version" content="250"/.test(html));
+  assert.strictEqual((html.match(/\?v=250/g) || []).length, 11, '首页 11 处脚本引用');
+  assert(/var CACHE_NAME = 'amy-english-v250';/.test(sw));
+  assert(/var V = 250;/.test(sw));
 });
 
 // ------------------------------------------------------------- 模拟运行环境

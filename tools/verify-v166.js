@@ -201,8 +201,8 @@ function checkWorker() {
   ok(/voice: opts\.voice \|\| ''/.test(appSrc) || /var voice = opts\.voice \|\| ''/.test(appSrc), 'speak() 接受 voice');
   ok(/voice \? '&voice=' \+ encodeURIComponent\(voice\)/.test(appSrc), 'speak() 请求带 voice');
   ok(/\(voice \? 'v:' \+ voice \+ '\|' : ''\)/.test(appSrc), '前端缓存键带 voice');
-  ok(/autoplay|autoSpeakDialog/.test(appSrc) && /autoSpeakDialog\(dlgRaw, open\)/.test(appSrc), '听力自动朗读走对话通道');
-  ok(/this\.speakDialog\(dlgRaw, \{ onDone: onDone \}\)/.test(appSrc), '「重新听」也走对话通道');
+  ok(/autoplay|autoSpeakDialog/.test(appSrc) && /autoSpeakDialog\(dlgRaw,\s*\w+\)/.test(appSrc), '听力自动朗读走对话通道');
+  ok(/this\.speakDialog\(dlgRaw,\s*\{ onDone: \w+ \}\)/.test(appSrc), '「重新听」也走对话通道');
 }
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,221 @@
+{
+  "day_cn": "周六",
+  "day_en": "Saturday",
+  "theme_cn": "油纸伞 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 会开花的油纸伞",
+  "spell_name": "今天学的词，敲一遍",
+  "speaking": [
+    {
+      "sentence": "What is an oil-paper umbrella made of?",
+      "sentence_cn": "油纸伞是用什么做成的？",
+      "options": [
+        "It is made of paper, bamboo and shiny oil.",
+        "It is made of glass and steel.",
+        "It is made of bread and milk.",
+        "It is made of sand and water."
+      ],
+      "options_cn": [
+        "它是用纸、竹子和亮亮的油做成的。",
+        "它是用玻璃和钢做成的。",
+        "它是用面包和牛奶做成的。",
+        "它是用沙子和水做成的。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "umbrella 重音在 brel /ʌmˈbrelə/，bamboo 里 oo 读长音 /uː/，paper 的 p 要送气",
+      "explanation_cn": "问油纸伞的材质，答句要说出纸、竹子、油。A 说得准确；B 玻璃钢、C 面包牛奶、D 沙子水都不对。",
+      "answer_cn_hint": "用 It is made of… 说出纸、竹子和油。"
+    },
+    {
+      "sentence": "Why do people put oil on the paper umbrella?",
+      "sentence_cn": "为什么人们要在纸伞上刷油？",
+      "options": [
+        "Because the oil keeps the rain out and makes the paper strong.",
+        "Because the oil makes the umbrella sing.",
+        "Because the oil helps the umbrella fly in the wind.",
+        "Because the oil makes the paper turn into gold."
+      ],
+      "options_cn": [
+        "因为油能挡住雨水，还能让纸更结实。",
+        "因为油能让伞唱歌。",
+        "因为油能帮伞在风里飞起来。",
+        "因为油能让纸变成金子。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "because 弱读成 /bɪˈkɒz/，rain 与 train 押韵，strong 的 str 连在一起读",
+      "explanation_cn": "Why 问原因，要用 Because 说清。A 说油能挡雨、让纸结实，正是刷油的作用；B 唱歌、C 飞、D 变金子都不对。",
+      "answer_cn_hint": "用 Because the oil keeps… and makes… 说出挡雨和结实的用处。"
+    },
+    {
+      "sentence": "If you could paint an oil-paper umbrella, what would you draw?",
+      "sentence_cn": "如果你能给一把油纸伞画画，你会画什么？",
+      "options": [
+        "I would draw pink flowers and a little bird.",
+        "I would draw my maths test paper.",
+        "I would draw a big grey cloud of smoke.",
+        "I would draw nothing, because I have no time."
+      ],
+      "options_cn": [
+        "我要画粉色的花朵和一只小鸟。",
+        "我要画我的数学试卷。",
+        "我要画一大团灰色的烟。",
+        "我什么都不画，因为我没时间。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "would you 连读成 /wʊdʒə/，flowers 的 ow 读 /aʊ/，little 的 tt 轻读成 /tl/",
+      "explanation_cn": "问想画什么，答句要给具体又美的图案。A 画粉色花朵和小鸟，美又具体；B 试卷、C 烟都不美；D 不回答。",
+      "answer_cn_hint": "用 I would draw… 说出你想画的图案。"
+    },
+    {
+      "sentence": "How should we use an oil-paper umbrella on a rainy day?",
+      "sentence_cn": "下雨天我们该怎样使用油纸伞？",
+      "options": [
+        "We should open it over our head and hold it carefully.",
+        "We should use it as a ball and throw it.",
+        "We should put it in a bag and forget it.",
+        "We should open it under the water in a river."
+      ],
+      "options_cn": [
+        "我们应该把它撑在头顶，小心地拿着。",
+        "我们应该把它当球扔。",
+        "我们应该把它塞进包里忘掉。",
+        "我们应该在河里的水下把它撑开。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "over our head 连读成 /əʊvər ˈaʊər hed/，carefully 重音在 care，rainy 里 ai 读 /eɪ/",
+      "explanation_cn": "问下雨天怎么用伞，答句要给出正确做法。A 撑在头顶、小心拿着是对的；B 当球扔、C 忘在包里、D 水下撑开都不对。",
+      "answer_cn_hint": "用 We should open it… and hold… 说出正确的用伞方法。"
+    },
+    {
+      "sentence": "Why is the oil-paper umbrella a treasure of Chinese craft?",
+      "sentence_cn": "为什么油纸伞是中国手艺里的宝贝？",
+      "options": [
+        "Because it carries old stories and beautiful hand-painted art.",
+        "Because it is made in only one second.",
+        "Because it can be eaten for dinner.",
+        "Because it is the biggest umbrella on Earth."
+      ],
+      "options_cn": [
+        "因为它带着古老的故事和漂亮的手绘艺术。",
+        "因为它一秒钟就能做好。",
+        "因为它可以当晚饭吃。",
+        "因为它是世界上最大的伞。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "treasure 的 trea 读 /ˈtreʒə/，stories 的 sto 读 /stɔː/，painted 的 ed 读 /ɪd/",
+      "explanation_cn": "Why 问原因，要用 Because 说清。A 说它带着古老故事和手绘艺术，正是它珍贵的原因；B 一秒做好、C 能吃、D 最大都不对。",
+      "answer_cn_hint": "用 Because it carries… and… 说出它珍贵的原因。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "handle",
+      "phonetic": "/ˈhændl/",
+      "meaning": "伞柄",
+      "emoji": "🪝",
+      "example_en": "He holds the wooden handle of the umbrella.",
+      "example_cn": "他握着伞的木头伞柄。",
+      "hint_cn": "用手握住、撑伞的那一段",
+      "syllables": ["han", "dle"]
+    },
+    {
+      "word": "frame",
+      "phonetic": "/freɪm/",
+      "meaning": "骨架",
+      "emoji": "🦴",
+      "example_en": "Thin sticks make a light frame for the umbrella.",
+      "example_cn": "细竹条做成伞的轻骨架。",
+      "hint_cn": "撑起伞面、像骨头一样的架子",
+      "syllables": ["frame"]
+    },
+    {
+      "word": "paper",
+      "phonetic": "/ˈpeɪpə/",
+      "meaning": "纸张",
+      "emoji": "📄",
+      "example_en": "People paint flowers on the thin paper of the umbrella.",
+      "example_cn": "艺人们在薄薄的纸张上画出小花。",
+      "hint_cn": "能写字画画、薄薄的材料",
+      "syllables": ["pa", "per"]
+    },
+    {
+      "word": "oil",
+      "phonetic": "/ɔɪl/",
+      "meaning": "桐油",
+      "emoji": "🫒",
+      "example_en": "Shiny oil on the paper keeps the rain away.",
+      "example_cn": "纸上刷的桐油能挡住雨水。",
+      "hint_cn": "滑滑的、刷在伞面上能防水的液体",
+      "syllables": ["oil"]
+    },
+    {
+      "word": "paint",
+      "phonetic": "/peɪnt/",
+      "meaning": "绘画",
+      "emoji": "🖌️",
+      "example_en": "Artists paint birds and flowers on the umbrella.",
+      "example_cn": "艺人们在伞上画小鸟和花。",
+      "hint_cn": "用颜色笔画出图画",
+      "syllables": ["paint"]
+    }
+  ],
+  "reading": {
+    "passage": "In the old town, a kind artist makes oil-paper umbrellas by hand. First, she builds a light frame from thin bamboo. Then she puts strong paper over it and paints lovely flowers on the paper. Next she brushes shiny oil on the paper, so the rain cannot get through. A single umbrella needs many careful steps and a few days of work. When the rain comes, people open these umbrellas and walk happily under the bright flowers.",
+    "passage_cn": "在古镇里，一位和蔼的艺人手工制作油纸伞。首先，她用细细的竹子搭起轻巧的骨架。接着她把结实的纸糊在上面，在纸上画出可爱的花。然后她在纸上刷上亮亮的油，这样雨水就透不过来了。一把伞要许多细致的步骤和几天的工作。下雨时，人们撑开这些伞，在鲜艳的花朵下开心地走路。",
+    "questions": [
+      {
+        "question": "What is the umbrella frame made from?",
+        "qtype_cn": "细节定位",
+        "options": ["Thin bamboo", "Hard steel", "Glass", "Thick paper"],
+        "answer": 0,
+        "explanation_cn": "细节定位：第二句 builds a light frame from thin bamboo，骨架用细竹子做，选 A。B 钢、C 玻璃、D 厚纸都不是骨架材料。方法：frame from 后面就是材料。",
+        "explanation_en": "The frame is made from thin bamboo."
+      },
+      {
+        "question": "Why does the artist brush oil on the paper?",
+        "qtype_cn": "细节定位",
+        "options": ["To make it heavy", "To make the flowers bigger", "So the rain cannot get through", "To make it taste sweet"],
+        "answer": 2,
+        "explanation_cn": "细节定位：第四句 brushes shiny oil… so the rain cannot get through，刷油是为了挡雨，选 C。A 变重、B 花变大、D 变甜都不对。方法：so 后面就是目的。",
+        "explanation_en": "The oil stops the rain from getting through."
+      },
+      {
+        "question": "In 'walk happily under the bright flowers', what does 'bright' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["Very dark", "Strong and colourful", "Very old", "Very small"],
+        "answer": 1,
+        "explanation_cn": "词义猜测：伞上画的花颜色鲜艳，bright 是「鲜艳的、明亮的」，选 B。A 很暗相反；C 很旧、D 很小都不对。方法：联系上文的 paint lovely flowers 猜词义。",
+        "explanation_en": "Bright means strong and colourful."
+      },
+      {
+        "question": "What can we learn about the oil-paper umbrella?",
+        "qtype_cn": "推理判断",
+        "options": ["It is made very quickly", "It needs skill and patience to make", "It is only for sunny days", "Nobody uses it any more"],
+        "answer": 1,
+        "explanation_cn": "推理判断：第五句说一把伞要许多细致步骤、几天的工作，可推出做伞需要手艺和耐心，选 B。A 做得快与原文相反；C 只在晴天用、D 没人用了都不对。方法：many careful steps 是推理钥匙。",
+        "explanation_en": "It needs skill and patience, since it takes many careful steps."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "伞柄：h______ [填完整单词]",
+      "answer": "handle",
+      "explanation_cn": "han + dle；a 读短音 /æ/，词尾 le 读 /l/。"
+    },
+    {
+      "question": "骨架：f_____ [填完整单词]",
+      "answer": "frame",
+      "explanation_cn": "frame 骨架；a 读长音 /eɪ/，词尾 e 不发音。"
+    },
+    {
+      "question": "纸：p____ [填完整单词]",
+      "answer": "paper",
+      "explanation_cn": "pa + per；a 读长音 /eɪ/。"
+    },
+    {
+      "question": "绘画：p____ [填完整单词]",
+      "answer": "paint",
+      "explanation_cn": "paint 绘画；与 paper 一样 pa 开头，但 ai 读 /eɪ/。"
+    }
+  ]
+}

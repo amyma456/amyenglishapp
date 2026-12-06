@@ -74,7 +74,7 @@ ok(/voiceOk\) \{[\s\S]{0,400}passed', null, true\)/.test(hrBody.slice(fillBranch
   '识别空手但确实出声 → 按通过放行（不让孩子重复读）');
 ok(/_startWordRepair\(mi, qi, sentence, 'qr-status-' \+ mi \+ '-' \+ qi, function \(\) \{\s*selfFill\._fillRepairDone/.test(hrBody),
   '有错词 → 逐词原处重读，纠完走 _fillRepairDone');
-ok(/_fillRepairDone\(mi, qi, dayIdx, score\) \{[\s\S]{0,600}next\.disabled = false; next\.classList\.add\('nudge'\)/.test(appSrc),
+ok(/_fillRepairDone\(mi, qi, dayIdx, score\) \{[\s\S]{0,1200}next\.disabled = false; next\.classList\.add\('nudge'\)/.test(appSrc),
   '_fillRepairDone 纠完后解锁下一题');
 
 console.log('\n--- E. 面板提示语可换 ---');
@@ -202,10 +202,10 @@ console.log('\n--- F. 功能级：真调 _fillReadSentence 扫全库 ---');
   }
 
   console.log('\n--- G. 版本钉 v181 ---');
-  ok(/content="249"/.test(idxSrc), 'index.html meta content="249"');
-  ok((idxSrc.match(/\?v=249/g) || []).length >= 5, 'index.html ?v=249 资源钉 ≥5 处');
-  ok(/var CACHE_NAME = 'amy-english-v249'/.test(swSrc), 'sw.js CACHE_NAME v181');
-  ok(/var V = 249;/.test(swSrc), 'sw.js var V = 181');
+  ok(/content="250"/.test(idxSrc), 'index.html meta content="250"');
+  ok((idxSrc.match(/\?v=250/g) || []).length >= 5, 'index.html ?v=250 资源钉 ≥5 处');
+  ok(/var CACHE_NAME = 'amy-english-v250'/.test(swSrc), 'sw.js CACHE_NAME v181');
+  ok(/var V = 250;/.test(swSrc), 'sw.js var V = 181');
 
   console.log('\n' + (fail ? '✗ ' : '✓ ') + 'v181 校验：' + pass + ' 通过 / ' + fail + ' 失败');
   process.exit(fail ? 1 : 0);

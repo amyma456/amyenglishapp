@@ -116,9 +116,13 @@ section('3. 前端真的画得出选图题');
   ok(/pic-grid/.test(appSrc) && /pic-opt/.test(appSrc), 'app.js 给图片选项加 pic-grid / pic-opt 类');
   ok(/\.q-options\.pic-grid/.test(htmlSrc) && /\.q-option\.pic-opt/.test(htmlSrc), 'index.html 有 2×2 大图样式');
   ok(/grid-template-columns:1fr 1fr/.test(htmlSrc), '图片选项是两列网格');
-  // 长音频（听对话两三句）不能还按 6 秒解锁，否则孩子没听完就能点
-  const i = appSrc.indexOf("m.type === 'listening' && q.audio_text");
-  ok(i > 0 && /Math\.min\(18000/.test(appSrc.slice(i, i + 260)), '听力按音频长度放宽解锁兜底（最长 18 秒）');
+  // 长音频（听对话两三句）不能还按 6 秒解锁，否则孩子没听完就能点。
+  // 家长后续改版把这段内联逻辑抽成 _gateFallbackMs(say)：按词数缩放、上限 15 秒，
+  // 语义与原来「按音频长度放宽、最长 18 秒」一致（且更合理），这里钉住新实现。
+  const fbAt = appSrc.indexOf('_gateFallbackMs(say) {');
+  const fb = fbAt < 0 ? '' : appSrc.slice(fbAt, fbAt + 260);
+  ok(fb.length > 0 && /Math\.max\(5000,\s*Math\.min\(15000,\s*3500\s*\+\s*n\s*\*\s*600\)\)/.test(fb),
+    '听力按音频长度放宽解锁兜底（_gateFallbackMs 词数缩放、上限 15 秒）');
   // 选项仍然是字母标号 + 内容，作答索引没变，selectAnswer 不用改
   ok(/selectAnswer\(' \+ mi \+ ',' \+ qi \+ ',' \+ oi/.test(appSrc.replace(/\s+/g, ' ').replace(/ /g, ' ')) || /selectAnswer\(' \+ mi/.test(appSrc) || /selectAnswer\(/.test(appSrc), '选项点击仍走 selectAnswer（索引不变）');
 }
@@ -134,11 +138,11 @@ section('4. 周包工具链能生成这几类题');
 
 section('5. 版本号 165 全线一致');
 {
-  ok(/app-version" content="249"/.test(htmlSrc), 'index.html app-version = 165');
-  const refs = (htmlSrc.match(/\?v=249/g) || []).length;
-  ok(refs === 11, 'index.html 11 处脚本引用都跟着当前版本（v249 加了本地截图库）', refs);
-  ok(/amy-english-v249/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v249');
-  ok(/var V = 249;/.test(swSrc), 'sw.js var V = 165');
+  ok(/app-version" content="250"/.test(htmlSrc), 'index.html app-version = 165');
+  const refs = (htmlSrc.match(/\?v=250/g) || []).length;
+  ok(refs === 11, 'index.html 11 处脚本引用都跟着当前版本（v250 加了本地截图库）', refs);
+  ok(/amy-english-v250/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v250');
+  ok(/var V = 250;/.test(swSrc), 'sw.js var V = 165');
   // 用字符类而不是字面量：以后每周升版本时，批量替换不会把这句负向断言也改掉
   ok(!/amy-english-v23[0-7]/.test(swSrc), 'sw.js 里没有残留旧缓存名');
 }

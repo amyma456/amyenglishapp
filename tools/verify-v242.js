@@ -41,22 +41,23 @@ try {
 }
 
 console.log('\n=== 需求①：听力问题朗读文本 ===');
-// 定位今天（W10 周二）听力模块
-let lsMod = null, dayIdx = -1, mi = -1;
-HOMEWORK_DATA.forEach((d, di) => {
-  (d.modules || []).forEach((m, mii) => {
-    if (m.type === 'listening' && m.questions && m.questions.some(q => /air show/i.test(q.audio_text || ''))) {
-      lsMod = m; dayIdx = di; mi = mii;
-    }
+// 找「带说话人标签的对话问答题」——不钉死某周某题（原来钉 W10 周二的 air show，
+// 每周换题后当前周没有这道题就假失败）。任何一周的对话听力都能验证提取逻辑。
+let lsMod = null, lsQ = null;
+HOMEWORK_DATA.forEach((d) => {
+  (d.modules || []).forEach((m) => {
+    if (lsMod || m.type !== 'listening' || !m.questions) return;
+    const q = m.questions.find(x => /Listen to the dialogue/i.test(String(x.question || ''))
+      && /Boy:|Girl:|Man:|Woman:|Mum:|Dad:|Grandma:|Grandpa:|Teacher:/i.test(String(x.audio_text || '')));
+    if (q) { lsMod = m; lsQ = q; }
   });
 });
-ok(!!lsMod, '找到含 air show 对话的听力模块（W10 周二）');
-const q1 = lsMod && lsMod.questions[0];
+ok(!!lsMod, '找到带说话人标签的对话听力模块（任意一周）');
+const q1 = lsQ;
 const qsay = App._listeningQuestionSpeech(q1);
 console.log('    提取结果：' + JSON.stringify(qsay));
 ok(/^Question: /i.test(qsay), '问题朗读以 Question: 开头');
-ok(/What did Ben see at the air show/i.test(qsay), '剥掉 Listen to the dialogue 指令，只留真正问句');
-ok(!/Listen to the dialogue/i.test(qsay), '不念操作指令 Listen to the dialogue');
+ok(!/Listen to the dialogue/i.test(qsay), '剥掉 Listen to the dialogue 指令，只留真正问句');
 ok(!/[\u4e00-\u9fff]/.test(qsay), '不含中文');
 
 // 图片题 / 填空题也各自能提取
@@ -79,10 +80,10 @@ ok(/_stepListeningQuestionText/.test(js), '存在问题文本的预取助手');
 ok((js.match(/this\._stepListeningQuestionText\(/g) || []).length >= 2, '预取助手在两处（当前屏+后续屏）被调用');
 
 console.log('\n=== 需求②：完形填空做题屏整句朗读 + 再听按钮 ===');
-// 找完形填空模块
+// 找完形填空模块（每周日在，不钉死某一天）
 let czMod = null, czMi = -1;
-HOMEWORK_DATA[dayIdx].modules.forEach((m, mii) => { if (m.type === 'cloze') { czMod = m; czMi = mii; } });
-ok(!!czMod, '找到今天的完形填空模块');
+HOMEWORK_DATA.forEach((d) => (d.modules || []).forEach((m, mii) => { if (m.type === 'cloze') { czMod = m; czMi = mii; } }));
+ok(!!czMod, '找到本周的完形填空模块');
 // 直接检查渲染函数源码里的三要素
 const renderBlock = js.slice(js.indexOf('  renderClozeGroupStep(m, mi, qis, dayIdx) {'), js.indexOf('  _clozeSentenceHtml(m, sentence) {'));
 ok(/再听一遍整句/.test(renderBlock), '做题屏有「🔊 再听一遍整句」按钮');

@@ -56,11 +56,11 @@ section('2. 字号与高度');
 // ---------------------------------------------------------------------------
 section('3. 版本钉子 = 168');
 {
-  ok(/name="app-version" content="249"/.test(htmlSrc), 'index.html app-version = 168');
-  ok((htmlSrc.match(/\?v=249/g) || []).length === 11, 'index.html 11 处 ?v=249', (htmlSrc.match(/\?v=249/g) || []).length);
+  ok(/name="app-version" content="250"/.test(htmlSrc), 'index.html app-version = 168');
+  ok((htmlSrc.match(/\?v=250/g) || []).length === 11, 'index.html 11 处 ?v=250', (htmlSrc.match(/\?v=250/g) || []).length);
   ok(!/\?v=23[0-7]\b/.test(htmlSrc), 'index.html 没有残留旧 ?v=');
-  ok(/var V = 249;/.test(swSrc), 'sw.js var V = 168');
-  ok(/amy-english-v249/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v249');
+  ok(/var V = 250;/.test(swSrc), 'sw.js var V = 168');
+  ok(/amy-english-v250/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v250');
   ok(!/amy-english-v23[0-7]\b/.test(swSrc), 'sw.js 没有残留旧缓存名');
 }
 

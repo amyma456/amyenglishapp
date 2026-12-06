@@ -125,13 +125,15 @@ ok('CSS 给同一条状态栏加了名次、姓名、错题、打卡的样式', 
   });
   // 新增样式只用普通类选择器，不引入新选择器语法（老华为浏览器兼容由 v191 管）
   const block = html.slice(html.indexOf('v202 · 分数 / 错题 / 打卡'), html.length);
-  const blockCssOnly = block.replace(/\/\*[\s\S]*?\*\//g, '');
+  // 同时剥掉 // 行注释：后续版本（v247）在注释里解释了「100dvh 在键盘弹出时不准」，
+  // 注释文字不该被当成真的 CSS 语法而误报。
+  const blockCssOnly = block.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/[^\n]*/g, '$1');
   assert(!/:has\(/.test(blockCssOnly) && !/100dvh/.test(blockCssOnly), '融合样式用了老浏览器不支持的语法');
 });
 ok('版本钉子统一到 v202', () => {
-  assert(/name="app-version" content="249"/.test(html));
-  assert.strictEqual((html.match(/\?v=249/g) || []).length, 11, '首页 11 处脚本引用');
-  assert(/var CACHE_NAME = 'amy-english-v249';/.test(swSrc) && /var V = 249;/.test(swSrc));
+  assert(/name="app-version" content="250"/.test(html));
+  assert.strictEqual((html.match(/\?v=250/g) || []).length, 11, '首页 11 处脚本引用');
+  assert(/var CACHE_NAME = 'amy-english-v250';/.test(swSrc) && /var V = 250;/.test(swSrc));
 });
 
 // ------------------------------------------------------------- 真跑融合数据

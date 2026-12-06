@@ -78,16 +78,16 @@ section('[3] app.js：三层 teacher-mode + 品牌名全称 + 页签顺序不变
   const skel = htmlSrc.match(/var TEACHER_TABS = \[([\s\S]*?)\];/);
   ok(!!skel && /\['weekly', '周计划'\], \['errors', '错题本'\]/.test(skel[1])
     && /\['preview', '题库预览'\]/.test(skel[1])
-    && /\['checkin', '打卡监控'\], \['wordgame', '游戏试玩'\]/.test(skel[1]),
-    '骨架 TEACHER_TABS 顺序与真实页签一致（打卡监控在游戏试玩左）');
+    && /\['checkin', '打卡监控'\], \['issues', '异常处理'\], \['wordgame', '游戏试玩'\]/.test(skel[1]),
+    '骨架 TEACHER_TABS 顺序与真实页签一致（打卡监控→异常处理→游戏试玩）');
 }
 
 section('[4] 版本号 233');
 {
-  ok(/app-version" content="249"/.test(htmlSrc), 'index.html app-version=233');
-  ok((htmlSrc.match(/\?v=249/g) || []).length >= 1, '静态资源 ?v=249 已刷');
+  ok(/app-version" content="250"/.test(htmlSrc), 'index.html app-version=233');
+  ok((htmlSrc.match(/\?v=250/g) || []).length >= 1, '静态资源 ?v=250 已刷');
   ok(/amy_boot_recover_v\d+/.test(htmlSrc), '自愈键存在（key 随版滚动，v237 为当前值）');
-  ok(/amy-english-v249/.test(swSrc) && /var V = 249;/.test(swSrc), 'sw.js 缓存版本 v233');
+  ok(/amy-english-v250/.test(swSrc) && /var V = 250;/.test(swSrc), 'sw.js 缓存版本 v233');
   ok(!/app-version" content="23[0-7]"/.test(htmlSrc), '无残留 232 版本号');
 }
 

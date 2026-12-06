@@ -110,7 +110,7 @@ console.log('\n== ② 周次换算：本周 ≠ 下周（这就是老师看不�
     ok(nextWeek === D.WEEKS[D.LEN - 1], '★ 已是最后一周 → 下周夹取到最后一周（不越界）');
   }
 
-  ok(D.hwWeekData(-9) === D.WEEKS[0], '★ offset 为负 → 夹取到第 1 周（不 undefined）');
+  ok(D.hwWeekData(-999) === D.WEEKS[0], '★ offset 为负 → 夹取到第 1 周（不 undefined）');
   ok(D.hwWeekData(999) === D.WEEKS[D.LEN - 1], '★ offset 过大 → 夹取到最后一周');
   ok(D.hwWeekData(0) === D.WEEKS[0] || D.hwWeekData(0) === thisWeek, '★ offset 0 稳定');
 }

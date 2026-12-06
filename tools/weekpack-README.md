@@ -103,9 +103,9 @@ tools/weekpacks/w6/
 - W10（2026-11-30）：题库原为 雪豹国家公园/C919/三星堆/海绵城市/大熊猫野化放归/乡村电商直播助农完形/糖画庙会邀请信；
   **v237（家长 11-28/29 追加）已把 W10 的阅读/完形/语法/默写大部分换成小红帽（Little Red Riding Hood）同文本轮换题组**，W10 不再满足 30/天口径（豁免见各 verify）
 - W11（2026-12-07）：川藏铁路、都江堰水利工程、景德镇瓷器、鄱阳湖候鸟湿地、福建土楼、校园旧物交换日完形、中秋做月饼邀请信（Dear Mike）；20 新词 plateau/yak/station/engine/view/porcelain/kiln/clay/vase/artist/round/wall/roof/gate/together/toy/puzzle/sticker/shelf/share
-- 建议后续：光伏治沙、木版年画、川藏铁路之外的超级工程（白鹤滩水电站/深中通道）、大运河申遗之外的非遗（景泰蓝/油纸伞）、良渚古城、
-  塞罕坝林场、快递外卖骑手的一天、社区老年食堂志愿者、微信里的家乡特产带货作文、中国天眼 FAST、海南自贸港、敦煌莫高窟数字保护、
-  校园科技节发明作文
+- W12（2026-12-14）：白鹤滩水电站、深中通道、景泰蓝、良渚古城、中国天眼 FAST、油纸伞、塞罕坝林场完形、Dear Sam 中国天眼观星邀请信；20 新词 dam/power/river/turbine/wire/enamel/metal/craftsman/pattern/artwork/paper/oil/tree/plant/sand/seedling/green/handle/frame/paint
+- 建议后续：光伏治沙、木版年画、大运河申遗之外的非遗（景泰蓝/油纸伞已用）、海南自贸港、敦煌莫高窟数字保护、校园科技节发明作文、
+  快递外卖骑手的一天、社区老年食堂志愿者、微信里的家乡特产带货作文（白鹤滩水电站/深中通道/良渚古城/塞罕坝/FAST 已用）
 
 ## 每周例行（自动化在跑，不用人盯）
 

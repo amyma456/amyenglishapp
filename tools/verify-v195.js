@@ -42,15 +42,15 @@ console.log('v195 · 基地 / 实时榜 / 快出分 / AI 合分校验');
 async function main() {
 // ---------------------------------------------------------------- 版本钉子
 ok('版本钉子一致（meta / 7 处 ?v= / SW / game.js 预缓存）', () => {
-  assert(/<meta name="app-version" content="249">/.test(html), 'index.html meta 没升');
+  assert(/<meta name="app-version" content="250">/.test(html), 'index.html meta 没升');
   const vs = html.match(/<script defer src="[^"]+\?v=(\d+)"/g) || [];
   assert.strictEqual(vs.length, 8, '脚本引用应是 8 处，实际 ' + vs.length);
-  vs.forEach(s => assert(/\?v=249"/.test(s), '还有旧版本：' + s));
-  assert(/var CACHE_NAME = 'amy-english-v249'/.test(sw), 'SW CACHE_NAME 没升');
-  assert(/var V = 249;/.test(sw), 'SW V 没升');
+  vs.forEach(s => assert(/\?v=250"/.test(s), '还有旧版本：' + s));
+  assert(/var CACHE_NAME = 'amy-english-v250'/.test(sw), 'SW CACHE_NAME 没升');
+  assert(/var V = 250;/.test(sw), 'SW V 没升');
   assert(/\.\/game\.js\?v=' \+ V/.test(sw), 'SW 没预缓存 game.js');
-  const gi = html.indexOf('src="game.js?v=249"');
-  const ai = html.indexOf('src="app.js?v=249"');
+  const gi = html.indexOf('src="game.js?v=250"');
+  const ai = html.indexOf('src="app.js?v=250"');
   assert(gi > 0 && ai > gi, 'game.js 必须排在 app.js 之前');
 });
 
@@ -139,7 +139,7 @@ ok('D1 积分榜：上报做加法、读榜按总分排序、今日分按后台�
   assert(/serverBeijingDay/.test(worker), '今日分没用后台日期');
   assert(/row\.day === serverDay/.test(worker), '跨天的今日分没归零');
   assert(!/student_phone/.test(worker.slice(worker.indexOf('async function gameScoresApi'),
-    worker.indexOf('// ---------------------------------------------------------------------------\n// /api/wrong-questions'))),
+    worker.indexOf('/api/wrong-questions', worker.indexOf('async function gameScoresApi')))),
     '读榜不该返回手机号');
 });
 

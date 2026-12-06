@@ -84,11 +84,11 @@ section('3. previewGo 收口干净（不污染学生状态）');
 
 section('4. 版本号 v158');
 {
-  ok(htmlSrc.includes('app-version" content="249"'), 'index.html app-version=158');
-  ok(/\.js\?v=249/.test(htmlSrc), 'index.html 资源 ?v=249');
-  ok(swSrc.includes('amy-english-v249'), 'sw.js CACHE_NAME=v158');
-  ok(/var V = 249;/.test(swSrc), 'sw.js var V = 158');
-  ok(!/\.js\?v=(?!249)\d{2,3}/.test(htmlSrc) && !/amy-english-v(?!249)\d{3}/.test(swSrc), '无旧版本残留（字符类负向断言，批量升版不会自破）');
+  ok(htmlSrc.includes('app-version" content="250"'), 'index.html app-version=158');
+  ok(/\.js\?v=250/.test(htmlSrc), 'index.html 资源 ?v=250');
+  ok(swSrc.includes('amy-english-v250'), 'sw.js CACHE_NAME=v158');
+  ok(/var V = 250;/.test(swSrc), 'sw.js var V = 158');
+  ok(!/\.js\?v=(?!250)\d{2,3}/.test(htmlSrc) && !/amy-english-v(?!250)\d{3}/.test(swSrc), '无旧版本残留（字符类负向断言，批量升版不会自破）');
 }
 
 console.log('\n结果: ' + pass + ' 通过, ' + fail + ' 失败');

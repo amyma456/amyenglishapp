@@ -1,0 +1,157 @@
+{
+  "day_cn": "周五",
+  "day_en": "Friday",
+  "theme_cn": "频度副词 + 中国天眼 FAST 观星听力 + KET 词汇 + 观星邀请信作文 + 键盘拼写",
+  "grammar_name": "语法 · 频度副词 always / usually / sometimes / never",
+  "listening_name": "听力 · 山里的中国天眼",
+  "writing_name": "背诵作文 · 写给 Sam 的中国天眼观星邀请",
+  "spell_name": "本周重点词，敲一遍",
+  "grammar": [
+    {
+      "question": "I ___ get up at six from Monday to Friday, every single week.",
+      "type": "choice",
+      "options": ["never", "seldom", "always", "hardly"],
+      "answer": 2,
+      "explanation_cn": "每个星期一到星期五都六点起床，天天如此，用 always 总是；never、seldom、hardly 都表示很少或不。"
+    },
+    {
+      "question": "My little sister ___ eats vegetables, not even one carrot!",
+      "type": "choice",
+      "options": ["always", "usually", "often", "never"],
+      "answer": 3,
+      "explanation_cn": "连一根胡萝卜都不吃，就是一次也没有，用 never 从不；always、usually、often 都表示经常吃。"
+    },
+    {
+      "question": "用频度副词填空：We ___ go to school on Sundays; we stay at home.",
+      "type": "fill",
+      "answer": "never",
+      "explanation_cn": "星期天不上学、待在家里，一次都没有，用 never。"
+    },
+    {
+      "question": "He is a careful boy, and he ___ does his homework well.",
+      "type": "choice",
+      "options": ["never", "usually", "hardly", "seldom"],
+      "answer": 1,
+      "explanation_cn": "认真的孩子通常会把作业做好，用 usually 表示「通常」。"
+    },
+    {
+      "question": "How ___ do you visit the science museum? — Twice a year.",
+      "type": "fill",
+      "answer": "often",
+      "explanation_cn": "答句 Twice a year 说的是频率，问频率用 How often。"
+    },
+    {
+      "question": "频度副词按频率从高到低排序：always / usually / sometimes / never，正确的一项是：",
+      "type": "choice",
+      "options": ["always → usually → sometimes → never", "never → sometimes → usually → always", "usually → always → never → sometimes", "sometimes → never → always → usually"],
+      "answer": 0,
+      "explanation_cn": "always 总是（100%）→ usually 通常 → sometimes 有时 → never 从不（0%），频率从高到低，选 A。"
+    },
+    {
+      "question": "用频度副词填空：I ___ brush my teeth before bed, every single day.",
+      "type": "fill",
+      "answer": "always",
+      "explanation_cn": "每天睡前都刷牙，一天不落，用 always。"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. What does FAST look like?",
+      "audio_text": "Girl: Dad, is that big white bowl the FAST telescope? Dad: Yes, dear. It is the biggest radio telescope in the world. Girl: It looks like a giant plate in the green hills!",
+      "options": ["A tall tower", "A big white bowl", "A long bridge", "A small house"],
+      "answer": 1,
+      "explanation_cn": "爸爸说 it is the biggest radio telescope，女孩说 it looks like a giant plate，它像一个白色的大碗。"
+    },
+    {
+      "question": "Listen to the dialogue. What will they do at night?",
+      "audio_text": "Boy: Grandma, what will we do at night here? Grandma: We will look up at the sky and count the bright stars, my boy. Boy: Wonderful! I will bring my warm coat.",
+      "options": ["Sleep in a tent", "Count the bright stars", "Climb the mountain", "Feed the birds"],
+      "answer": 1,
+      "explanation_cn": "爷爷说 We will look up at the sky and count the bright stars，他们晚上要数亮晶晶的星星。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "The big white telescope listens to sounds from far away in space.",
+      "options": ["📡", "🚗", "🌊", "🍞"],
+      "picture_options": true,
+      "answer": 0,
+      "explanation_cn": "句子说 the big white telescope listens to sounds（白色大望远镜在听来自太空的声音），所以选天线 📡。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: We will count the bright ___ at night.",
+      "audio_text": "We will count the bright stars at night.",
+      "answer": "stars",
+      "explanation_cn": "听到 count the bright stars，空里填 stars。"
+    }
+  ],
+  "ket_pet": [
+    {
+      "question": "KET: a round white dish in the hills that listens to space → ___",
+      "type": "choice",
+      "options": ["telescope", "pancake", "bicycle", "window"],
+      "answer": 0,
+      "explanation_cn": "山里倾听太空的白色圆盘是 telescope 望远镜（这里指射电望远镜）；pancake 薄饼，bicycle 自行车，window 窗户。"
+    },
+    {
+      "question": "KET: We look up at the ___ and see many stars at night.",
+      "type": "choice",
+      "options": ["floor", "sky", "desk", "wall"],
+      "answer": 1,
+      "explanation_cn": "晚上我们抬头看天空 sky；floor 地板，desk 书桌，wall 墙。"
+    },
+    {
+      "question": "KET: Last night, Grandpa ___ us stories about the stars.",
+      "type": "choice",
+      "options": ["tells", "told", "tell", "telling"],
+      "answer": 1,
+      "explanation_cn": "Last night 是过去的时间，tell 的过去式是 told。"
+    },
+    {
+      "question": "KET: The stars are very far away ___ the Earth.",
+      "type": "choice",
+      "options": ["from", "with", "at", "on"],
+      "answer": 0,
+      "explanation_cn": "far away from 是固定搭配，表示「离……很远」。"
+    },
+    {
+      "question": "KET: Would you like ___ mooncakes with me tonight?",
+      "type": "choice",
+      "options": ["any", "some", "one", "much"],
+      "answer": 1,
+      "explanation_cn": "Would you like…? 表示客气邀请，习惯用 some；mooncakes 是复数，不用 much。"
+    }
+  ],
+  "writing": {
+    "title": "Dear Sam（中国天眼观星小作文 · 全文背默）",
+    "requirement_cn": "先把整封信读三遍，再把 5 个词填回去，最后背诵全文。五个空全是这一周练的词！",
+    "keywords": ["Saturday", "telescope", "sky", "grandma", "wonderful"],
+    "keywords_cn": ["星期六", "望远镜", "天空", "奶奶", "精彩的"],
+    "template": "Dear Sam, This {{1}} evening, my family will go to Guizhou to see the big {{2}} called FAST. It looks like a giant bowl in the green hills and can hear sounds from far away in space. We will look up at the {{3}} and count the bright stars together. My {{4}} will tell us old stories about the sky. Please come with us — it will be a {{5}} night! Yours, Amy",
+    "full_text_cn": "亲爱的Sam，这个星期六晚上，我们全家要去贵州看那台叫做FAST的大望远镜。它像绿色山里的一只大碗，能听到来自遥远太空的声音。我们会抬头看天空，一起数亮晶晶的星星。我奶奶会给我们讲关于天空的古老故事。请和我们一起来吧——那会是一个精彩的夜晚！你的，Amy",
+    "explanation_cn": "邀请信三件事：说清时间（This Saturday）、说好一起做什么（see the telescope, count the stars）、最后热情邀请（Please come with us）。全信用 will 表示将来的打算，结尾用 wonderful 点出观星的美好。",
+    "explanation_en": "An invitation letter tells when, what you will do together, and ends with a warm invitation using 'will'."
+  },
+  "spell": [
+    {
+      "question": "望远镜：t________ [填完整单词]",
+      "answer": "telescope",
+      "explanation_cn": "tele + scope；tele 是「远」，scope 是「看」。"
+    },
+    {
+      "question": "天空：s___ [填完整单词]",
+      "answer": "sky",
+      "explanation_cn": "sky 天空；y 在这里读 /aɪ/。"
+    },
+    {
+      "question": "星星：s____ [填完整单词]",
+      "answer": "star",
+      "explanation_cn": "star 星星；ar 读 /ɑː/。"
+    },
+    {
+      "question": "夜晚：n___ [填完整单词]",
+      "answer": "night",
+      "explanation_cn": "night 夜晚；gh 在这里不发音。"
+    }
+  ]
+}

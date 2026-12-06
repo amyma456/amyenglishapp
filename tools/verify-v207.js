@@ -35,7 +35,7 @@ const ok = (cond, name, extra) => {
 
 console.log('v207 · 第 9 周题库（2026-11-23）校验 · 题库现为 10 周');
 
-ok(WEEKS.length === 11, '题库 10 周', WEEKS.length);
+ok(WEEKS.length === 12, '题库 12 周', WEEKS.length);
 ok(!!W9, 'HOMEWORK_WEEKS 含 WEEK9');
 ok(fs.existsSync(path.join(ROOT, 'tools', 'weekpacks', 'w9', 'meta.json')),
   '周包 tools/weekpacks/w9 存在');
@@ -170,10 +170,10 @@ ok(wr && rebuilt.toLowerCase() === String(wr.full_text).toLowerCase(), '写作�
 ok(wr && String(wr.full_text).match(/[^.!?]+[.!?]+["']?(?=\s|$)/g).length === 5, '写作全文 5 句（10 动作口径）');
 
 // ---- 版本钉子 ----
-ok(/name="app-version" content="249"/.test(html), 'index.html app-version = 207');
-ok((html.match(/\?v=249/g) || []).length === 11, 'index.html 11 处 ?v=249', (html.match(/\?v=249/g) || []).length);
-ok(/var CACHE_NAME = 'amy-english-v249';/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v249');
-ok(/var V = 249;/.test(swSrc), 'sw.js var V = 207');
+ok(/name="app-version" content="250"/.test(html), 'index.html app-version = 207');
+ok((html.match(/\?v=250/g) || []).length === 11, 'index.html 11 处 ?v=250', (html.match(/\?v=250/g) || []).length);
+ok(/var CACHE_NAME = 'amy-english-v250';/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v250');
+ok(/var V = 250;/.test(swSrc), 'sw.js var V = 207');
 // 负向断言用字符类写「v2xx 里的旧版本」，避免下次批量升版把它一起改掉
 ok(!/\.js\?v=23[0-7](?![0-9])/.test(html), '没有残留旧 ?v=（字符类 v200~v206）');
 ok(!/amy-english-v23[0-7](?![0-9])/.test(swSrc), '没有残留旧缓存名（字符类 v200~v206）');

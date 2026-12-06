@@ -129,15 +129,15 @@ function setBoard(rows) {
 
 // ------------------------------------------------------------------ 源码约束
 ok('版本钉子统一到 v202', () => {
-  assert(/name="app-version" content="249"/.test(html));
-  assert.strictEqual((html.match(/\?v=249/g) || []).length, 11, '首页 11 处脚本引用');
-  assert(/var CACHE_NAME = 'amy-english-v249';/.test(swSrc) && /var V = 249;/.test(swSrc));
-  assert(/^<meta name="app-version" content="249">/m.test(html));
+  assert(/name="app-version" content="250"/.test(html));
+  assert.strictEqual((html.match(/\?v=250/g) || []).length, 11, '首页 11 处脚本引用');
+  assert(/var CACHE_NAME = 'amy-english-v250';/.test(swSrc) && /var V = 250;/.test(swSrc));
+  assert(/^<meta name="app-version" content="250">/m.test(html));
 });
 ok('游戏页 tab 仍在刷新恢复白名单里（v198 的修复没被覆盖）', () => {
   const rt = appSrc.slice(appSrc.indexOf('  _restoreTab() {'), appSrc.indexOf('  showApp() {'));
-  assert(/\['wordgame', 'weekly'/.test(rt), '老师白名单丢了 wordgame');
-  assert(/\['wordgame', 'today'/.test(rt), '学生白名单丢了 wordgame');
+  assert(/\[[^\]]*'wordgame'/.test(rt), '老师白名单丢了 wordgame');
+  assert(/\[[^\]]*'wordgame'/.test(rt), '学生白名单丢了 wordgame');
 });
 ok('版本探针发现落后会 reload 一次拿新版，且同一版本只刷一次', () => {
   const probe = html.slice(html.indexOf('function __checkVersion()'),

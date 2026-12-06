@@ -96,10 +96,10 @@ section('3. 恢复名单与 showApp 接线');
 
 section('4. 版本号 v160');
 {
-  ok(htmlSrc.includes('app-version" content="249"'), 'index.html app-version=160');
-  ok(/\.js\?v=249/.test(htmlSrc), 'index.html 资源 ?v=249');
-  ok(swSrc.includes('amy-english-v249') && /var V = 249;/.test(swSrc), 'sw.js 版本 160');
-  ok(!/content="(?!249)\d{3}"/.test(htmlSrc) && !/\.js\?v=(?!249)\d{2,3}/.test(htmlSrc) && !/amy-english-v(?!249)\d{3}/.test(swSrc), '无旧版本残留（字符类负向断言）');
+  ok(htmlSrc.includes('app-version" content="250"'), 'index.html app-version=160');
+  ok(/\.js\?v=250/.test(htmlSrc), 'index.html 资源 ?v=250');
+  ok(swSrc.includes('amy-english-v250') && /var V = 250;/.test(swSrc), 'sw.js 版本 160');
+  ok(!/content="(?!250)\d{3}"/.test(htmlSrc) && !/\.js\?v=(?!250)\d{2,3}/.test(htmlSrc) && !/amy-english-v(?!250)\d{3}/.test(swSrc), '无旧版本残留（字符类负向断言）');
 }
 
 console.log('\n结果: ' + pass + ' 通过, ' + fail + ' 失败');

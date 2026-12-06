@@ -39,7 +39,7 @@ const ECHO_STEM = /^(?:which sentence do you hear)/i;
 const kbOf = d => d.modules.reduce((a, m) => a + ((m.skill === 'keyboard' && m.questions) ? m.questions.length : 0), 0);
 
 section('[1] 周数与 W11 骨架');
-ok(WEEKS.length === 11, '★ 题库 11 周（W11 于 v246 上线）', WEEKS.length);
+ok(WEEKS.length === 12, '★ 题库 12 周', WEEKS.length);
 ok(Array.isArray(W11) && W11.length === 7, '★ W11 是 7 天数组', W11 && W11.length);
 {
   const units = W11.map(d => d.modules.reduce((a, m) => a + unitsOf(m), 0));
@@ -120,9 +120,9 @@ section('[5] 周包与题库一致');
 }
 
 section('[6] 版本号 241 全线一致');
-ok(/app-version" content="249"/.test(htmlSrc), '★ index.html app-version=241');
-ok((htmlSrc.match(/\?v=249/g) || []).length === 11, '★ index.html 11 处 ?v=249', (htmlSrc.match(/\?v=249/g) || []).length);
-ok(/amy-english-v249/.test(swSrc) && /var V = 249;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 241');
+ok(/app-version" content="250"/.test(htmlSrc), '★ index.html app-version=241');
+ok((htmlSrc.match(/\?v=250/g) || []).length === 11, '★ index.html 11 处 ?v=250', (htmlSrc.match(/\?v=250/g) || []).length);
+ok(/amy-english-v250/.test(swSrc) && /var V = 250;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 241');
 ok(!/amy-english-v23[0-7]/.test(swSrc), '★ sw.js 无 23x 旧缓存名残留（字符类）');
 ok(!/\?v=23[0-7]\b/.test(htmlSrc), '★ index.html 无 23x 旧 ?v= 残留（字符类）');
 ok(!/content="23[0-7]"/.test(htmlSrc), '★ index.html 无 23x 旧 meta 残留（字符类）');

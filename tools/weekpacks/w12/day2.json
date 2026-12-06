@@ -1,0 +1,221 @@
+{
+  "day_cn": "周三",
+  "day_en": "Wednesday",
+  "theme_cn": "景泰蓝 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 蓝蓝的景泰蓝",
+  "spell_name": "今天学的词，敲一遍",
+  "speaking": [
+    {
+      "sentence": "What is cloisonne, the famous craft of Beijing?",
+      "sentence_cn": "北京著名的手艺景泰蓝是什么？",
+      "options": [
+        "It is a kind of art with bright colours and thin metal lines.",
+        "It is a kind of blue drink people make in Beijing.",
+        "It is a special blue bird living in the north.",
+        "It is a game children play with metal balls."
+      ],
+      "options_cn": [
+        "它是一种有鲜艳颜色和细细金属线的工艺品。",
+        "它是北京人做的一种蓝色饮料。",
+        "它是一种住在北方的蓝色小鸟。",
+        "它是一种孩子玩金属球的游戏。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "cloisonne 来自法语，读作 /klwɑːˈzɒneɪ/，简单的说法可记作「克拉松内」，metal 的 me 读 /ˈmetl/",
+      "explanation_cn": "问景泰蓝是什么，答句要说清它的特点。A 说了鲜艳颜色和细金属线，正是景泰蓝；B 饮料、C 鸟、D 游戏都不对。",
+      "answer_cn_hint": "用 It is a kind of art with… 说出颜色和金属线。"
+    },
+    {
+      "sentence": "Why do artists use thin metal lines in cloisonne?",
+      "sentence_cn": "为什么艺人们在景泰蓝里用细细的金属线？",
+      "options": [
+        "Because the lines make small boxes to hold different colours.",
+        "Because the lines make the artwork heavier to carry.",
+        "Because the lines can sing a little song.",
+        "Because the lines keep the artwork cold."
+      ],
+      "options_cn": [
+        "因为金属线围出一个个小格子，好装进不同的颜色。",
+        "因为金属线让工艺品更重、更好拿。",
+        "因为金属线会唱小曲。",
+        "因为金属线让工艺品保持冰冷。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "because 弱读成 /bɪˈkɒz/，lines 与 nine 押韵，colours 英式读作 /ˈkʌləz/",
+      "explanation_cn": "Why 问原因，要用 Because 说清。A 说金属线围成小格子装不同颜色，正是景泰蓝的做法；B、C、D 都不合实际。",
+      "answer_cn_hint": "用 Because the lines make… 说出围格子装颜色的作用。"
+    },
+    {
+      "sentence": "If you could make a cloisonne vase, what pattern would you choose?",
+      "sentence_cn": "如果你能做一个景泰蓝花瓶，你会选什么花纹？",
+      "options": [
+        "I would choose a pattern of blue fish and green water plants.",
+        "I would choose a pattern of my maths homework.",
+        "I would choose a pattern of a power socket.",
+        "I would choose no pattern at all, because I am lazy."
+      ],
+      "options_cn": [
+        "我会选蓝色小鱼和绿色水草的花纹。",
+        "我会选我数学作业的花纹。",
+        "我会选电源插座的花纹。",
+        "我什么花纹都不选，因为我懒。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "would you 连读成 /wʊdʒə/，pattern 重音在 pat，choose 里 oo 读 /uː/",
+      "explanation_cn": "问想选什么花纹，答句要给具体又美的图案。A 说了蓝色小鱼和绿色水草，具体又漂亮；B 作业、C 插座都不美；D 不回答。",
+      "answer_cn_hint": "用 I would choose a pattern of… 说出你选的花纹。"
+    },
+    {
+      "sentence": "How should we take care of a beautiful cloisonne artwork?",
+      "sentence_cn": "我们该怎样爱护一件漂亮的景泰蓝工艺品？",
+      "options": [
+        "We should keep it dry and never drop it on the floor.",
+        "We should wash it in hot water every day.",
+        "We should put it in the sun to make it shine.",
+        "We should throw it away when it gets old."
+      ],
+      "options_cn": [
+        "我们应该让它保持干燥，绝不把它掉到地上。",
+        "我们应该每天用热水洗它。",
+        "我们应该把它放到太阳下晒亮。",
+        "我们应该等它旧了就扔掉。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "artwork = art（艺术）+ work（作品），never drop 连读，floor 与 door 押韵",
+      "explanation_cn": "问怎样爱护工艺品，答句要给正确做法。A 保持干燥、不摔落是对的保护；B 热水洗、C 暴晒、D 扔掉都会损坏工艺品。",
+      "answer_cn_hint": "用 We should keep it… and never… 说出保护的做法。"
+    },
+    {
+      "sentence": "Why is cloisonne called a treasure of Chinese art?",
+      "sentence_cn": "为什么景泰蓝被称为中国艺术的珍宝？",
+      "options": [
+        "Because it takes many careful steps and shines with colours.",
+        "Because it is made in only one minute.",
+        "Because it can fly like a bird.",
+        "Because it is the biggest thing in China."
+      ],
+      "options_cn": [
+        "因为它要经过许多细致的步骤，而且色彩闪亮。",
+        "因为它一分钟就能做好。",
+        "因为它能像鸟一样飞。",
+        "因为它中国最大的东西。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "treasure 的 trea 读 /ˈtreʒə/，steps 与 ships 的 p 要轻读，shines 与 lines 押韵",
+      "explanation_cn": "Why 问原因，要用 Because 说清。A 说它步骤细致、色彩闪亮，正是珍宝的缘由；B 一分钟做好、C 会飞、D 最大都不对。",
+      "answer_cn_hint": "用 Because it takes… and shines… 说出它是珍宝的原因。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "enamel",
+      "phonetic": "/ɪˈnæml/",
+      "meaning": "珐琅",
+      "emoji": "🎨",
+      "example_en": "Bright enamel gives the vase its beautiful blue colour.",
+      "example_cn": "明亮的珐琅让花瓶有了漂亮的蓝色。",
+      "hint_cn": "烧在金属上的彩色釉料",
+      "syllables": ["en", "a", "mel"]
+    },
+    {
+      "word": "metal",
+      "phonetic": "/ˈmetl/",
+      "meaning": "金属",
+      "emoji": "🔩",
+      "example_en": "Thin metal lines divide the colours on the vase.",
+      "example_cn": "细细的金属线把花瓶上的颜色分开。",
+      "hint_cn": "像铁、铜那样硬硬亮亮的材料",
+      "syllables": ["met", "al"]
+    },
+    {
+      "word": "craftsman",
+      "phonetic": "/ˈkrɑːftsmən/",
+      "meaning": "工匠",
+      "emoji": "🧑‍🎨",
+      "example_en": "The old craftsman paints tiny flowers by hand.",
+      "example_cn": "老工匠亲手画出一朵朵小花。",
+      "hint_cn": "手艺特别巧、会做精美东西的人",
+      "syllables": ["crafts", "man"]
+    },
+    {
+      "word": "pattern",
+      "phonetic": "/ˈpætn/",
+      "meaning": "花纹",
+      "emoji": "🔷",
+      "example_en": "The flower pattern on the bowl is very fine.",
+      "example_cn": "碗上的花朵花纹非常精细。",
+      "hint_cn": "一次一次重复出现的美丽图案",
+      "syllables": ["pat", "tern"]
+    },
+    {
+      "word": "artwork",
+      "phonetic": "/ˈɑːtwɜːk/",
+      "meaning": "工艺品",
+      "emoji": "🏺",
+      "example_en": "This little cloisonne artwork took three months to make.",
+      "example_cn": "这件小小的景泰蓝工艺品做了三个月。",
+      "hint_cn": "用心做出来的漂亮艺术品",
+      "syllables": ["art", "work"]
+    }
+  ],
+  "reading": {
+    "passage": "Cloisonne is a famous old craft from Beijing. Artists first make a shape from metal, then they put thin metal lines on it. These lines make many small boxes. Next they fill the boxes with bright coloured enamel. The work goes into a hot fire many times, and at last it shines like a blue jewel, so one small vase can take several months to finish. Today people all over the world love the rich colours of cloisonne.",
+    "passage_cn": "景泰蓝是北京一项有名的古老手艺。艺人们先用金属做出形状，再把细细的金属线贴在上面。这些线围出许多小格子。接着他们把鲜艳的彩色珐琅填进格子里。作品要多次放进火里烧，最后它就像蓝色宝石一样闪闪发亮，所以一只小花瓶可能要花好几个月才能完成。今天，全世界的人都喜爱景泰蓝浓郁的色彩。",
+    "questions": [
+      {
+        "question": "What do the thin metal lines make on the shape?",
+        "qtype_cn": "细节定位",
+        "options": ["Small boxes", "Long roads", "Big holes", "Tall walls"],
+        "answer": 0,
+        "explanation_cn": "细节定位：第三句 These lines make many small boxes，金属线围出许多小格子，选 A。B 长路、C 大洞、D 高墙都不对。方法：boxes 就是装颜色的格子。",
+        "explanation_en": "The metal lines make many small boxes."
+      },
+      {
+        "question": "What is put into the small boxes?",
+        "qtype_cn": "细节定位",
+        "options": ["Water", "Bright coloured enamel", "Sand", "Rice"],
+        "answer": 1,
+        "explanation_cn": "细节定位：第四句 fill the boxes with bright coloured enamel，往格子里填彩色珐琅，选 B。A 水、C 沙、D 米都不是。方法：fill...with 后面就是填的东西。",
+        "explanation_en": "They fill the boxes with bright coloured enamel."
+      },
+      {
+        "question": "In 'it shines like a blue jewel', what does 'jewel' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["A kind of bird", "A bright precious stone", "A big box", "A piece of bread"],
+        "answer": 1,
+        "explanation_cn": "词义猜测：景泰蓝烧好后像蓝色宝石一样闪亮，jewel 是「宝石」，选 B。A 鸟、C 大盒子、D 面包都不对。方法：看 shines（闪亮）来猜 jewel。",
+        "explanation_en": "A jewel is a bright, precious stone."
+      },
+      {
+        "question": "Why can one small vase take several months?",
+        "qtype_cn": "推理判断",
+        "options": ["Because it has many careful steps", "Because the artists are very slow", "Because it must fly to Beijing", "Because the fire never gets hot"],
+        "answer": 0,
+        "explanation_cn": "推理判断：文章说要做形状、贴金属线、填珐琅、反复烧，步骤很多很细致，所以一只小花瓶要几个月，选 A。B 说艺人慢、C 飞北京、D 火不热都没依据。方法：把文中的步骤连起来想。",
+        "explanation_en": "It takes months because there are many careful steps."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "珐琅：e_____ [填完整单词]",
+      "answer": "enamel",
+      "explanation_cn": "en + a + mel；重音在第一段 en。"
+    },
+    {
+      "question": "金属：m____ [填完整单词]",
+      "answer": "metal",
+      "explanation_cn": "met + al；e 读短音 /e/。"
+    },
+    {
+      "question": "花纹：p______ [填完整单词]",
+      "answer": "pattern",
+      "explanation_cn": "pat + tern；重音在 pat。"
+    },
+    {
+      "question": "工艺品：a______ [填完整单词]",
+      "answer": "artwork",
+      "explanation_cn": "art + work；艺术 + 作品 = 工艺品。"
+    }
+  ]
+}

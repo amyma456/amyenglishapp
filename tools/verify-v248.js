@@ -32,10 +32,10 @@ async function main() {
   const deploy = read('tools/deploy-cf.sh');
 
   console.log('[1] 版本号 248');
-  ok(/app-version" content="249"/.test(html), 'index.html 已是 v248');
-  ok((html.match(/\?v=249/g) || []).length === 11, '首页 11 处脚本引用都是 ?v=249');
+  ok(/app-version" content="250"/.test(html), 'index.html 已是 v248');
+  ok((html.match(/\?v=250/g) || []).length === 11, '首页 11 处脚本引用都是 ?v=250');
   ok(!/\?v=247/.test(html), '没有残留 ?v=247');
-  ok(/var CACHE_NAME = 'amy-english-v249';/.test(sw) && /var V = 249;/.test(sw),
+  ok(/var CACHE_NAME = 'amy-english-v250';/.test(sw) && /var V = 250;/.test(sw),
     'sw.js 缓存名 / 版本号已升');
   ok(/门禁 9\/10/.test(deploy) && /node tools\/verify-v248\.js/.test(deploy),
     'v248 已接入发版门禁 9/10');

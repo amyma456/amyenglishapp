@@ -35,7 +35,7 @@ const ok = (cond, name, extra) => {
 
 console.log('v204 · 第 8 周题库（2026-11-16）校验 · 题库现为 10 周');
 
-ok(WEEKS.length === 11, '题库 10 周', WEEKS.length);
+ok(WEEKS.length === 12, '题库 12 周', WEEKS.length);
 ok(!!W8, 'HOMEWORK_WEEKS 含 WEEK8');
 
 // ---- 骨架：每天 30 动作、键盘拼写 3~6 道 ----
@@ -150,12 +150,12 @@ ok(wr && rebuilt.toLowerCase() === String(wr.full_text).toLowerCase(), '写作�
 ok(wr && String(wr.full_text).match(/[^.!?]+[.!?]+["']?(?=\s|$)/g).length === 5, '写作全文 5 句（10 动作口径）');
 
 // ---- 版本钉子 ----
-ok(/name="app-version" content="249"/.test(html), 'index.html app-version = 204');
-ok((html.match(/\?v=249/g) || []).length === 11, 'index.html 11 处 ?v=249', (html.match(/\?v=249/g) || []).length);
-ok(/var CACHE_NAME = 'amy-english-v249';/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v249');
-ok(/var V = 249;/.test(swSrc), 'sw.js var V = 204');
-ok(!/\.js\?v=(?!249)\d{2,3}/.test(html), '没有残留旧 ?v=（负向前瞻）');
-ok(!/amy-english-v(?!249)\d{3}/.test(swSrc), '没有残留旧缓存名（负向前瞻）');
+ok(/name="app-version" content="250"/.test(html), 'index.html app-version = 204');
+ok((html.match(/\?v=250/g) || []).length === 11, 'index.html 11 处 ?v=250', (html.match(/\?v=250/g) || []).length);
+ok(/var CACHE_NAME = 'amy-english-v250';/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v250');
+ok(/var V = 250;/.test(swSrc), 'sw.js var V = 204');
+ok(!/\.js\?v=(?!250)\d{2,3}/.test(html), '没有残留旧 ?v=（负向前瞻）');
+ok(!/amy-english-v(?!250)\d{3}/.test(swSrc), '没有残留旧缓存名（负向前瞻）');
 
 console.log('\nv204 · ' + (fail ? '❌ ' + fail + ' 项失败（通过 ' + pass + '）' : pass + ' 项全部通过'));
 process.exit(fail ? 1 : 0);

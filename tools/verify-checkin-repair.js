@@ -37,6 +37,9 @@ const dataSrc = fs.readFileSync(BASE + 'data.js', 'utf8');
 const HOMEWORK_DATA = new Function(dataSrc + '; return HOMEWORK_DATA;')();
 const HOMEWORK_WEEK_IDX = new Function(dataSrc + '; return HOMEWORK_WEEK_IDX;')();
 const TAG = HOMEWORK_WEEK_IDX > 0 ? '_w' + HOMEWORK_WEEK_IDX : '';
+// 上一周的标记必须按真实周号算，不能写死 '_w1'：周号滚到两位数后（_w10），
+// '_w1' 成了合法本周 key 的子串，断言会把本周记录误判成「上周串进来的」。
+const PREV_TAG = HOMEWORK_WEEK_IDX > 1 ? '_w' + (HOMEWORK_WEEK_IDX - 1) : '_w1';
 const SID = 's1791948066153';
 const OTHER = 's1791895720579';
 
@@ -122,7 +125,7 @@ const seed = Object.assign({},
   mkAnswers(SID, TAG, 0, day0Total, 1, day0LastISO),
   mkAnswers(SID, TAG, 1, 3, 0, day1LastISO),
   mkAnswers(OTHER, TAG, 0, 2, 0, day0LastISO),
-  mkAnswers(SID, '_w1', 0, 2, 0, '2026-10-08T10:00:00.000Z'));
+  mkAnswers(SID, PREV_TAG, 0, 2, 0, '2026-10-08T10:00:00.000Z'));
 const writeDevice = (answers, checkins) => {
   lsData['eng_hw_v6'] = JSON.stringify({
     answers: answers, checkins: checkins || {}, errorBook: [], students: [],
@@ -194,7 +197,7 @@ Api.saveCheckin(SID, 0, day0Total, { name: '陈皓铭-Yusuf', phone: '1325953290
     ok(calls.filter(c => c.url.indexOf('/api/checkins/report') >= 0).length === 2,
       '补出来的 2 天各报了一次后台');
     ok(!allKeys().some(k => k.indexOf(OTHER) === 0), '别人的答案不会被补成自己的打卡');
-    ok(!allKeys().some(k => k.indexOf('_w1') >= 0),
+    ok(!allKeys().some(k => k.indexOf(PREV_TAG) >= 0),
       '上周的答案不会被补成本周的打卡（周标记隔离）');
 
     console.log('== 7) repairCheckins 幂等、且只增不减 ==');

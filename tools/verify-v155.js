@@ -59,14 +59,14 @@ section('1b. 阅读与完形的新结构');
     if (m.type === 'cloze') clozes.push({ w: wi, m });
   })));
   // v241：W10 周五原有 48 道严重超载，裁掉其阅读模块回到 30/天 → 阅读少 1 篇（46→45）。
-  ok(readings.length === 45, '阅读模块 45 篇（v246 裁掉 W10 周五超载阅读 1 篇）', readings.length);
+  ok(readings.length === 50, '阅读模块 50 篇（v246 裁掉 W10 周五超载阅读 1 篇）', readings.length);
   ok(readings.every(x => sentsEN(x.m.passage).length === 6 || (x.w === 9 && sentsEN(x.m.passage).length === 7)),
     '每篇阅读课文 6 句（W10 小红帽同文本轮换为 7 句，v237 家长指定）');
   // v193（家长 2026-11-07）：作文跟读每天占 2~3 个动作，30 道上限下阅读题让位为 3 道
   ok(readings.every(x => x.m.questions.length >= 3), '每篇阅读 ≥3 道题（v193 起）');
   ok(readings.every(x => sentsEN(x.m.passage).length === sentsCN(x.m.passage_cn).length),
      '每篇阅读中英句数逐句对齐');
-  ok(clozes.length === 17, '完形模块 17 篇（W1-W4 每周 2 篇 + W5~W11 周日承接 + v237 在 W10 追加小红帽 3 篇）', clozes.length);
+  ok(clozes.length === 18, '完形模块 18 篇（W1-W4 每周 2 篇 + W5~W11 周日承接 + v237 在 W10 追加小红帽 3 篇）', clozes.length);
   ok(clozes.every(x => sentsEN(x.m.passage).length === 7), '每篇完形课文 7 句');
   ok(clozes.every(x => x.m.questions.length === 6), '每篇完形 6 空');
   ok(clozes.every(x => (x.m.passage.match(/[0-9]+_{2,}/g) || []).length === 6),
@@ -133,10 +133,10 @@ section('2. app.js 按真实动作计数（行为级，W1 周一）');
 
 section('3. 版本号 = 155');
 {
-  ok(/app-version" content="249"/.test(htmlSrc), 'index.html app-version = 155');
-  ok((htmlSrc.match(/\?v=249/g) || []).length === 11, 'index.html 11 处 ?v=249（新增 game.js）', (htmlSrc.match(/\?v=249/g) || []).length);
-  ok(/amy-english-v249/.test(swSrc), 'sw.js 缓存名 v155');
-  ok(/var V = 249;/.test(swSrc), 'sw.js var V = 155');
+  ok(/app-version" content="250"/.test(htmlSrc), 'index.html app-version = 155');
+  ok((htmlSrc.match(/\?v=250/g) || []).length === 11, 'index.html 11 处 ?v=250（新增 game.js）', (htmlSrc.match(/\?v=250/g) || []).length);
+  ok(/amy-english-v250/.test(swSrc), 'sw.js 缓存名 v155');
+  ok(/var V = 250;/.test(swSrc), 'sw.js var V = 155');
 }
 
 console.log('\n———————————————');

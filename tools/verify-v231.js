@@ -47,21 +47,24 @@ function teacherIdsFromHtml() {
   return ids;
 }
 
-const EXPECTED = ['weekly', 'errors', 'preview', 'checkin', 'wordgame', 'daily',
+// v244 家长追加了「异常处理」(issues) 页签，紧跟在打卡监控后、游戏试玩前，
+// 所以现在是 13 个页签；骨架与 app.js 必须保持一致（首帧不闪旧顺序）。
+const EXPECTED = ['weekly', 'errors', 'preview', 'checkin', 'issues', 'wordgame', 'daily',
   'edit', 'scores', 'print', 'speaking', 'students', 'classmgmt'];
 
 section('[1] app.js renderTabs()：老师端页签顺序');
 const appIds = teacherIdsFromApp();
 ok(!!appIds, '能从 app.js 解析出老师端 tabs 数组');
 if (appIds) {
-  ok(appIds.length === 12, '老师端共 12 个页签（不多不少）', appIds.length);
+  ok(appIds.length === 13, '老师端共 13 个页签（v244 加入异常处理，不多不少）', appIds.length);
   ok(appIds[0] === 'weekly', '★ 第一页仍是「周计划」', appIds[0]);
   const iErr = appIds.indexOf('errors'), iPre = appIds.indexOf('preview');
   const iGame = appIds.indexOf('wordgame'), iCheck = appIds.indexOf('checkin');
   ok(iErr === iPre - 1, '★ 错题本紧挨在题库预览左边', 'errors=' + iErr + ' preview=' + iPre);
-  ok(iCheck === iPre + 1 && iGame === iPre + 2,
-    '★ 打卡监控、游戏试玩紧挨在题库预览右边（监控在前、试玩在后）',
-    'preview=' + iPre + ' checkin=' + iCheck + ' wordgame=' + iGame);
+  const iIssues = appIds.indexOf('issues');
+  ok(iCheck === iPre + 1 && iIssues === iPre + 2 && iGame === iPre + 3,
+    '★ 打卡监控、异常处理、游戏试玩紧挨在题库预览右边（顺序固定）',
+    'preview=' + iPre + ' checkin=' + iCheck + ' issues=' + iIssues + ' wordgame=' + iGame);
   ok(JSON.stringify(appIds) === JSON.stringify(EXPECTED),
     '★ app.js 页签顺序与 v231 目标完全一致', appIds.join(' > '));
 }
@@ -73,7 +76,7 @@ if (htmlIds && appIds) {
   ok(JSON.stringify(htmlIds) === JSON.stringify(appIds),
     '★ 骨架页签顺序 = app.js 真页签顺序（首帧不会先闪一版旧顺序）',
     htmlIds.join(' > '));
-  ok(htmlIds.length === 12, '骨架也是 12 个页签', htmlIds.length);
+  ok(htmlIds.length === 13, '骨架也是 13 个页签', htmlIds.length);
 }
 
 section('[3] 学生端不受影响');
@@ -90,15 +93,15 @@ section('[3] 学生端不受影响');
 
 section('[4] 版本号 231：meta / preload / defer / SW / 恢复键');
 {
-  ok(/<meta name="app-version" content="249">/.test(htmlSrc), 'meta app-version=231');
+  ok(/<meta name="app-version" content="250">/.test(htmlSrc), 'meta app-version=231');
   ok(!/app-version" content="23[0-7]"/.test(htmlSrc), '没有残留 230 的 meta');
-  const preloads = (htmlSrc.match(/<link rel="preload" as="script" href="[^"]+\?v=249">/g) || []).length;
-  const defers = (htmlSrc.match(/<script defer src="[^"]+\?v=249"><\/script>/g) || []).length;
-  ok(preloads === 3, '3 个 preload 都带 ?v=249（preload 与 defer 同版本才不会重复下载）', preloads);
-  ok(defers >= 7, 'defer 脚本都带 ?v=249', defers);
+  const preloads = (htmlSrc.match(/<link rel="preload" as="script" href="[^"]+\?v=250">/g) || []).length;
+  const defers = (htmlSrc.match(/<script defer src="[^"]+\?v=250"><\/script>/g) || []).length;
+  ok(preloads === 3, '3 个 preload 都带 ?v=250（preload 与 defer 同版本才不会重复下载）', preloads);
+  ok(defers >= 7, 'defer 脚本都带 ?v=250', defers);
   ok(/amy_boot_recover_v\d+/.test(htmlSrc),
     '自愈恢复键存在（key 随版滚动，v237 为当前值）');
-  ok(/var CACHE_NAME = 'amy-english-v249'/.test(swSrc) && /var V = 249;/.test(swSrc),
+  ok(/var CACHE_NAME = 'amy-english-v250'/.test(swSrc) && /var V = 250;/.test(swSrc),
     'SW 缓存名与版本常数都升到 231（旧缓存整体作废）');
   ok(!/230/.test(swSrc), 'sw.js 没有残留 230');
 }
