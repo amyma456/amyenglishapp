@@ -259,9 +259,9 @@ console.log('\n5. 版本号');
 {
   const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');
   const sw = fs.readFileSync(path.join(__dirname, '../public/sw.js'), 'utf8');
-  ok('index.html 版本 = 144', /app-version" content="241"/.test(html));
-  ok('所有脚本都带 ?v=241', /app\.js\?v=241/.test(html) && !/\.js\?v=(?!241)\d{2,3}/.test(html));
-  ok('sw 缓存名 = v144', /amy-english-v241/.test(sw) && /var V = 241;/.test(sw));
+  ok('index.html 版本 = 144', /app-version" content="246"/.test(html));
+  ok('所有脚本都带 ?v=246', /app\.js\?v=246/.test(html) && !/\.js\?v=(?!246)\d{2,3}/.test(html));
+  ok('sw 缓存名 = v144', /amy-english-v246/.test(sw) && /var V = 246;/.test(sw));
 }
 
 console.log('\n' + (fail === 0 ? '全部通过' : '失败 ' + fail + ' 项') + '：' + pass + ' 通过 / ' + fail + ' 失败');

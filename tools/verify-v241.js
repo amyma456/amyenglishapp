@@ -58,10 +58,10 @@ section('[4] 四道门禁接入部署');
 
 section('[5] 版本号 241 全线一致');
 {
-  ok(/app-version" content="241"/.test(html), 'index.html meta = 241');
-  ok((html.match(/\?v=241/g) || []).length === 10, 'index.html 10 处 ?v=241', (html.match(/\?v=241/g) || []).length);
-  ok(/var CACHE_NAME = 'amy-english-v241';/.test(sw) && /var V = 241;/.test(sw), 'sw.js = 241');
+  ok(/app-version" content="246"/.test(html), 'index.html meta = 241');
+  ok((html.match(/\?v=246/g) || []).length === 10, 'index.html 10 处 ?v=246', (html.match(/\?v=246/g) || []).length);
+  ok(/var CACHE_NAME = 'amy-english-v246';/.test(sw) && /var V = 246;/.test(sw), 'sw.js = 241');
 }
 
-console.log('\nv241 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
+console.log('\nv246 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
 process.exit(fail ? 1 : 0);

@@ -1,4 +1,4 @@
-// verify-v241.js — 修「Gary / Harvey 打卡日常很卡、点系统发音不出声」
+// verify-v239.js — 修「Gary / Harvey 打卡日常很卡、点系统发音不出声」
 //
 // 家长 2026-11-30：Gary 尤其卡，点系统发音也不出声；HARVEY 也显示不行。
 //
@@ -54,10 +54,10 @@ section('[3] 前端等待窗口放宽，弱网下不再静默');
 
 section('[4] 版本号 241 全线一致');
 {
-  ok(/app-version" content="241"/.test(html), 'index.html meta = 241');
-  ok((html.match(/\?v=241/g) || []).length === 10, 'index.html 10 处 ?v=241', (html.match(/\?v=241/g) || []).length);
-  ok(/var CACHE_NAME = 'amy-english-v241';/.test(sw) && /var V = 241;/.test(sw), 'sw.js CACHE_NAME / V = 241');
+  ok(/app-version" content="246"/.test(html), 'index.html meta = 241');
+  ok((html.match(/\?v=246/g) || []).length === 10, 'index.html 10 处 ?v=246', (html.match(/\?v=246/g) || []).length);
+  ok(/var CACHE_NAME = 'amy-english-v246';/.test(sw) && /var V = 246;/.test(sw), 'sw.js CACHE_NAME / V = 241');
 }
 
-console.log('\nv241 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
+console.log('\nv246 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
 process.exit(fail ? 1 : 0);

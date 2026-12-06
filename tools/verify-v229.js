@@ -64,7 +64,7 @@ section('3. 同源失败先重试一次，再谈第三方兜底');
   ok(!!attempt && !/setTimeout/.test(attempt), '★ attemptPlay 内绝不夹 setTimeout');
   // v241：弱网下同源音频实测 10~25 秒，绝对超时放宽到 12 秒，
   // 否则"其实还在下载"会被判失败、孩子看到的就是没声音。
-  ok(/\}, 12000\);/.test(speak), '失败提示窗口 = 12 秒（v241 弱网放宽）');
+  ok(/\}, 12000\);/.test(speak), '失败提示窗口 = 12 秒（v246 弱网放宽）');
 }
 
 section('4. 音频缓存键冻结，不再随发版失效');
@@ -80,12 +80,12 @@ section('4. 音频缓存键冻结，不再随发版失效');
 
 section('5. 版本号统一 229');
 {
-  ok(/<meta name="app-version" content="241">/.test(html), 'index.html meta = 229');
-  const scriptVer = (html.match(/\?v=241/g) || []).length;
-  ok(scriptVer === 10, '10 处脚本 URL 全是 ?v=241', '实测 ' + scriptVer);
+  ok(/<meta name="app-version" content="246">/.test(html), 'index.html meta = 229');
+  const scriptVer = (html.match(/\?v=246/g) || []).length;
+  ok(scriptVer === 10, '10 处脚本 URL 全是 ?v=246', '实测 ' + scriptVer);
   ok(!/\?v=23[0-7]\b/.test(html), 'html 里没有残留旧版本 23x');
-  ok(/var CACHE_NAME = 'amy-english-v241';/.test(sw), 'sw.js CACHE_NAME = v229');
-  ok(/var V = 241;/.test(sw), 'sw.js V = 229');
+  ok(/var CACHE_NAME = 'amy-english-v246';/.test(sw), 'sw.js CACHE_NAME = v229');
+  ok(/var V = 246;/.test(sw), 'sw.js V = 229');
   ok(/amy_boot_recover_v\d+/.test(html), '刷新看门狗 key 随版滚动（当前 v237）');
 }
 

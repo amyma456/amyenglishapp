@@ -1,5 +1,5 @@
 /* eslint-disable */
-// verify-progress-lock.js — v241 三道保险之一：打卡进度"只前进不后退"
+// verify-progress-lock.js — v246 三道保险之一：打卡进度"只前进不后退"
 //
 // 家长 2026-11-30：YUNUS 做到第 32 题，点别处/退出再进来，退回第 2/6 题。
 // 根因：位置键掺了 roster id + 周号，名单同步或周一换周后 key 变了 →

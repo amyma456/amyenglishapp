@@ -66,9 +66,9 @@ ok(/var s5 = document\.getElementById\('boot-splash'\)/.test(html)
   '★ 补不回来就摘开屏露登录页，不再无限等');
 
 section('4. 版本统一 v228');
-ok(/app-version" content="241"/.test(html), 'index.html meta 228');
-ok((html.match(/\?v=241/g) || []).length === 10, '10 处脚本 ?v=241');
-ok(/amy-english-v241/.test(sw) && /var V = 241;/.test(sw), 'sw.js 缓存版本 228');
+ok(/app-version" content="246"/.test(html), 'index.html meta 228');
+ok((html.match(/\?v=246/g) || []).length === 10, '10 处脚本 ?v=246');
+ok(/amy-english-v246/.test(sw) && /var V = 246;/.test(sw), 'sw.js 缓存版本 228');
 
 console.log('\n结果: ' + passed + ' 通过 / ' + failed + ' 失败');
 if (failed) process.exit(1);

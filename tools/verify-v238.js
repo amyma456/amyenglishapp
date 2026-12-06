@@ -1,5 +1,5 @@
 /* eslint-disable */
-// verify-v241：第 11 周题库（2026-12-07 起）按 v165 标准骨架上线
+// verify-v238：第 11 周题库（2026-12-07 起）按 v165 标准骨架上线
 // 钉住：①周数 11 ②每天恰好 30 个真实动作 ③每天 keyboard 拼写 3~6 道、全周 ≥20
 // ④听力每套 ≥2 种题型、全周 ≥3 类、复述 ≤40% ⑤阅读每篇 6 句且带 passage_cn
 // ⑥完形 7 句 6 空 + 逐句译文表 ⑦版本号 241 全线一致、无 23x 旧残留
@@ -39,7 +39,7 @@ const ECHO_STEM = /^(?:which sentence do you hear)/i;
 const kbOf = d => d.modules.reduce((a, m) => a + ((m.skill === 'keyboard' && m.questions) ? m.questions.length : 0), 0);
 
 section('[1] 周数与 W11 骨架');
-ok(WEEKS.length === 11, '★ 题库 11 周（W11 于 v241 上线）', WEEKS.length);
+ok(WEEKS.length === 11, '★ 题库 11 周（W11 于 v246 上线）', WEEKS.length);
 ok(Array.isArray(W11) && W11.length === 7, '★ W11 是 7 天数组', W11 && W11.length);
 {
   const units = W11.map(d => d.modules.reduce((a, m) => a + unitsOf(m), 0));
@@ -120,14 +120,14 @@ section('[5] 周包与题库一致');
 }
 
 section('[6] 版本号 241 全线一致');
-ok(/app-version" content="241"/.test(htmlSrc), '★ index.html app-version=241');
-ok((htmlSrc.match(/\?v=241/g) || []).length === 10, '★ index.html 10 处 ?v=241', (htmlSrc.match(/\?v=241/g) || []).length);
-ok(/amy-english-v241/.test(swSrc) && /var V = 241;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 241');
+ok(/app-version" content="246"/.test(htmlSrc), '★ index.html app-version=241');
+ok((htmlSrc.match(/\?v=246/g) || []).length === 10, '★ index.html 10 处 ?v=246', (htmlSrc.match(/\?v=246/g) || []).length);
+ok(/amy-english-v246/.test(swSrc) && /var V = 246;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 241');
 ok(!/amy-english-v23[0-7]/.test(swSrc), '★ sw.js 无 23x 旧缓存名残留（字符类）');
 ok(!/\?v=23[0-7]\b/.test(htmlSrc), '★ index.html 无 23x 旧 ?v= 残留（字符类）');
 ok(!/content="23[0-7]"/.test(htmlSrc), '★ index.html 无 23x 旧 meta 残留（字符类）');
 
 console.log('\n========================================');
-console.log('v241 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
+console.log('v246 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
 console.log('========================================');
 process.exit(fail ? 1 : 0);

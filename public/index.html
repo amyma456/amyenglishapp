@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Amy英语打卡">
-<meta name="app-version" content="245">
+<meta name="app-version" content="246">
 <link rel="manifest" href="manifest.json">
 <!-- v135：登录第一步就是调 api.amyeng.top 验手机号。提前把 DNS + TLS
      握手做掉，接口首调能省几百毫秒 —— 手机弱网下这几百毫秒很显眼。 -->
@@ -17,9 +17,9 @@
      解析到文档末尾的 <script defer> 才发现它们（那时 180KB 的 HTML 已经
      解析完了），白白晚了几百毫秒到一秒。preload 只提前取、不执行，顺序
      仍由 defer 保证，不会改变任何依赖关系。 -->
-<link rel="preload" as="script" href="data.js?v=245">
-<link rel="preload" as="script" href="api.js?v=245">
-<link rel="preload" as="script" href="app.js?v=245">
+<link rel="preload" as="script" href="data.js?v=246">
+<link rel="preload" as="script" href="api.js?v=246">
+<link rel="preload" as="script" href="app.js?v=246">
 <!-- iOS 的"添加到主屏幕"不认 SVG（装出来是白板/网页截图），必须给 PNG。
      图标与启动图由 tools/gen-pwa-icons.js 生成，别手改。 -->
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
@@ -507,6 +507,19 @@ body.stage-mode .content-area{padding-block:0}
 .stage{height:calc(100vh - var(--nav-h) - var(--banner-h,0px));
   height:calc(100dvh - var(--nav-h) - var(--banner-h,0px));
   display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+
+/* ===== v246：iPad / 微信 WebView 舞台塌缩，字被整片挡住 ==================
+   家长 2026-12-06 的截图：上半屏是跟读卡片，下面整片橙色空白、字全没了。
+   根因：键盘弹出 / 分屏 / 横竖屏切换后 100dvh 没回升，.stage 只剩半屏高，
+   .stage-body 又是 overflow:hidden —— 句子和按钮被整块裁掉，主题橙的
+   窗口底色从下面露出来，看起来就像被一块橙布盖住。
+   ① JS 把真实视口高度写进 --stage-vh，优先按它算舞台高度；
+   ② 舞台内容始终可滚，字永远够得着，不会被裁；
+   ③ 舞台模式底色统一灰白，不再露出主题橙。
+   不认识 var() 的老内核会自动丢弃这条，退回上面 100vh / 100dvh 两条。 */
+body.stage-mode{background:var(--canvas)}
+body.stage-mode .stage-body{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+body.stage-mode .stage{height:calc(var(--stage-vh, 100dvh) - var(--nav-h) - var(--banner-h,0px))}
 
 /* ===== 老师端「题库预览」顶栏（v134）=====================================
    老师要在**和学生一模一样**的那一屏上做题、查错，所以学生舞台必须原样
@@ -2350,9 +2363,9 @@ button,.q-option,.gate-listen,.hold-btn,.tap-btn,.speak-btn{
 </div>
 
 <script>window.__appReady = false;</script>
-<script defer src="cloud.js?v=245"></script>
-<script defer src="data.js?v=245"></script>
-<script defer src="data-shuffle.js?v=245"></script>
+<script defer src="cloud.js?v=246"></script>
+<script defer src="data.js?v=246"></script>
+<script defer src="data-shuffle.js?v=246"></script>
 <!-- api.js must load before app.js: app.js calls Api at init. -->
 <!--
   ?v= 必须跟着版本号走（v124 修正）。
@@ -2362,13 +2375,13 @@ button,.q-option,.gate-listen,.hold-btn,.tap-btn,.speak-btn{
   这个坑很隐蔽：代码明明改了、也部署上去了，手机上跑的还是几个月前的逻辑。
   以后每次发版，这里跟着 app-version 一起改。
 -->
-<script defer src="recorder.js?v=245"></script>
-<script defer src="api.js?v=245"></script>
+<script defer src="recorder.js?v=246"></script>
+<script defer src="api.js?v=246"></script>
 <!-- v194：小游戏独立成文件，不塞进已经 800KB 的 app.js。必须排在 app.js
      **前面**：app.js 顶层有同步初始化，登录回来若正好停在「单词乐园」，
      渲染时 WordGame 得已经存在。game.js 只在被点击/渲染时才读 window.App。 -->
-<script defer src="game.js?v=245"></script>
-<script defer src="app.js?v=245"></script>
+<script defer src="game.js?v=246"></script>
+<script defer src="app.js?v=246"></script>
 <script>
 // Register Service Worker for PWA
 if ('serviceWorker' in navigator) {
@@ -2508,6 +2521,28 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <script>
+// v246：把真实视口高度钉进 --stage-vh。iOS / 微信 WebView 的 100dvh 在键盘
+// 收起后经常不回升，舞台会卡在半屏，下半截露出主题橙、字被整块裁掉。
+function syncStageViewport() {
+  try {
+    var vv = window.visualViewport;
+    var h = (vv && vv.height) || window.innerHeight || 0;
+    var full = window.innerHeight || h;
+    // 键盘弹出时 visualViewport 会缩到半屏；取较大值，收起后舞台立刻回满。
+    var use = Math.max(h, Math.round(full * 0.8));
+    if (use > 0) document.documentElement.style.setProperty('--stage-vh', use + 'px');
+  } catch (e) {}
+}
+syncStageViewport();
+window.addEventListener('resize', syncStageViewport);
+window.addEventListener('orientationchange', function(){ setTimeout(syncStageViewport, 250); });
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', syncStageViewport);
+  window.visualViewport.addEventListener('scroll', syncStageViewport);
+}
+// 输入框失焦 = 键盘收起，再校一次
+document.addEventListener('focusout', function(){ setTimeout(syncStageViewport, 300); });
+
 // PWA install prompt
 var deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', function(e) {
@@ -2520,6 +2555,9 @@ window.addEventListener('beforeinstallprompt', function(e) {
 // exactly its height — otherwise it covers the 上一题/下一题 buttons.
 function syncBannerHeight(banner) {
   var h = (banner && banner.style.display !== 'none') ? banner.offsetHeight : 0;
+  // v246：极端情况下横幅被量成几百 px，会把舞台压成半屏、字全裁掉。
+  // 横幅本身只有一行多，封顶 160px 足够，异常值一律不采信。
+  if (!(h > 0) || h > 160) h = 0;
   document.documentElement.style.setProperty('--banner-h', h + 'px');
 }
 

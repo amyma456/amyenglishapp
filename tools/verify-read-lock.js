@@ -1,5 +1,5 @@
 /* eslint-disable */
-// verify-read-lock.js — v241 三道保险之二：「没读就不能下一题」
+// verify-read-lock.js — v246 三道保险之二：「没读就不能下一题」
 //
 // 家长 2026-11-30：「好几个题没有读，或者只是进行了选择、没有读，
 // 下一题的选项也是开的。这个问题反复出现，一更新就容易有。」
@@ -21,7 +21,7 @@ const src = fs.readFileSync(BASE + 'app.js', 'utf8');
 let fail = 0;
 const ok = (c, m) => { console.log((c ? '  OK   ' : '  FAIL ') + m); if (!c) fail++; };
 
-console.log('=== v241 朗读门控保险（没读不能下一题）===\n');
+console.log('=== v246 朗读门控保险（没读不能下一题）===\n');
 
 // ---------- 静态：关键保险点都在 ----------
 console.log('--- 1. 持久化读写链路 ---');

@@ -740,6 +740,54 @@ const App = {
     } catch (e) {}
   },
 
+  // v246：后台同步 / 云端恢复的重绘会掐断正在播放的示范音 —— 家长反复报的
+  // 「读着读着就没有声音」有一半就是这么来的。只要系统音、内建合成或
+  // 等待 onDone 的句子还在，后台一律不许重绘、不许跳题。
+  _audioBusy() {
+    try {
+      const a = (typeof document !== 'undefined') ? document.getElementById('tts-player') : null;
+      if (a && !a.paused && !a.ended && a.currentTime > 0) return true;
+      if (this._synthActive) return true;
+      if (typeof window !== 'undefined' && window.speechSynthesis && window.speechSynthesis.speaking) return true;
+      if (this._ttsCallback) return true;
+    } catch (e) {}
+    return false;
+  },
+
+  // v246：明确判定「完成位是脏数据」时，强制把本机坐标写回真实值，
+  // 绕开 v241 的单调保险 —— 脏值本来就不该被保护。
+  _forcePos(dayIdx) {
+    try {
+      if (this.isTeacher() || !this.state.phone) return;
+      const store = this._posStore();
+      const k = this._posKey(dayIdx);
+      const rec = (store[k] && typeof store[k] === 'object') ? store[k] : {};
+      rec.stepIdx = this.state.stepIdx;
+      rec.at = Date.now();
+      store[k] = rec;
+      const raw = JSON.stringify(store);
+      localStorage.setItem(this._POS_KEY, raw);
+      if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(this._POS_KEY, raw);
+    } catch (e) {}
+  },
+
+  _dayStepCount(dayIdx) {
+    try { return this._buildSteps(dayIdx).length || 1; } catch (e) { return 1; }
+  },
+
+  // v246：今天真正留下痕迹的题数（答过 + 读过）。用来识别「做两三道题
+  // 就被判全部做完」——真做完的孩子这里有几十条记录，绝不会误伤。
+  _todayDoneCount(dayIdx) {
+    let n = 0;
+    try {
+      const ap = this._myStudentId() + this._weekTag() + '_d' + dayIdx + '_m';
+      Object.keys(this.state.answers || {}).forEach(k => { if (k.indexOf(ap) === 0) n++; });
+      const rp = this._posAnchor() + '_d' + dayIdx + '_m';
+      Object.keys(this._readStore()).forEach(k => { if (k.indexOf(rp) === 0) n++; });
+    } catch (e) {}
+    return n;
+  },
+
   // 把「停在哪一题 + 答过哪些题 + 读过哪些题」压成小账本送 D1。
   // 3 秒节流：一屏里 _savePos / _saveReadPass 会连着叫好几次。
   _progLastAt: 0,
@@ -774,6 +822,13 @@ const App = {
         const m = k.slice(rprefix.length).match(/^(\d+)_q(\d+)$/);
         if (m) reads.push([Number(m[1]), Number(m[2])]);
       });
+      // v246：完成位（steps.length）绝不写进云端账本 —— 服务端 MAX 只增不减，
+      // 一旦写进去，别的设备恢复时会被一步送到「今天的作业做完了」。
+      let reportStep = this.state.stepIdx;
+      try {
+        const nSteps = this._buildSteps(day).length;
+        if (nSteps > 0) reportStep = Math.max(0, Math.min(reportStep, nSteps - 1));
+      } catch (e) {}
       Api.reportProgress({
         phone: this.state.phone,
         student_id: sid,
@@ -781,7 +836,7 @@ const App = {
         student_class: who.klass,
         week_idx: this._weekIdx(),
         day_idx: day,
-        step_idx: this.state.stepIdx,
+        step_idx: reportStep,
         answers: answers.slice(0, 200),
         reads: reads.slice(0, 200),
       });
@@ -806,9 +861,13 @@ const App = {
       const steps = this._buildSteps(day);
       let changed = false;
       const sid = this._myStudentId();
+      const audioBusy = this._audioBusy();
 
       rows.forEach((r) => {
         if (Number(r.day_idx) !== day) return;
+        // v246：名单同步换了学生 id 之后，别的学生（或旧 id）的账本
+        // 不许拿来推本机位置 —— 只认「本学生 + 同一天」那一笔。
+        if (r.student_id && String(r.student_id) !== String(sid)) return;
         if (Array.isArray(r.answers) && r.answers.length
             && typeof Api.adoptProgressAnswers === 'function') {
           if (Api.adoptProgressAnswers(sid, day, r.answers)) changed = true;
@@ -818,7 +877,10 @@ const App = {
           this._markReadPass(day, Number(x[0]), Number(x[1]), 60);
         });
         const cs = Number(r.step_idx);
-        if (Number.isFinite(cs) && cs > this.state.stepIdx && cs <= steps.length) {
+        // v246：完成位 / 越界值一概不认。v244 曾把「做完」的位置写进 D1，
+        // 服务端又只增不减，恢复时一步把孩子送到「今天的作业做完了」——
+        // 家长报的「做了两三道题就返回今天的题，全部都做完了」根因就在这里。
+        if (!audioBusy && Number.isFinite(cs) && cs > this.state.stepIdx && cs < steps.length) {
           this.state.stepIdx = cs;
           changed = true;
         }
@@ -836,19 +898,32 @@ const App = {
           steps.forEach((s, i) => {
             if (target < 0 && s.mi === mi && s.qi === qi) target = i + 1;
           });
-          if (target > 0 && target > this.state.stepIdx) { this.state.stepIdx = target; changed = true; }
+          if (!audioBusy && target > 0 && target < steps.length && target > this.state.stepIdx) { this.state.stepIdx = target; changed = true; }
         }
         const ps = Number(p.step_idx);
-        if (Number.isFinite(ps) && ps > this.state.stepIdx && ps <= steps.length) {
+        if (!audioBusy && Number.isFinite(ps) && ps > this.state.stepIdx && ps < steps.length) {
           this.state.stepIdx = ps;
           changed = true;
         }
       });
 
+      // v246 自愈：本机若已被脏「完成位」污染（正停在完成页，但按答题记录
+      // 其实没做完），按记录把位置拉回来并强制改写本机账本。换手机、
+      // 切回前台、刷新三条路都能自己修好，不必清缓存。
+      if (!this.isTeacher() && this.state.stepIdx >= steps.length
+          && this._todayDoneCount(day) <= 3) {
+        const real = this._resumeStepIdx(day);
+        if (real < steps.length) {
+          this.state.stepIdx = real;
+          this._forcePos(day);
+          changed = true;
+        }
+      }
+
       if (changed) {
-        this._savePos(day);
-        // 位置变了，当前屏也要跟着变；正在录音时绝不打断孩子。
-        const busy = (typeof Recorder !== 'undefined' && Recorder && typeof Recorder.recording === 'function' && Recorder.recording());
+        if (!audioBusy) this._savePos(day);
+        // 位置变了，当前屏也要跟着变；正在录音或正在朗读时绝不打断孩子。
+        const busy = audioBusy || (typeof Recorder !== 'undefined' && Recorder && typeof Recorder.recording === 'function' && Recorder.recording());
         if (!quiet && !busy && !this._holdKey && !this._holdReadActive && this.state.currentTab === 'today') {
           this.renderContent();
         }
@@ -1196,6 +1271,17 @@ const App = {
       const rec = store[k];
       if (!rec || typeof rec !== 'object') return;
       if (typeof rec.stepIdx !== 'number' || !isFinite(rec.stepIdx) || rec.stepIdx < 0) return;
+      // v246：完成位记录只在「当天真的打过卡」时才认。v244 曾把做完的位置
+      // 写进云端又同步回本机，做完两三题的孩子一刷新就被判全部做完；
+      // 这类脏记录一律跳过，让 _resumeStepIdx 从答题记录重新推导。
+      if (rec.stepIdx === this._dayStepCount(dayIdx)) {
+        let ck = null;
+        try {
+          ck = (Api && typeof Api.checkinKey === 'function' && this.state.checkins)
+            ? this.state.checkins[Api.checkinKey(this._myStudentId(), dayIdx)] : null;
+        } catch (e) {}
+        if (!ck) return;
+      }
       // 位置靠后的优先；同位置取时间戳更新的（词汇内部坐标更完整）
       if (!best || rec.stepIdx > best.stepIdx
           || (rec.stepIdx === best.stepIdx && (rec.at || 0) > (best.at || 0))) best = rec;
@@ -1259,7 +1345,10 @@ const App = {
     if (!saved) return fromAnswers;
     let s = Math.floor(saved.stepIdx);
     if (!isFinite(s) || s < 0) s = 0;
-    if (s > steps.length) s = steps.length;
+    if (s > steps.length) s = steps.length;   // 越界仍夹到完成页（旧保险）
+    // v246：恰好停在完成位时由答题记录重新推导，不信任被写进去的坐标。
+    // 真做完的学生 fromAnswers 本来就等于 steps.length，完成页照常显示。
+    else if (s >= steps.length) s = fromAnswers;
     if (s < fromAnswers) s = fromAnswers;
     while (s < steps.length && this._stepIsDone(steps[s], dayIdx)) s++;
     return s;
@@ -3084,12 +3173,24 @@ const App = {
     var absoluteTimeout = null;
     var synthFallbackCalled = false;
     var baiduTried = false;
+    var baiduWatch = null;
+    // v246：百度域名在微信 / UC 里常常「play() 成功但永远不响」。
+    // 以前要干等到 12 秒绝对超时才转本地合成，孩子早就以为没声了。
+    // 切到兜底源 4 秒还没真正起播，直接内建合成（断网也能读）。
+    function armBaiduWatch() {
+      if (baiduWatch) return;
+      baiduWatch = setTimeout(function() {
+        if (self._ttsDone || myToken !== self._speakToken || self._audioStarted) return;
+        trySynthFallback();
+      }, 4000);
+    }
 
     function finishTTS() {
       if (self._ttsDone || myToken !== self._speakToken) return;
       self._ttsDone = true;
       if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; }
       if (absoluteTimeout) { clearTimeout(absoluteTimeout); absoluteTimeout = null; }
+      if (baiduWatch) { clearTimeout(baiduWatch); baiduWatch = null; }
       self._showSpeakingIndicator(false);
       self._currentAudio = null;
       if (self._ttsCallback) { self._ttsCallback(); self._ttsCallback = null; }
@@ -3122,6 +3223,18 @@ const App = {
       finishTTS();
     };
 
+    // v246：播放中途被后台重绘 / 系统误暂停（不是播完、不是切题）→
+    // 自动续播一次。「读着读着就没有声音」有一半是音频被 pause 掉，
+    // 而不是真的播完了。_stopCurrentAudio 会把 onpause 摘掉，切题不受影响。
+    audioEl.onpause = function() {
+      if (self._ttsDone || myToken !== self._speakToken || !self._audioStarted) return;
+      clearTimeout(self._ttsResumeTimer);
+      self._ttsResumeTimer = setTimeout(function() {
+        if (self._ttsDone || myToken !== self._speakToken || !self._audioStarted) return;
+        try { var p = audioEl.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {}
+      }, 150);
+    };
+
     audioEl.onerror = function() {
       if (self._ttsDone || myToken !== self._speakToken) return;
       if (!self._audioStarted) {
@@ -3129,7 +3242,7 @@ const App = {
         if (!baiduTried) {
           baiduTried = true;
           try {
-            audioEl.src = fallbackUrl;
+            audioEl.src = fallbackUrl; armBaiduWatch();
             audioEl.load();
             audioEl.play().catch(function() { trySynthFallback(); });
           } catch(e) { trySynthFallback(); }
@@ -3145,7 +3258,7 @@ const App = {
       if (!baiduTried) {
         baiduTried = true;
         try {
-          audioEl.src = fallbackUrl;
+          audioEl.src = fallbackUrl; armBaiduWatch();
           audioEl.load();
           audioEl.play().catch(function() { trySynthFallback(); });
         } catch(e) { trySynthFallback(); }
@@ -3167,7 +3280,7 @@ const App = {
         if (!baiduTried) {
           baiduTried = true;
           try {
-            audioEl.src = fallbackUrl;
+            audioEl.src = fallbackUrl; armBaiduWatch();
             audioEl.load();
             var p = audioEl.play();
             if (p && p.then) {
@@ -3277,6 +3390,7 @@ const App = {
         this._currentAudio.onended = null;
         this._currentAudio.onerror = null;
         this._currentAudio.onstalled = null;
+        this._currentAudio.onpause = null;   // v246：别让旧句子被自动续播
         this._currentAudio.pause(); 
       } catch(e) {}
       this._currentAudio = null;
@@ -4597,7 +4711,8 @@ const App = {
           const badge = document.getElementById('class-badge');
           if (badge) badge.textContent = cloudClass;
           // Re-render so any class-dependent view refreshes
-          this.renderContent();
+          // v246：正在朗读时后台同步绝不重绘（重绘会掐断示范音）。
+          if (!this._audioBusy()) this.renderContent();
           console.log('Class updated from cloud:', cloudClass);
         } else if (!cloudClass && this.state.className) {
           // Class was removed on teacher side — clear it
@@ -4816,8 +4931,9 @@ const App = {
       this._visibilityHandler = function() {
         if (document.visibilityState === 'visible' && self.state.phone) {
           self.syncFromCloud();
-          // v244：切回来也按云端位置校正一次（只取更靠后的，录音中不打断）。
-          self._restoreCloudProgress(false);
+          // v244/v246：切回来只补云端答题 / 已读记录，不重绘、不跳题
+          // （quiet=true）。正在朗读时后台一律不打断，位置校正留给启动那次。
+          self._restoreCloudProgress(true);
           // Clips whose transcription failed on a bad connection get another
           // go here — the audio is already safe in IndexedDB.
           Api.retryPendingTranscripts().catch(function(){});
@@ -13555,13 +13671,30 @@ const App = {
     // 时的重渲染不能把浮条收掉，否则孩子又找不到「结束」了。
     var busy = !!this._holdKey || !!this._holdReadActive || !!this._spReadActive
       || !!(this._wordRepair && this._wordRepair.rec);
-    if (!busy) this._recDockHide();
+    if (!busy) {
+      this._recDockHide();
+      // v246：换题 / 重渲染时顺手收掉可能残留的「读哪句弹哪句」fixed 浮层，
+      // 它盖在题目上方会把字整片挡住（家长截图里读不了的那块）。
+      try { document.body.classList.remove('rec-sentence-on'); } catch (e) {}
+    }
     const day = HOMEWORK_DATA[dayIdx];
     const steps = this._buildSteps(dayIdx);
     if (steps.length === 0) return '<div class="card text-center text-sub">今天没有作业</div>';
     // 每渲染一屏都重新判定门槛：这个标记是"渲染时要不要锁住下一题"的一次性
     // 信号，上一屏若因故没被 _applyStepLock 消费掉，会连累下一屏莫名其妙锁死。
     this._lockNextOnRender = false;
+
+    // v246：完成页真实性校验。若正停在「今天的作业做完了」，但今天只留下
+    // 两三道题的痕迹，说明是被脏坐标 / 云端完成位顶上来的 —— 拉回真实位置，
+    // 顺手把本机账本改对。真做完的孩子有几十条记录，不会被碰到。
+    if (!this.isTeacher() && this.state.stepIdx >= steps.length
+        && this._todayDoneCount(dayIdx) <= 3) {
+      const real = this._resumeStepIdx(dayIdx);
+      if (real < steps.length) {
+        this.state.stepIdx = real;
+        this._forcePos(dayIdx);
+      }
+    }
 
     if (this.state.stepIdx >= steps.length) {
       const sid = this._myStudentId();

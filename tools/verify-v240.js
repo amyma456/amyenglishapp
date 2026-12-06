@@ -1,4 +1,4 @@
-// verify-v241.js — 发音功能永久保护机制
+// verify-v240.js — 发音功能永久保护机制
 //
 // 家长 2026-11-30：Gary / Harvey 反复反馈"系统不出声"，且"动不动学生说这个
 // 不能用那个不能用，以后不要再出现"。本版不改功能，改的是**机制**：
@@ -67,10 +67,10 @@ section('[5] 门禁用一套自检覆盖防回归的关键链路');
 
 section('[6] 版本号 241 全线一致');
 {
-  ok(/app-version" content="241"/.test(html), 'index.html meta = 241');
-  ok((html.match(/\?v=241/g) || []).length === 10, 'index.html 10 处 ?v=241', (html.match(/\?v=241/g) || []).length);
-  ok(/var CACHE_NAME = 'amy-english-v241';/.test(sw) && /var V = 241;/.test(sw), 'sw.js CACHE_NAME / V = 241');
+  ok(/app-version" content="246"/.test(html), 'index.html meta = 241');
+  ok((html.match(/\?v=246/g) || []).length === 10, 'index.html 10 处 ?v=246', (html.match(/\?v=246/g) || []).length);
+  ok(/var CACHE_NAME = 'amy-english-v246';/.test(sw) && /var V = 246;/.test(sw), 'sw.js CACHE_NAME / V = 241');
 }
 
-console.log('\nv241 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
+console.log('\nv246 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
 process.exit(fail ? 1 : 0);
