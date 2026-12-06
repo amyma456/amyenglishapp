@@ -3051,6 +3051,16 @@ async function ensureSupportTables(db) {
        updated_at TEXT NOT NULL
      )`
   ).run();
+  // v248：推送全链路留痕。老师点「开启实时提醒 / 发测试通知」走到哪一步、
+  // 服务器广播结果如何，都记在这里，远程 curl 一次就能定位「没反应」。
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS push_log (
+       id     INTEGER PRIMARY KEY AUTOINCREMENT,
+       at     TEXT NOT NULL,
+       step   TEXT NOT NULL,
+       detail TEXT
+     )`
+  ).run();
   supportTablesReady = true;
 }
 
@@ -3249,13 +3259,45 @@ async function vapidAuth(endpoint, env) {
   return 'vapid t=' + signingInput + '.' + b64url(sig) + ', k=' + env.VAPID_PUBLIC_KEY;
 }
 
+// v248：把「点按钮后到底走到哪一步」留痕，远程一次 curl 就能看懂。
+async function logPush(db, step, detail) {
+  try {
+    await db.prepare('INSERT INTO push_log (at, step, detail) VALUES (?1,?2,?3)')
+      .bind(new Date().toISOString(), String(step).slice(0, 60),
+        String(detail == null ? '' : detail).slice(0, 400)).run();
+    await db.prepare(
+      'DELETE FROM push_log WHERE id NOT IN (SELECT id FROM push_log ORDER BY id DESC LIMIT 60)'
+    ).run();
+  } catch (e) {}
+}
+
+// 从私钥 JWK 导出公钥，跟 wrangler vars 里的公钥比对。
+// 不匹配时推送服务必回 403 —— 以前会误删订阅，现在先照出来。
+async function pushKeyMatch(env) {
+  try {
+    const jwk = typeof env.VAPID_PRIVATE_KEY === 'string'
+      ? JSON.parse(env.VAPID_PRIVATE_KEY) : env.VAPID_PRIVATE_KEY;
+    if (!jwk || !jwk.d) return false;
+    const k = await crypto.subtle.importKey('jwk',
+      { kty: jwk.kty, crv: jwk.crv, x: jwk.x, y: jwk.y, ext: true },
+      { name: 'ECDSA', namedCurve: 'P-256' }, true, ['verify']);
+    const spki = new Uint8Array(await crypto.subtle.exportKey('spki', k));
+    let raw = '';
+    for (let i = spki.length - 65; i < spki.length; i++) raw += String.fromCharCode(spki[i]);
+    const pub = btoa(raw).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return pub === env.VAPID_PUBLIC_KEY;
+  } catch (e) { return false; }
+}
+
 async function broadcastPush(env) {
   // 没配 VAPID secret 就整段跳过：告警接口、轮询、页面横幅照常工作，
   // 只是没有「网页关着也能弹」的系统通知，绝不影响孩子上报。
-  if (!env.VAPID_PRIVATE_KEY || !env.VAPID_PUBLIC_KEY) return { sent: 0, skipped: true };
+  if (!env.VAPID_PRIVATE_KEY || !env.VAPID_PUBLIC_KEY)
+    return { sent: 0, skipped: true, total: 0, errors: ['未配置 VAPID 密钥'] };
   const rows = await env.DB.prepare('SELECT endpoint FROM push_subscriptions').all();
   const subs = (rows && rows.results) || [];
   let sent = 0;
+  const errors = [];
   await Promise.all(subs.map(async (s) => {
     try {
       const authorization = await vapidAuth(s.endpoint, env);
@@ -3263,14 +3305,23 @@ async function broadcastPush(env) {
         method: 'POST',
         headers: { 'TTL': '86400', 'Authorization': authorization },
       });
-      // 订阅过期 / 用户撤销授权：删掉，别一直给死端点发。
-      if (res.status === 404 || res.status === 410 || res.status === 403) {
+      // v248：只有订阅真的失效才删。403 往往是 VAPID 签名 / JWT / 密钥问题，
+      // 以前一律删订阅 —— 老师点一次测试，设备就被清掉，之后永远收不到。
+      if (res.status === 404 || res.status === 410) {
         await env.DB.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?1')
           .bind(s.endpoint).run();
+        errors.push('订阅已失效(' + res.status + ')，已清理');
+      } else if (res.status === 401 || res.status === 403) {
+        errors.push('推送服务拒绝(' + res.status + ')：密钥或签名问题');
       } else if (res.ok) sent++;
-    } catch (e) { /* 单台设备发不出去不能拖垮其他设备 */ }
+      else errors.push('HTTP ' + res.status);
+    } catch (e) {
+      errors.push('发不出去：' + String((e && e.message) || e).slice(0, 80));
+    }
   }));
-  return { sent: sent, skipped: false };
+  await logPush(env.DB, 'broadcast',
+    '订阅 ' + subs.length + ' 台 / 成功 ' + sent + ' 台 / ' + (errors[0] || '无异常'));
+  return { sent: sent, skipped: false, total: subs.length, errors: errors.slice(0, 3) };
 }
 
 async function pushIssueAlert(env, id) {
@@ -3324,6 +3375,40 @@ async function alertsApi(request, url, env, ctx) {
   const EPOCH = '1970-01-01T00:00:00.000Z';
   await ensureSupportTables(db);
 
+  // v248：老师端把「点按钮后走到哪一步」报上来，留痕便于远程定位。
+  if (path === '/api/push/diag' && request.method === 'POST') {
+    const b = await readJsonBody(request);
+    if (!b || !isTeacher(b)) return json({ error: 'forbidden' }, 403);
+    await logPush(db, clean(b.step, 60), clean(b.detail, 400));
+    return json({ ok: true });
+  }
+
+  // v248：一次看懂「为什么点了没反应」的体检接口。
+  if (path === '/api/push/status' && request.method === 'GET') {
+    const teacher = clean(url.searchParams.get('teacher'), 30);
+    if (!isTeacherPhone(teacher)) return json({ error: 'forbidden' }, 403);
+    const subs = await db.prepare(
+      'SELECT teacher, endpoint, created_at FROM push_subscriptions ORDER BY created_at DESC LIMIT 10'
+    ).all();
+    const devices = ((subs && subs.results) || []).map(function (r) {
+      let host = '';
+      try { host = new URL(r.endpoint).host; } catch (e) {}
+      return { teacher: r.teacher, host: host, at: r.created_at };
+    });
+    const logs = await db.prepare(
+      'SELECT at, step, detail FROM push_log ORDER BY id DESC LIMIT 12'
+    ).all();
+    return json({
+      ok: true,
+      has_private: !!env.VAPID_PRIVATE_KEY,
+      has_public: !!env.VAPID_PUBLIC_KEY,
+      key_match: await pushKeyMatch(env),
+      subs: devices.length,
+      devices: devices,
+      logs: (logs && logs.results) || [],
+    });
+  }
+
   // 前端订阅前先问：这台 Worker 配好系统推送没有。
   if (path === '/api/push/config' && request.method === 'GET') {
     return json({
@@ -3348,6 +3433,7 @@ async function alertsApi(request, url, env, ctx) {
          p256dh=excluded.p256dh, auth=excluded.auth, ua=excluded.ua`
     ).bind(ep, clean(b.teacher, 30), clean(keys.p256dh, 200), clean(keys.auth, 200),
            clean(b.ua, 300), now).run();
+    await logPush(db, 'subscribe', '登记成功 ' + ep.slice(0, 60) + ' / ' + clean(b.ua, 60));
     return json({ ok: true });
   }
 
@@ -3393,7 +3479,11 @@ async function alertsApi(request, url, env, ctx) {
   // 不带手机号 / UA / 设备 id；teacher 走白名单校验。
   if (path === '/api/alerts/latest' && request.method === 'GET') {
     const teacher = clean(url.searchParams.get('teacher'), 30);
-    if (!isTeacherPhone(teacher)) return json({ ok: true, empty: true });
+    // v248：SW 里没读到老师号（订阅未完成时）也要弹一条正经的测试通知，
+    // 而不是「🚨 学生异常 / 有学生卡住了」这种吓人的假消息。
+    if (!isTeacherPhone(teacher)) return json({ ok: true, empty: true,
+      title: '📨 实时提醒测试',
+      body: '这条是测试通知。学生一卡住，这里会立刻弹出「谁 · 哪道题 · 现场图」。' });
     const r = await db.prepare(
       `SELECT id, student_name, issue_type, day_idx, step_idx, question, summary,
               detail, device_label, created_at,
@@ -3409,6 +3499,24 @@ async function alertsApi(request, url, env, ctx) {
     return json({ ok: true, empty: false, id: r.id,
       title: alertTitle(r), body: alertBody(r), has_shot: !!r.has_shot,
       url: './index.html?tab=issues&issue=' + r.id });
+  }
+
+  // v248：老师后台顶部常驻「最近一次现场」。只回元信息，图片仍单独取，
+  // 不受 latest 的 30 分钟窗口限制 —— 只要有人卡过，就能看到那张图。
+  if (path === '/api/alerts/latest-shot' && request.method === 'GET') {
+    const teacher = clean(url.searchParams.get('teacher'), 30);
+    if (!isTeacherPhone(teacher)) return json({ ok: true, empty: true });
+    const r = await db.prepare(
+      `SELECT id, student_name, issue_type, day_idx, step_idx, question, summary,
+              device_label, created_at
+         FROM student_issues
+        WHERE shot IS NOT NULL AND shot <> ''
+        ORDER BY created_at DESC LIMIT 1`
+    ).first();
+    if (!r) return json({ ok: true, empty: true });
+    return json({ ok: true, empty: false, id: r.id,
+      title: alertTitle(r), body: alertBody(r), at: r.created_at,
+      device_label: r.device_label || '' });
   }
 
   // 通知 / 老师端页面里显示现场卡。图片单独取，列表接口不塞 base64。

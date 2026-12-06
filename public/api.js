@@ -3854,6 +3854,32 @@ const Api = {
   // 学生卡住的当下就把「现场图 + 一句话说明」送到老师桌面图标。
   // 两条路：① Web Push（主屏 PWA 关着也能弹）② 页面轮询 + 横幅 + 角标。
   // 全部静默失败 —— 通知功能出问题绝不能影响老师看作业、判过。
+  // v248：密钥提前取好缓存。iOS 上点击后还要等一个跨国请求，用户手势会
+  // 过期，pushManager.subscribe 直接失败 —— 表现就是「点了没反应」。
+  _pushCfgCache: null,
+  async pushConfigCached() {
+    if (this._pushCfgCache) return this._pushCfgCache;
+    const c = await this.pushConfig();
+    if (c && c.ok) this._pushCfgCache = c;
+    return c || null;
+  },
+  async pushDiag(teacher, step, detail) {
+    try {
+      await fetch(this._classUrl('/api/push/diag'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ teacher: teacher, step: step, detail: detail || '' }),
+      });
+    } catch (e) {}
+  },
+  async pushStatus(teacher) {
+    try {
+      const res = await fetch(
+        this._classUrl('/api/push/status?teacher=' + encodeURIComponent(teacher || '')),
+        { cache: 'no-store' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  },
   async pushConfig() {
     try {
       const res = await fetch(this._classUrl('/api/push/config'), { cache: 'no-store' });
@@ -3919,6 +3945,16 @@ const Api = {
   // 现场卡单独取，不混在列表 JSON 里（base64 会把列表撑大几十倍）。
   alertShotUrl(id) {
     return this._classUrl('/api/alerts/shot?id=' + encodeURIComponent(id));
+  },
+  // v248：后台顶部「最近一次现场」用；只拿元信息，图单独加载。
+  async latestShot(teacher) {
+    try {
+      const res = await fetch(this._classUrl(
+        '/api/alerts/latest-shot?teacher=' + encodeURIComponent(teacher || '')),
+        { cache: 'no-store' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
   },
 
   async reportManualPass(payload) {

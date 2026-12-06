@@ -125,11 +125,11 @@ ok(speaks.length === 15, '口语 3 天 × 5 题 = 15 道', speaks.length);
 ok(speaks.every(x => Array.isArray(x.options_cn) && x.options_cn.length === 4 && !!x.answer_cn_hint), '口语每题 options_cn ×4 + answer_cn_hint');
 
 section('7] 版本钉子 v228');
-ok(/name="app-version" content="247"/.test(htmlSrc), 'index.html app-version = 228');
+ok(/name="app-version" content="248"/.test(htmlSrc), 'index.html app-version = 228');
 const scriptPins = (htmlSrc.match(/src="[^"]+\.js\?v=\d+"/g) || []);
   const preloadPins = (htmlSrc.match(/href="[^"]+\.js\?v=\d+"/g) || []);
-  ok(scriptPins.length === 7 && preloadPins.length === 3 && scriptPins.concat(preloadPins).every(x => x.endsWith('?v=247"')), '全部 10 个脚本钉子（7 src + 3 preload）都是 ?v=247', scriptPins.length + '+' + preloadPins.length);
-ok(/var CACHE_NAME = 'amy-english-v247';/.test(swSrc) && /var V = 247;/.test(swSrc), 'sw.js CACHE_NAME / V = 228');
+  ok(scriptPins.length === 7 && preloadPins.length === 3 && scriptPins.concat(preloadPins).every(x => x.endsWith('?v=248"')), '全部 10 个脚本钉子（7 src + 3 preload）都是 ?v=248', scriptPins.length + '+' + preloadPins.length);
+ok(/var CACHE_NAME = 'amy-english-v248';/.test(swSrc) && /var V = 248;/.test(swSrc), 'sw.js CACHE_NAME / V = 228');
 ok(!/\?v=2(0[0-9]|1[0-9]|2[01])(?![0-9])/.test(htmlSrc), '没有残留旧 ?v=（字符类 v200~v221）');
 ok(!/amy-english-v2(0[0-9]|1[0-9]|2[01])(?![0-9])/.test(swSrc), '没有残留旧缓存名（字符类 v200~v221）');
 

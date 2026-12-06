@@ -6292,6 +6292,69 @@ const App = {
       }
     } catch (e) {}
     setTimeout(function () { self._alertPoll(); }, 1500);
+    // v248：密钥提前取好，点按钮时不再等网络（iOS 用户手势会过期）。
+    try {
+      Api.pushConfigCached().then(function (c) { self._alertCfg = c || null; });
+    } catch (e) {}
+    try {
+      setTimeout(function () {
+        self._alertRefreshStatus();
+        self._alertRefreshLatestShot();
+      }, 2200);
+    } catch (e) {}
+  },
+
+  async _alertRefreshStatus() {
+    if (!this.isTeacher() || !this.state.phone) return;
+    const s = await Api.pushStatus(this.state.phone);
+    if (!s || !s.ok) return;
+    this._alertStatusData = s;
+    const box = document.getElementById('amy-alert-diag');
+    if (box) box.innerHTML = this._alertDiagHtml(s);
+  },
+
+  _alertDiagHtml(s) {
+    const esc = this._escHtml.bind(this);
+    const lines = [];
+    lines.push('服务端：密钥 ' + (s.key_match ? '✅ 配对' : '⚠️ 不配对（会收不到）')
+      + ' · 已绑定 ' + Number(s.subs || 0) + ' 台设备');
+    const logs = s.logs || [];
+    if (logs.length) {
+      lines.push('最近操作记录（新→旧）：');
+      logs.slice(0, 6).forEach(function (l) {
+        lines.push('· ' + String(l.at).replace('T', ' ').slice(5, 19)
+          + ' [' + l.step + '] ' + (l.detail || ''));
+      });
+    } else {
+      lines.push('最近操作记录：还没有任何设备点过「开启实时提醒」。');
+    }
+    return '<div style="line-height:1.7">' + lines.map(function (x) {
+      return esc(x);
+    }).join('<br>') + '</div>';
+  },
+
+  _alertLatestShotHtml(s) {
+    if (!s || s.empty || !s.id)
+      return '<div class="fs-12 text-sub">还没有学生上传过现场图（有孩子卡住后会自动出现在这里）。</div>';
+    const esc = this._escHtml.bind(this);
+    const url = Api.alertShotUrl(s.id);
+    return '<div class="amy-latest-shot">'
+      + '<div class="fs-12" style="font-weight:600;margin-bottom:6px">🖼 最近一次现场 · '
+      + esc(s.title || '') + '</div>'
+      + '<a href="' + esc(url) + '" target="_blank" rel="noopener">'
+      + '<img src="' + esc(url) + '" alt="学生卡住那一刻的现场图"></a>'
+      + '<div class="fs-12 text-sub mt-8">' + esc(s.body || '') + '</div>'
+      + '<div class="fs-12 text-sub">' + esc(String(s.at || '').replace('T', ' ').slice(0, 16))
+      + (s.device_label ? ' · ' + esc(s.device_label) : '') + ' · 点图可放大</div>'
+      + '</div>';
+  },
+
+  async _alertRefreshLatestShot() {
+    if (!this.isTeacher() || !this.state.phone) return;
+    const box = document.getElementById('amy-latest-shot');
+    if (!box) return;
+    const s = await Api.latestShot(this.state.phone);
+    box.innerHTML = this._alertLatestShotHtml(s);
   },
 
   async _alertPoll() {
@@ -6364,15 +6427,20 @@ const App = {
     } catch (e) {}
   },
 
-  _alertFeedback(msg) {
+  _alertFeedback(msg, shotUrl) {
     this.showToast(msg, 'info');
     try {
       const stack = this._alertStack();
       const el = document.createElement('div');
       el.className = 'amy-alert-card amy-alert-ok';
-      el.innerHTML = '<div class="amy-alert-body">' + this._escHtml(msg) + '</div>';
+      const img = shotUrl
+        ? '<a href="' + this._escHtml(shotUrl) + '" target="_blank" rel="noopener">'
+          + '<img class="amy-alert-shot" src="' + this._escHtml(shotUrl)
+          + '" alt="学生卡住那一刻的现场图"></a>'
+        : '';
+      el.innerHTML = '<div class="amy-alert-body">' + this._escHtml(msg) + '</div>' + img;
       stack.insertBefore(el, stack.firstChild);
-      setTimeout(function () { if (el.parentNode) el.remove(); }, 6000);
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 12000);
     } catch (e) {}
   },
 
@@ -6408,58 +6476,132 @@ const App = {
   },
 
   async enableRealtimeAlerts() {
+    const self = this;
     const setStatus = function (t) {
       const s = document.getElementById('amy-alert-status');
       if (s) s.textContent = t;
     };
+    const step = function (name, detail) {
+      try { Api.pushDiag(self.state.phone, name, detail || ''); } catch (e) {}
+    };
+    const fail = function (msg, why) {
+      setStatus('⚠️ ' + msg);
+      self.showToast('⚠️ ' + msg, 'warn');
+      step('开启失败', why || msg);
+      try { self._alertRefreshStatus(); } catch (e) {}
+    };
+    step('点击开启', 'ua=' + String(navigator.userAgent || '').slice(0, 120));
     try {
-      if (typeof Notification === 'undefined' || !('PushManager' in window)
-          || !('serviceWorker' in navigator)) {
-        setStatus('⚠️ 这个浏览器不支持后台推送，已自动改用「打开 App 就弹消息」');
-        this.showToast('已开启页面内实时提醒', 'info');
+      if (typeof Notification === 'undefined' || !('serviceWorker' in navigator)) {
+        fail('这个浏览器不支持后台推送（微信里 / 普通网页都不支持），已改用页面内提醒', 'no_push_api');
         return;
       }
       setStatus('正在申请通知权限…');
       const perm = await Notification.requestPermission();
+      step('通知权限', perm);
       if (perm !== 'granted') {
-        setStatus('⚠️ 通知权限没给，页面内提醒仍会弹。到手机 设置 → 通知 允许本应用即可。');
-        this.showToast('没拿到通知权限，页面内提醒仍会弹', 'warn');
+        fail('通知权限没给，页面内提醒仍会弹。到手机 设置 → 通知 允许本应用', 'perm=' + perm);
         return;
       }
-      const cfg = await Api.pushConfig();
+      const cfg = self._alertCfg || await Api.pushConfigCached();
       if (!cfg || !cfg.enabled || !cfg.key) {
-        setStatus('⚠️ 后台推送还没配好，已自动改用「打开 App 就弹消息」');
+        fail('后台推送还没配好，已改用页面内提醒', 'no_vapid');
         return;
       }
       const reg = await navigator.serviceWorker.ready;
+      if (!reg.pushManager) {
+        fail('当前页面拿不到推送能力：请从桌面图标打开（添加到主屏幕），别在微信里开', 'no_pushManager');
+        return;
+      }
+      setStatus('正在把这台设备绑定上…');
       let sub = await reg.pushManager.getSubscription();
       if (!sub) {
         sub = await reg.pushManager.subscribe({
           userVisibleOnly: true,
-          applicationServerKey: this._alertKeyToBytes(cfg.key),
+          applicationServerKey: self._alertKeyToBytes(cfg.key),
         });
       }
-      const r = await Api.pushSubscribe(this.state.phone, sub.toJSON(),
+      step('拿到订阅', String((sub && sub.endpoint) || '').slice(0, 70));
+      const r = await Api.pushSubscribe(self.state.phone, sub.toJSON(),
         (navigator.userAgent || '').slice(0, 300));
-      if (!r || !r.ok) { setStatus('⚠️ 登记失败，页面内提醒仍会弹'); return; }
+      if (!r || !r.ok) { fail('登记到服务器失败，请再点一次', 'subscribe_http_failed'); return; }
       // 老师号写进 SW 也能读到的缓存：SW 收到 push 时要带它去拉通知文案。
       try {
         const cache = await caches.open('amy-alert-meta-v1');
-        await cache.put('/__alert_teacher__', new Response(this.state.phone));
+        await cache.put('/__alert_teacher__', new Response(self.state.phone));
       } catch (e) {}
+      step('开启成功', '已绑定');
       setStatus('✅ 后台实时提醒已开启：App 关着也会像微信一样弹消息');
-      this.showToast('✅ 已开启，有学生卡住会立刻弹消息', 'info');
-      this.renderContent();
+      self.showToast('✅ 已开启，有学生卡住会立刻弹消息', 'info');
+      try { self._alertRefreshStatus(); } catch (e) {}
+      self.renderContent();
     } catch (e) {
-      setStatus('⚠️ 开启失败（' + String((e && e.message) || e).slice(0, 60) + '），页面内提醒仍会弹');
+      fail('开启失败（' + String((e && e.message) || e).slice(0, 60) + '）',
+        'exception:' + String((e && e.message) || e).slice(0, 120));
     }
   },
 
   async testRealtimeAlert() {
+    // ① 先弹一条看得见的页面内消息：不管后台推送成没成，点了就有反应。
+    this._alertFeedback('📨 正在发送测试通知…（这条卡片本身就说明页面内提醒是正常的）');
+    try { Api.pushDiag(this.state.phone, '点击测试', '开始'); } catch (e) {}
+    // ② 顺手自愈：上次登记失败的设备，点测试时重新绑一遍。
+    try {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted'
+          && 'serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.ready;
+        if (reg.pushManager) {
+          const cfg = this._alertCfg || await Api.pushConfigCached();
+          if (cfg && cfg.enabled && cfg.key) {
+            let sub = await reg.pushManager.getSubscription();
+            if (!sub) sub = await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: this._alertKeyToBytes(cfg.key),
+            });
+            const rr = await Api.pushSubscribe(this.state.phone, sub.toJSON(),
+              (navigator.userAgent || '').slice(0, 300));
+            try {
+              Api.pushDiag(this.state.phone, '测试时补登记', rr && rr.ok ? '成功' : '失败');
+            } catch (e) {}
+            const cache = await caches.open('amy-alert-meta-v1');
+            await cache.put('/__alert_teacher__', new Response(this.state.phone));
+          }
+        }
+      }
+    } catch (e) {
+      try {
+        Api.pushDiag(this.state.phone, '测试时补登记失败',
+          String((e && e.message) || e).slice(0, 120));
+      } catch (e2) {}
+    }
+    // ③ 真正发一条，并把结果写在页面上（不只是一闪而过的提示）。
     const r = await Api.pushTest(this.state.phone);
-    if (!r || !r.ok) { this.showToast('⚠️ 测试发送失败', 'warn'); return; }
-    if (r.skipped) { this.showToast('后台推送未配置，页面内提醒正常', 'warn'); return; }
-    this.showToast('📨 已发往 ' + (r.sent || 0) + ' 台设备，看手机通知栏', 'info');
+    if (!r || !r.ok) { this._alertFeedback('⚠️ 测试发送失败：服务器没响应，稍后再试'); return; }
+    if (r.skipped) { this._alertFeedback('⚠️ 后台推送还没配好，页面内提醒正常'); return; }
+    const n = Number(r.sent || 0), total = Number(r.total || 0);
+    let msg;
+    if (n > 0) {
+      msg = '✅ 已发往 ' + n + ' 台设备，去看手机通知栏（可能要等几秒）';
+    } else if (total > 0) {
+      msg = '⚠️ 服务器有 ' + total + ' 台订阅，但这次没发出去：'
+        + ((r.errors && r.errors[0]) || '推送服务没响应')
+        + '。多半是网络或密钥问题，留痕已记下，我这边能查。';
+    } else {
+      msg = '⚠️ 服务器还没绑定任何设备 —— 说明「开启实时提醒」那一步没成功。'
+        + '请点上面的「🔔 开启实时提醒」，看它提示什么；下面的体检结果会写明卡在哪一步。';
+    }
+    // ④ 把「他卡住的那张图」一起推到后台，让老师一眼看到图片确实送到了。
+    let shotUrl = '';
+    try {
+      const ls = await Api.latestShot(this.state.phone);
+      if (ls && ls.ok && !ls.empty && ls.id) {
+        shotUrl = Api.alertShotUrl(ls.id);
+        msg += '；下面这张就是最近一位学生卡住时推到你后台的现场图';
+      }
+    } catch (e) {}
+    this._alertFeedback(msg, shotUrl);
+    try { await this._alertRefreshStatus(); } catch (e) {}
+    try { await this._alertRefreshLatestShot(); } catch (e) {}
   },
 
   _renderAlertSettings() {
@@ -6471,14 +6613,22 @@ const App = {
     else if (perm === 'granted') status = '✅ 通知已授权；点一次「开启实时提醒」把这台设备绑定上';
     else if (perm === 'denied') status = '⚠️ 通知被拒了：手机 设置 → 通知 里允许本应用，或直接用页面内提醒';
     else status = '🔔 还没开启：点下面的按钮，允许通知后就能像微信一样收消息';
+    const envLine = '当前环境：' + (supported ? '支持后台推送' : '不支持后台推送（微信里 / 普通网页）')
+      + ' · 通知权限：' + ({ granted: '已允许', denied: '被拒绝', default: '还没问过', unsupported: '不可用' }[perm] || perm);
+    const diag = this._alertStatusData
+      ? this._alertDiagHtml(this._alertStatusData) : '正在读取推送体检结果…';
     return '<div class="card mb-16 amy-alert-settings">'
       + '<div class="card-title fs-12">🔔 实时提醒 <span class="text-sub">（学生卡住当场就推给你，不用等事后再点）</span></div>'
       + '<div id="amy-alert-status" class="fs-12 mt-8">' + esc(status) + '</div>'
+      + '<div class="fs-12 text-sub mt-8">' + esc(envLine) + '</div>'
       + '<div class="flex gap-8 mt-8" style="flex-wrap:wrap">'
       + '<button class="btn btn-sm" onclick="App.enableRealtimeAlerts()">🔔 开启实时提醒</button>'
       + '<button class="btn btn-outline btn-sm" onclick="App.testRealtimeAlert()">📨 发一条测试通知</button>'
       + '<button class="btn btn-outline btn-sm" onclick="App._alertSeen()">清空未读</button>'
+      + '<button class="btn btn-outline btn-sm" onclick="App._alertRefreshStatus()">🔍 刷新体检结果</button>'
       + '</div>'
+      + '<div id="amy-alert-diag" class="fs-12 text-sub mt-8 amy-alert-diag">' + diag + '</div>'
+      + '<div id="amy-latest-shot" class="mt-8">正在读取最近一次现场图…</div>'
       + '<div class="fs-12 text-sub mt-8">手机桌面图标会显示未读条数；点通知直接跳到这条异常的现场图。'
       + 'iPhone 需 iOS 16.4+ 且把本页「添加到主屏幕」；微信里直接打开只能收到页面内提醒。</div>'
       + '</div>';

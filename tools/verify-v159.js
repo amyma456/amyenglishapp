@@ -26,10 +26,10 @@ ok(appSrc.includes('getDayDateLabel(dayIdx, weekOffset) {'), 'getDayDateLabel �
 ok(appSrc.includes('getWeekDates(weekOffset || 0)[dayIdx]'), 'getWeekDates 取日期逻辑未动');
 
 // 3. 版本号 v159
-ok(htmlSrc.includes('app-version" content="247"'), 'index.html app-version=159');
-ok(/\.js\?v=247/.test(htmlSrc), 'index.html 资源 ?v=247');
-ok(swSrc.includes('amy-english-v247') && /var V = 247;/.test(swSrc), 'sw.js 版本 159');
-ok(!/content="(?!247)\d{3}"/.test(htmlSrc) && !/\.js\?v=(?!247)\d{2,3}/.test(htmlSrc) && !/amy-english-v(?!247)\d{3}/.test(swSrc), '无旧版本残留（字符类负向断言）');
+ok(htmlSrc.includes('app-version" content="248"'), 'index.html app-version=159');
+ok(/\.js\?v=248/.test(htmlSrc), 'index.html 资源 ?v=248');
+ok(swSrc.includes('amy-english-v248') && /var V = 248;/.test(swSrc), 'sw.js 版本 159');
+ok(!/content="(?!248)\d{3}"/.test(htmlSrc) && !/\.js\?v=(?!248)\d{2,3}/.test(htmlSrc) && !/amy-english-v(?!248)\d{3}/.test(swSrc), '无旧版本残留（字符类负向断言）');
 
 console.log('\n结果: ' + pass + ' 通过, ' + fail + ' 失败');
 process.exit(fail ? 1 : 0);

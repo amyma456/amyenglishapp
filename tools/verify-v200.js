@@ -129,10 +129,10 @@ function setBoard(rows) {
 
 // ------------------------------------------------------------------ 源码约束
 ok('版本钉子统一到 v202', () => {
-  assert(/name="app-version" content="247"/.test(html));
-  assert.strictEqual((html.match(/\?v=247/g) || []).length, 10, '首页 10 处脚本引用');
-  assert(/var CACHE_NAME = 'amy-english-v247';/.test(swSrc) && /var V = 247;/.test(swSrc));
-  assert(/^<meta name="app-version" content="247">/m.test(html));
+  assert(/name="app-version" content="248"/.test(html));
+  assert.strictEqual((html.match(/\?v=248/g) || []).length, 10, '首页 10 处脚本引用');
+  assert(/var CACHE_NAME = 'amy-english-v248';/.test(swSrc) && /var V = 248;/.test(swSrc));
+  assert(/^<meta name="app-version" content="248">/m.test(html));
 });
 ok('游戏页 tab 仍在刷新恢复白名单里（v198 的修复没被覆盖）', () => {
   const rt = appSrc.slice(appSrc.indexOf('  _restoreTab() {'), appSrc.indexOf('  showApp() {'));
