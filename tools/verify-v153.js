@@ -192,9 +192,9 @@ function part2() {
 
   console.log('\n== 6. 版本号 = 153 ==');
   {
-    ok(/app-version" content="251"/.test(htmlSrc), 'index.html meta = 153');
-    ok((htmlSrc.match(/\?v=251/g) || []).length >= 5, '脚本引用 ?v=251（' + (htmlSrc.match(/\?v=251/g) || []).length + ' 处）');
-    ok(/amy-english-v251/.test(swSrc) && /var V = 251;/.test(swSrc), 'sw.js 缓存名与 V = 153');
+    ok(/app-version" content="252"/.test(htmlSrc), 'index.html meta = 153');
+    ok((htmlSrc.match(/\?v=252/g) || []).length >= 5, '脚本引用 ?v=252（' + (htmlSrc.match(/\?v=252/g) || []).length + ' 处）');
+    ok(/amy-english-v252/.test(swSrc) && /var V = 252;/.test(swSrc), 'sw.js 缓存名与 V = 153');
   }
 
   console.log('');

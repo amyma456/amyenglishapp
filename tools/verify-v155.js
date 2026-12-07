@@ -133,10 +133,10 @@ section('2. app.js 按真实动作计数（行为级，W1 周一）');
 
 section('3. 版本号 = 155');
 {
-  ok(/app-version" content="251"/.test(htmlSrc), 'index.html app-version = 155');
-  ok((htmlSrc.match(/\?v=251/g) || []).length === 11, 'index.html 11 处 ?v=251（新增 game.js）', (htmlSrc.match(/\?v=251/g) || []).length);
-  ok(/amy-english-v251/.test(swSrc), 'sw.js 缓存名 v155');
-  ok(/var V = 251;/.test(swSrc), 'sw.js var V = 155');
+  ok(/app-version" content="252"/.test(htmlSrc), 'index.html app-version = 155');
+  ok((htmlSrc.match(/\?v=252/g) || []).length === 11, 'index.html 11 处 ?v=252（新增 game.js）', (htmlSrc.match(/\?v=252/g) || []).length);
+  ok(/amy-english-v252/.test(swSrc), 'sw.js 缓存名 v155');
+  ok(/var V = 252;/.test(swSrc), 'sw.js var V = 155');
 }
 
 console.log('\n———————————————');

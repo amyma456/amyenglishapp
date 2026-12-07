@@ -42,15 +42,15 @@ console.log('v195 · 基地 / 实时榜 / 快出分 / AI 合分校验');
 async function main() {
 // ---------------------------------------------------------------- 版本钉子
 ok('版本钉子一致（meta / 7 处 ?v= / SW / game.js 预缓存）', () => {
-  assert(/<meta name="app-version" content="251">/.test(html), 'index.html meta 没升');
+  assert(/<meta name="app-version" content="252">/.test(html), 'index.html meta 没升');
   const vs = html.match(/<script defer src="[^"]+\?v=(\d+)"/g) || [];
   assert.strictEqual(vs.length, 8, '脚本引用应是 8 处，实际 ' + vs.length);
-  vs.forEach(s => assert(/\?v=251"/.test(s), '还有旧版本：' + s));
-  assert(/var CACHE_NAME = 'amy-english-v251'/.test(sw), 'SW CACHE_NAME 没升');
-  assert(/var V = 251;/.test(sw), 'SW V 没升');
+  vs.forEach(s => assert(/\?v=252"/.test(s), '还有旧版本：' + s));
+  assert(/var CACHE_NAME = 'amy-english-v252'/.test(sw), 'SW CACHE_NAME 没升');
+  assert(/var V = 252;/.test(sw), 'SW V 没升');
   assert(/\.\/game\.js\?v=' \+ V/.test(sw), 'SW 没预缓存 game.js');
-  const gi = html.indexOf('src="game.js?v=251"');
-  const ai = html.indexOf('src="app.js?v=251"');
+  const gi = html.indexOf('src="game.js?v=252"');
+  const ai = html.indexOf('src="app.js?v=252"');
   assert(gi > 0 && ai > gi, 'game.js 必须排在 app.js 之前');
 });
 

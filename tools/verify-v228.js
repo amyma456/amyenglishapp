@@ -77,9 +77,9 @@ section('4. speechSynthesis.cancel 只在真起过合成时调');
 }
 
 section('5. 版本统一 v228');
-ok(/app-version" content="251"/.test(html), 'index.html meta 228');
-ok((html.match(/\?v=251/g) || []).length === 11, '11 处脚本 ?v=251');
-ok(/amy-english-v251/.test(sw) && /var V = 251;/.test(sw), 'sw.js 缓存版本 228');
+ok(/app-version" content="252"/.test(html), 'index.html meta 228');
+ok((html.match(/\?v=252/g) || []).length === 11, '11 处脚本 ?v=252');
+ok(/amy-english-v252/.test(sw) && /var V = 252;/.test(sw), 'sw.js 缓存版本 228');
 
 console.log('\n========================================');
 console.log('结果：' + passed + ' 通过 / ' + failed + ' 失败');

@@ -150,12 +150,12 @@ ok(wr && rebuilt.toLowerCase() === String(wr.full_text).toLowerCase(), '写作�
 ok(wr && String(wr.full_text).match(/[^.!?]+[.!?]+["']?(?=\s|$)/g).length === 5, '写作全文 5 句（10 动作口径）');
 
 // ---- 版本钉子 ----
-ok(/name="app-version" content="251"/.test(html), 'index.html app-version = 204');
-ok((html.match(/\?v=251/g) || []).length === 11, 'index.html 11 处 ?v=251', (html.match(/\?v=251/g) || []).length);
-ok(/var CACHE_NAME = 'amy-english-v251';/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v251');
-ok(/var V = 251;/.test(swSrc), 'sw.js var V = 204');
-ok(!/\.js\?v=(?!251)\d{2,3}/.test(html), '没有残留旧 ?v=（负向前瞻）');
-ok(!/amy-english-v(?!251)\d{3}/.test(swSrc), '没有残留旧缓存名（负向前瞻）');
+ok(/name="app-version" content="252"/.test(html), 'index.html app-version = 204');
+ok((html.match(/\?v=252/g) || []).length === 11, 'index.html 11 处 ?v=252', (html.match(/\?v=252/g) || []).length);
+ok(/var CACHE_NAME = 'amy-english-v252';/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v252');
+ok(/var V = 252;/.test(swSrc), 'sw.js var V = 204');
+ok(!/\.js\?v=(?!252)\d{2,3}/.test(html), '没有残留旧 ?v=（负向前瞻）');
+ok(!/amy-english-v(?!252)\d{3}/.test(swSrc), '没有残留旧缓存名（负向前瞻）');
 
 console.log('\nv204 · ' + (fail ? '❌ ' + fail + ' 项失败（通过 ' + pass + '）' : pass + ' 项全部通过'));
 process.exit(fail ? 1 : 0);

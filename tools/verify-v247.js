@@ -31,10 +31,10 @@ async function main() {
   const deploy = read('tools/deploy-cf.sh');
 
   console.log('\n【1】版本钉子 247');
-  ok(/name="app-version" content="251"/.test(html), 'index.html meta = 247');
-  ok(/var CACHE_NAME = 'amy-english-v251';/.test(sw) && /var V = 251;/.test(sw),
+  ok(/name="app-version" content="252"/.test(html), 'index.html meta = 247');
+  ok(/var CACHE_NAME = 'amy-english-v252';/.test(sw) && /var V = 252;/.test(sw),
      'sw.js 缓存名 + V 都是 247');
-  ok((html.match(/\?v=251/g) || []).length === 11, '首页 11 处脚本引用 ?v=251');
+  ok((html.match(/\?v=252/g) || []).length === 11, '首页 11 处脚本引用 ?v=252');
   ok(!/\?v=246/.test(html) && !/amy-english-v246/.test(sw), '没有 246 版本引用残留');
   // v246 历史注释 / rgba(47,125,246,.10) 颜色值必须原样保留，不能误伤
   ok(/v246：把真实视口高度钉进/.test(html) && /rgba\(47,125,246,\.10\)/.test(html),
@@ -113,7 +113,7 @@ async function main() {
   ok(/opts\.image = '\.\/api\/alerts\/shot\?id='/.test(sw), '通知挂上现场大图');
   ok(/tab=issues&issue=/.test(sw), '点通知直接跳到那条异常');
   ok(/amy-alert-refresh/.test(sw), '通知页面刷新横幅与角标');
-  ok(/var V = 251;/.test(sw), 'SW 版本同步 247');
+  ok(/var V = 252;/.test(sw), 'SW 版本同步 247');
 
   console.log('\n【5】老师端：订阅 / 轮询 / 微信式横幅 / 角标 / 现场卡');
   ok(/_alertInit\(\)/.test(app) && /_alertInit\(\); \} catch \(e\) \{\}/.test(app),

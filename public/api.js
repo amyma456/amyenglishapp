@@ -3843,11 +3843,24 @@ const Api = {
       if (q.week_idx !== undefined && q.week_idx !== null) {
         params.push('week_idx=' + encodeURIComponent(q.week_idx));
       }
-      const res = await fetch(this._classUrl('/api/issues?' + params.join('&')));
+      // v252：手机弱网 / Worker 冷启动时这一趟 fetch 可能挂十几秒不回，
+      // 老师点「异常处理」就永远停在白屏。给死 6 秒，超时按空处理，
+      // 页面先出骨架，后台预热回来再补画。老 WebView 没有 AbortSignal
+      // 时退回 Promise.race，两条路都保证有界。
+      const url = this._classUrl('/api/issues?' + params.join('&'));
+      let res;
+      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+        res = await fetch(url, { signal: AbortSignal.timeout(6000) });
+      } else {
+        res = await Promise.race([
+          fetch(url),
+          new Promise(function (_, rej) { setTimeout(function () { rej(new Error('issues timeout')); }, 6000); }),
+        ]);
+      }
       if (!res.ok) return [];
       const data = await res.json();
       return (data && Array.isArray(data.issues)) ? data.issues : [];
-    } catch (e) { console.warn('listIssues failed:', e); return []; }
+    } catch (e) { console.warn('listIssues failed:', e && e.name === 'TimeoutError' ? 'timeout' : e); return []; }
   },
 
   async resolveIssue(id, action, note, teacherPhone) {

@@ -64,10 +64,10 @@ ok(/r\.student_id && String\(r\.student_id\) !== String\(sid\)/.test(appSrc),
 section('4. 版本与门禁');
 const meta = (html.match(/app-version" content="(\d+)"/) || [])[1];
 const sv = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '251' && sv === '251', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
+ok(meta === '252' && sv === '252', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || []).map(s => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length > 0 && refs.every(v => v === '251'), '所有脚本 ?v=251', refs.length + ' 处');
-ok(/amy-english-v251/.test(sw), 'SW 缓存名已更新');
+ok(refs.length > 0 && refs.every(v => v === '252'), '所有脚本 ?v=252', refs.length + ' 处');
+ok(/amy-english-v252/.test(sw), 'SW 缓存名已更新');
 // v247 起发版门禁升到 8 道，这里只钉「本脚本确实被 deploy 调用」，不再写死序号。
 ok(/门禁 \d\/\d/.test(deploy) && /node tools\/verify-v246\.js/.test(deploy), '已接入发版门禁');
 

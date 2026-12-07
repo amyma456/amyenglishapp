@@ -5593,6 +5593,8 @@ const App = {
     // 漏的 —— 那一屏的门禁等于没上。
     if (!isTeacher && tab === 'today') {
       this._applyStepLock();
+      // v252：口语题状态门已开却仍灰着时补亮（HAVEY 卡第一题）。
+      this._selfHealSpeakingGate();
       // 位置一变化就落盘：这样"答到一半就退出"也能被记住，下次登录直接
       // 回到这一屏（而不只是回到"最后一道答过的题"）。
       this._savePos(this.state.currentDay);
@@ -6315,10 +6317,28 @@ const App = {
     const hasCache = !!(cache.weekAt && cache.lists[key]);
     let weekAll = hasCache ? cache.week : [];
     let issues = hasCache ? cache.lists[key] : [];
+    let bgLoading = false;   // v252：无缓存且后台还在拉，首屏只是骨架
     if (hasCache) this._warmIssues(false, true);
     else {
-      const fresh = await this._warmIssues(true, false);
+      // v252：手机弱网 / Worker 冷启动时，这一趟可能十几秒不回，老师点
+      // 「异常处理」就一直白屏。给 1.8 秒竞速：快就直接带数据出首屏，
+      // 慢就先出骨架，后台那趟回来后自己补画。API mock 立即返回时仍走
+      // 真实数据分支（历史行为测试不变）。
+      const warm = this._warmIssues(true, false);
+      const fresh = await Promise.race([
+        warm,
+        new Promise(function (r) { setTimeout(function () { r(null); }, 1800); }),
+      ]);
       if (fresh) { weekAll = fresh.week; issues = fresh.list; }
+      else {
+        bgLoading = true;
+        const self2 = this;
+        try {
+          warm.then(function () {
+            if (self2.state.currentTab === 'issues') { try { self2.renderContent(); } catch (e) {} }
+          }, function () {});
+        } catch (e) {}
+      }
     }
     // v247：老师打开这一页 = 已读，桌面图标角标立刻清零。
     try { this._alertSeen(); } catch (e) {}
@@ -6376,7 +6396,9 @@ const App = {
 
     this.state.issues = issues || [];
     if (!this.state.issues.length) {
-      html += '<p class="text-sub text-center">这一类暂无记录</p>';
+      html += bgLoading
+        ? '<p class="text-sub text-center">正在读取最新记录，马上显示…</p>'
+        : '<p class="text-sub text-center">这一类暂无记录</p>';
       return html;
     }
     html += '<div class="card">';
@@ -9244,6 +9266,11 @@ const App = {
     if (passed) {
       html += '<div class="badge badge-success mt-8" style="font-size:max(calc(14px*var(--fs)),var(--fs-min))">✅ 继续加油！</div>';
       this._playCorrectSound();
+      // v252：自评通过和机器通过走同一套落账 —— 以前这里只画界面、不写
+      // _spPassed，也不点亮底部按钮，状态门 _speakingGateOpen 一直是关的，
+      // 孩子点「下一题」被弹「这题还没做完」，就卡死在第一题（家长报 HAVEY）。
+      this._markReadPass(dayIdx, mi, qi, score);
+      this._unlockNextIfCurrent(mi, qi);
     } else {
       html += '<div class="badge badge-warning mt-8">多听多读，你会越来越好！</div>';
     }
@@ -13890,6 +13917,32 @@ const App = {
     if (!this._stepGateOpen(steps[this.state.stepIdx], this.state.currentDay)) return;
     const next = document.getElementById('stage-next-btn');
     if (next) { next.disabled = false; next.classList.add('nudge'); }
+  },
+
+  // v252：口语/自评通过后的「点亮下一题」统一入口。
+  // 和 _spReadUI 里原来的判断一致：只点亮「这一屏确实是这道题」的按钮，
+  // 上一题的晚到回调不许点亮孩子正看着的下一题（v138 红线）。
+  // 自评分支以前漏了这一步，落账做了、按钮没亮，孩子卡在第一题。
+  _unlockNextIfCurrent(mi, qi) {
+    if (!this._stepBelongsTo(mi, qi)) return;
+    const next = document.getElementById('stage-next-btn');
+    if (next) { next.disabled = false; next.classList.add('nudge'); }
+  },
+
+  // v252：渲染兜底 —— 口语题「读完了（状态门已开）」但底部按钮还灰着时补亮。
+  // 家长 2026-12-07 报 HAVEY：第一题显示「已通过」，下一题标志却不亮，卡住。
+  // 只认 speaking + 状态门真开，绝不碰句子/阅读那几类恒开判据（否则会把没
+  // 做完的屏也点亮，踩 v138 红线）。
+  _selfHealSpeakingGate() {
+    try {
+      if (this.isTeacher() || this.state.currentTab !== 'today') return;
+      const steps = this._buildSteps(this.state.currentDay);
+      const st = steps[this.state.stepIdx];
+      if (!st || st.kind !== 'speaking') return;
+      if (!this._speakingGateOpen(st.mi, st.qi, this.state.currentDay)) return;
+      const nb = document.getElementById('stage-next-btn');
+      if (nb && nb.disabled) { nb.disabled = false; nb.classList.add('nudge'); }
+    } catch (e) {}
   },
 
   submitWriting(mi, dayIdx) {
