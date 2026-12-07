@@ -19,9 +19,9 @@
 //      会把带 ?v= 的新脚本**预存**进缓存 —— 更新后的第一次启动也是秒开；
 //   3. skipWaiting + clients.claim 保证新 SW 立即接管。
 
-var CACHE_NAME = 'amy-english-v250';
+var CACHE_NAME = 'amy-english-v251';
 // 与 index.html 里 script src 的 ?v= 保持一致（发版时一起改这一个数字）。
-var V = 250;
+var V = 251;
 // v241：TTS 音频独立缓存，不随发版作废（音频只由 text + av 决定，av 已冻结 228）。
 // 弱网实测同一句 2~25 秒波动，缓存后第二次起同一句就是毫秒级 —— 直接解决
 // 「点系统发音不出声 / 打卡很卡」。其余 /api/ 仍是动态接口，绝不经手。
@@ -40,7 +40,7 @@ self.addEventListener('install', function(event) {
         // v220：data-shuffle.js 排在 defer 链里（data.js 之后、api.js 之前），
         // 以前漏了预存 —— 每次冷启动都要为它多走一趟网络，后面的脚本全等它。
         './data-shuffle.js?v=' + V,
-        // v250：真实屏幕截图库，离线也要能截（没装上就自动退回自绘现场卡）。
+        // v251：真实屏幕截图库，离线也要能截（没装上就自动退回自绘现场卡）。
         './vendor/html2canvas.min.js?v=' + V,
         './recorder.js?v=' + V,
         './api.js?v=' + V,

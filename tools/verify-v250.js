@@ -1,5 +1,5 @@
 /* eslint-disable */
-// verify-v250：第 12 周题库（2026-12-14 起）按 v165 标准骨架上线
+// verify-v251：第 12 周题库（2026-12-14 起）按 v165 标准骨架上线
 // 钉住：①周数 12 ②每天恰好 30 个真实动作 ③每天 keyboard 拼写 3~6 道、全周 ≥20
 // ④听力每套 ≥2 种题型、全周 ≥3 类、复述 ≤40% ⑤阅读每篇 6 句且带 passage_cn
 // ⑥完形 7 句 6 空 + 逐句译文表 ⑦20 全新单词 / 口语 15 / 写作模板拼回 full_text
@@ -137,15 +137,15 @@ section('[5] 周包与题库一致');
 }
 
 section('[6] 版本号 250 全线一致');
-ok(/app-version" content="250"/.test(htmlSrc), '★ index.html app-version=250');
-ok((htmlSrc.match(/\?v=250/g) || []).length === 11, '★ index.html 11 处 ?v=250', (htmlSrc.match(/\?v=250/g) || []).length);
-ok(/amy-english-v250/.test(swSrc) && /var V = 250;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 250');
+ok(/app-version" content="251"/.test(htmlSrc), '★ index.html app-version=250');
+ok((htmlSrc.match(/\?v=251/g) || []).length === 11, '★ index.html 11 处 ?v=251', (htmlSrc.match(/\?v=251/g) || []).length);
+ok(/amy-english-v251/.test(swSrc) && /var V = 251;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 250');
 // 负向断言一律用字符类（不要写死具体旧版本号）——下次批量升版不会把断言一起改坏。
 ok(!/amy-english-v24[0-9]/.test(swSrc), '★ sw.js 无 24x 旧缓存名残留（字符类）');
 ok(!/\?v=24[0-9]\b/.test(htmlSrc), '★ index.html 无 24x 旧 ?v= 残留（字符类）');
 ok(!/content="24[0-9]"/.test(htmlSrc), '★ index.html 无 24x 旧 meta 残留（字符类）');
 
 console.log('\n========================================');
-console.log('v250 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
+console.log('v251 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
 console.log('========================================');
 process.exit(fail ? 1 : 0);

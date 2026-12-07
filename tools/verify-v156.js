@@ -176,10 +176,10 @@ section('3. 录音时句子吸顶（rd-rec）');
 // ===== 4. 版本号 = 156 ====================================================
 section('4. 版本号 = 156');
 {
-  ok(/app-version" content="250"/.test(htmlSrc), 'index.html app-version = 156');
-  const refs = (htmlSrc.match(/\.js\?v=250/g) || []).length;
+  ok(/app-version" content="251"/.test(htmlSrc), 'index.html app-version = 156');
+  const refs = (htmlSrc.match(/\.js\?v=251/g) || []).length;
   ok(refs === 11, '11 个 script 引用都升到 v163', refs);
-  ok(/amy-english-v250/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v250');
+  ok(/amy-english-v251/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v251');
 }
 
 // ===== 5. 回归：计数口径没被碰坏 =========================================

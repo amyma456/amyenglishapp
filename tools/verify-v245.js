@@ -45,10 +45,10 @@ ok(/week_idx=' \+ encodeURIComponent\(q\.week_idx\)/.test(apiSrc), 'Api.listIssu
 section('4. 静态：版本一致');
 const meta = (html.match(/app-version" content="(\d+)"/) || [])[1];
 const sv = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '250' && sv === '250', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
+ok(meta === '251' && sv === '251', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || []).map(s => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length > 0 && refs.every(v => v === '250'), '所有脚本 ?v=250', refs.length + ' 处');
-ok(/amy-english-v250/.test(sw), 'SW 缓存名已更新');
+ok(refs.length > 0 && refs.every(v => v === '251'), '所有脚本 ?v=251', refs.length + ' 处');
+ok(/amy-english-v251/.test(sw), 'SW 缓存名已更新');
 
 // ---------- 行为级：真的渲染出来看顺序 ----------
 section('5. 行为级：本周概览内容');

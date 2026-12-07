@@ -21,6 +21,16 @@ const LIMIT = Number(process.env.TTS_LIMIT || 0);
 
 // lamejs 包入口有 MPEGMode 未定义的老 bug，优先用自带的完整打包
 function loadLame() {
+  // lamejs 的 npm 入口 Mp3Encoder 在新版 Node 下会抛「MPEGMode is not defined」，
+  // lame.all.js 是完整浏览器打包，但顶层 function lamejs() 只挂属性、不 export。
+  // 先 vm 执行完整打包取出带齐内部常量的那个函数（v251 补 "seed" 时踩到）。
+  try {
+    const code = fs.readFileSync(require.resolve('lamejs/lame.all.js'), 'utf8');
+    const ctx = { console, Int8Array, Int16Array, Int32Array, Float32Array,
+      Float64Array, Uint8Array, DataView, ArrayBuffer, Math, Date };
+    const l = require('vm').runInNewContext(code + '\nlamejs;', ctx);
+    if (l && typeof l.Mp3Encoder === 'function') return l;
+  } catch (e) {}
   const candidates = ['lamejs/lame.all.js', 'lamejs'];
   for (const c of candidates) {
     try {
@@ -81,7 +91,7 @@ async function fetchAudio(text) {
           const mp3 = wavToMp3(b);
           if (mp3 && isMp3(mp3)) return mp3;
         }
-      } catch (e) { /* 网络抖动，换下一条通道 */ }
+      } catch (e) { if (process.env.TTS_DEBUG) console.error('tts attempt failed:', text, eng, e && e.message); }
     }
   }
   return null;

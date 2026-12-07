@@ -885,10 +885,9 @@ const App = {
       + (isFinite(miN) && miN >= 0 ? ' · 模块 ' + (miN + 1) : '')
       + (isFinite(qiN) && qiN >= 0 ? ' · 第 ' + (qiN + 1) + ' 题' : '')
       + ' · 第 ' + (step + 1) + ' 步' + (kind ? ' · ' + kind : '');
-    const summary = who + ' 在 ' + whereTag + (q ? '「' + q + '」' : '')
-      + ' 卡住了：' + typeCn + '。'
-      + (detailCn ? detailCn + '。' : '')
-      + '设备 ' + dev + ' · ' + time + '。系统已自动放行，孩子能继续做，这条只是把现场告诉你。';
+    // v251：一句话就够 —— 老师看弹窗/通知只要「谁 · 卡在哪 · 什么错」。
+    // 设备、时间、屏幕文字、系统放行说明全部留在现场图和异常详情里，不再塞进正文。
+    const summary = who + ' · ' + whereTag + ' · ' + typeCn;
     const snapshot = JSON.stringify({
       question: q, kind: kind, visible: visible, screen: screen, ver: ver, time: time,
     }).slice(0, 1800);
@@ -1448,7 +1447,23 @@ const App = {
   //
   // 返回**这次真的并进来了几条**（v130）。switchTab 靠它决定要不要补渲染：
   // 一条都没变就别白刷一遍，否则屏幕上会闪一下 —— 那比慢更让人难受。
-  async _pullCloudCheckins(scope) {
+  _pullCloudCheckins(scope) {
+    // v251：同一时间各处（启动预热 / 进 tab / 游戏页 / 定时器）都在拉同一份
+    // 打卡，并发请求既慢又互相踩。合并成一次，后来的人直接等这一趟结果。
+    const key = scope === 'me' ? 'me' : 'class';
+    if (!this._ckPulling) this._ckPulling = {};
+    if (this._ckPulling[key]) return this._ckPulling[key];
+    const self = this;
+    const p = this._doPullCloudCheckins(scope);
+    this._ckPulling[key] = p;
+    try {
+      p.then(function () { delete self._ckPulling[key]; },
+             function () { delete self._ckPulling[key]; });
+    } catch (e) { delete this._ckPulling[key]; }
+    return p;
+  },
+
+  async _doPullCloudCheckins(scope) {
     const who = this._myWho();
     let n = 0, ok = false;
     if (this.isTeacher()) {
@@ -2758,6 +2773,9 @@ const App = {
         }
       } catch (e) {}
       try { self.startAutoSync(); } catch (e) {}
+      // v251：登录即预热「打卡统计 / 异常处理 / 游戏积分」三份数据，
+      // 手指点到页签时本地已经是最新，不再先看到 0 再等几秒。
+      try { self._warmData(); } catch (e) {}
       // v150/v189：恢复到打卡/成绩/对比这类数据页时，云端到手再补画一次，
       // 刷新出来必须是刷新之后的数据，而不是上一屏的旧快照。
       if (['checkin', 'daily', 'scores', 'compare', 'myprogress'].indexOf(wantTab) >= 0) {
@@ -5181,8 +5199,8 @@ const App = {
       document.addEventListener('visibilitychange', this._visibilityHandler);
     }
     // v189（家长 2026-11-08）：「什么时候登录都和当下的数据对上」。
-    // 停在打卡表上不动的时候，每 60 秒把后台再拉一次；拉回来的是新的一版就
-    // 重画。别的屏幕不拉 —— 白耗流量，还会把正在做的题打断。
+    // v251：60 秒 → 20 秒。老师盯着打卡表时，孩子刚打完最多等 20 秒就出现，
+    // 不再出现「等好久才刷出最新」。只在数据页可见时拉，不打扰做题。
     if (this._ckTimer) clearInterval(this._ckTimer);
     var liveSelf = this;
     this._ckTimer = setInterval(function() {
@@ -5195,7 +5213,30 @@ const App = {
           if (changed > 0 || liveSelf._ckPaintedSeq !== liveSelf._ckPullSeq) liveSelf.renderContent();
         })
         .catch(function(){});
-    }, 60000);
+    }, 20000);
+  },
+
+  // v251：登录后就预热这些「一进去就要是最新」的数据。
+  // 之前都是等手指点到页签才发请求，于是第一屏是 0/✗，几秒后才变。
+  _warmData() {
+    var self = this;
+    try { this._pullCloudCheckins(this.state.currentTab === 'myprogress' ? 'me' : 'class'); } catch (e) {}
+    if (this.isTeacher()) {
+      try { this._warmIssues(); } catch (e) {}
+    } else {
+      try { this._warmIssues(); } catch (e) {}
+    }
+    try {
+      if (typeof WordGame !== 'undefined' && WordGame && WordGame.prime) WordGame.prime();
+    } catch (e) {}
+    // 首次预热完立刻把当前数据页补画一次（预热在后台，不挡首屏）。
+    try {
+      this._pullCloudCheckins(this.state.currentTab === 'myprogress' ? 'me' : 'class')
+        .then(function () {
+          if (['checkin', 'compare', 'daily', 'scores', 'myprogress']
+              .indexOf(self.state.currentTab) >= 0) self.renderContent();
+        });
+    } catch (e) {}
   },
 
   // ===== Settings =====
@@ -6215,8 +6256,70 @@ const App = {
     return html;
   },
 
+  // v251：异常页首屏直出。以前 renderIssues 里两次 await Api.listIssues，
+  // Worker 冷启动时要挂好几秒，老师点「异常处理」就是白屏。
+  // 现在：本机有缓存就用缓存画（毫秒级），同时后台刷新；没缓存才等这一趟。
+  _issuesCacheLoad() {
+    if (this._issuesCache) return this._issuesCache;
+    let c = null;
+    try { c = JSON.parse(localStorage.getItem('amy-issues-cache-v1') || 'null'); } catch (e) {}
+    this._issuesCache = (c && c.lists && c.weekAt) ? c : { lists: {}, weekAt: 0, week: [] };
+    return this._issuesCache;
+  },
+  _issuesCacheSave() {
+    try { localStorage.setItem('amy-issues-cache-v1', JSON.stringify(this._issuesCache || {})); }
+    catch (e) {}
+  },
+  _issuesCacheKey(status, phone) {
+    return String(status || 'open') + '|' + String(phone || '');
+  },
+  _warmIssues(force, patch) {
+    if (!this.isTeacher() || !this.state.phone) return Promise.resolve(null);
+    const self = this;
+    const status = this.state.issueStatus || 'open';
+    const phone = this.state.issuePhone || '';
+    const key = this._issuesCacheKey(status, phone);
+    const c = this._issuesCacheLoad();
+    if (!force && c.weekAt && c.lists[key] && Date.now() - c.weekAt < 10000) {
+      return Promise.resolve({ week: c.week, list: c.lists[key] });
+    }
+    if (this._issuesWarming) return this._issuesWarming;
+    const week = this._weekIdx();
+    const p = Promise.all([
+      Api.listIssues(this.state.phone, { status: '', week_idx: week }),
+      Api.listIssues(this.state.phone, {
+        status: status === 'all' ? '' : status, phone: phone,
+      }),
+    ]).then(function (r) {
+      c.week = r[0] || []; c.weekAt = Date.now();
+      c.lists[key] = r[1] || [];
+      self._issuesCacheSave();
+      return { week: c.week, list: c.lists[key] };
+    }).catch(function () { return null; });
+    this._issuesWarming = p;
+    try {
+      p.then(function (r) {
+        self._issuesWarming = null;
+        if (r && patch !== false && self.state.currentTab === 'issues') {
+          try { self.renderContent(); } catch (e) {}
+        }
+      }, function () { self._issuesWarming = null; });
+    } catch (e) { this._issuesWarming = null; }
+    return p;
+  },
+
   async renderIssues() {
     const esc = this._escHtml.bind(this);
+    const cache = this._issuesCacheLoad();
+    const key = this._issuesCacheKey(this.state.issueStatus || 'open', this.state.issuePhone || '');
+    const hasCache = !!(cache.weekAt && cache.lists[key]);
+    let weekAll = hasCache ? cache.week : [];
+    let issues = hasCache ? cache.lists[key] : [];
+    if (hasCache) this._warmIssues(false, true);
+    else {
+      const fresh = await this._warmIssues(true, false);
+      if (fresh) { weekAll = fresh.week; issues = fresh.list; }
+    }
     // v247：老师打开这一页 = 已读，桌面图标角标立刻清零。
     try { this._alertSeen(); } catch (e) {}
     const status = this.state.issueStatus || 'open';
@@ -6229,8 +6332,6 @@ const App = {
     html += '<p class="fs-12 text-sub mb-8">学生端自动记录：谁、哪台设备、哪道题、什么错。判过后学生下次打开会自动继续，不用再开电脑。</p>';
 
     // v245：本周异常学生先列在最上面，家长点名的孩子即使还没上报也固定在前面。
-    const week = this._weekIdx();
-    const weekAll = await Api.listIssues(this.state.phone, { status: '', week_idx: week });
     this.state.weekIssues = weekAll || [];
     html += this._renderWeekIssueStrip(this._weekIssueSummary(this.state.weekIssues));
 
@@ -6273,9 +6374,6 @@ const App = {
       + '<button class="btn btn-sm" onclick="App.manualPassDirect()">判过</button>'
       + '</div><div class="fs-12 text-sub mt-8">让孩子下次打开时从这一题继续；填写的题号会被记住，不会倒退。</div></div>';
 
-    const issues = await Api.listIssues(this.state.phone, {
-      status: status === 'all' ? '' : status, phone: phone,
-    });
     this.state.issues = issues || [];
     if (!this.state.issues.length) {
       html += '<p class="text-sub text-center">这一类暂无记录</p>';
@@ -6385,7 +6483,22 @@ const App = {
         setTimeout(function () { self._alertOpen(focus); }, 900);
       }
     } catch (e) {}
-    setTimeout(function () { self._alertPoll(); }, 1500);
+    // v251：一进后台先把上次缓存的告警画出来（毫秒级），再立刻拉云端，
+    // 不再等 1.5 秒定时器 + 一趟网络才看到卡住的孩子。
+    try {
+      const cached = JSON.parse(localStorage.getItem('amy-alerts-cache-v1') || '[]');
+      this._alertCacheIds = this._alertCacheIds || {};
+      const fresh = (Array.isArray(cached) ? cached : []).filter(function (a) {
+        if (!a || !a.id || self._alertSeenIds[a.id]) return false;
+        const t = new Date(a.created_at).getTime();
+        return !!t && Date.now() - t < 15 * 60 * 1000;
+      });
+      if (fresh.length) {
+        fresh.forEach(function (a) { self._alertCacheIds[a.id] = 1; });
+        self._alertShow(fresh[0]);
+      }
+    } catch (e) {}
+    this._alertPoll();
     // v248：密钥提前取好，点按钮时不再等网络（iOS 用户手势会过期）。
     try {
       Api.pushConfigCached().then(function (c) { self._alertCfg = c || null; });
@@ -6463,19 +6576,30 @@ const App = {
     this._alertSince = data.now || this._alertSince;
     this._alertSetBadge(Number(data.unread) || 0);
     const self = this;
-    // 首次进入只把「最近 15 分钟」当新消息堆出来，历史记录不刷屏。
+    // v251：把最近一批存本机，下次进来先画缓存，不用等网络。
+    try {
+      localStorage.setItem('amy-alerts-cache-v1',
+        JSON.stringify((data.alerts || []).slice(0, 20)));
+    } catch (e) {}
+    // 首次进入只把「最近 15 分钟」当新消息，历史记录不刷屏。
     const list = (data.alerts || []).filter(function (a) {
       if (!a || !a.id || self._alertSeenIds[a.id]) return false;
+      // 缓存里已经弹过的这一条不要再弹第二次
+      if (self._alertCacheIds && self._alertCacheIds[a.id]) return false;
       if (first) {
         const t = new Date(a.created_at).getTime();
         if (!t || Date.now() - t > 15 * 60 * 1000) return false;
       }
       return true;
+    }).sort(function (a, b) {
+      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
     });
-    list.slice(0, 5).forEach(function (a) {
+    // v251：只显示最新一条（卡片本身也会替换旧卡），不再连弹 5 条刷屏。
+    if (list.length) {
+      const a = list[0];
       self._alertSeenIds[a.id] = 1;
       self._alertShow(a);
-    });
+    }
   },
 
   _alertRelative(iso) {
@@ -6488,8 +6612,29 @@ const App = {
     return String(iso).replace('T', ' ').slice(5, 16);
   },
 
+  _alertShort(a) {
+    // v251：告警正文固定「谁 · 第几天第几题 · 什么错」，多一点都不显示。
+    const who = a.student_name
+      || (String(a.title || '').match(/🚨\s*(.+?)\s*卡住了/) || [])[1]
+      || '同学';
+    const what = {
+      tts_no_sound: '示范音没出声', mic_failed: '麦克风打不开',
+      transcribe_failed: '语音识别失败', read_stuck: '连续读不过',
+      gate_stuck: '反复不过', sync_failed: '云端同步失败', manual: '老师判过',
+    }[a.issue_type] || '';
+    const day = Number(a.day_idx);
+    const qi = Number(a.q_idx);
+    const where = (isFinite(day) && day >= 0 ? '第 ' + (day + 1) + ' 天' : '')
+      + (isFinite(qi) && qi >= 0 ? ' · 第 ' + (qi + 1) + ' 题' : '');
+    return who + ' · ' + (where || '有异常') + (what ? ' · ' + what : '');
+  },
+
   _alertShow(a) {
     const stack = this._alertStack();
+    // v251：一次只留一张。以前最多堆 5 张，每张还带长说明 + 大图，
+    // 电脑/手机一进后台就是一叠，把打卡监控全盖住了。
+    stack.innerHTML = '';
+    if (this._alertHideTimer) clearTimeout(this._alertHideTimer);
     const el = document.createElement('div');
     el.className = 'amy-alert-card';
     el.setAttribute('data-issue', a.id);
@@ -6499,24 +6644,25 @@ const App = {
       : '';
     el.innerHTML =
       '<div class="amy-alert-hd"><span class="amy-alert-dot">🚨</span>'
-      + '<b>' + esc(a.title || '学生异常') + '</b>'
+      + '<b>' + esc(a.student_name || (String(a.title || '').replace(/^🚨\s*/, '')) || '学生异常') + ' 卡住了</b>'
       + '<span class="amy-alert-time">' + esc(this._alertRelative(a.created_at)) + '</span>'
       + '<button class="amy-alert-x" aria-label="关闭">×</button></div>'
-      + '<div class="amy-alert-body">' + esc(a.body || '') + '</div>'
+      + '<div class="amy-alert-body">' + esc(this._alertShort(a)) + '</div>'
       + shot
       + '<div class="amy-alert-ft"><button class="amy-alert-go">查看现场 →</button>'
       + '<button class="amy-alert-read">知道了</button></div>';
     el.querySelector('.amy-alert-x').onclick = function () { el.remove(); };
     el.querySelector('.amy-alert-read').onclick = function () { el.remove(); App._alertSeen(); };
     el.querySelector('.amy-alert-go').onclick = function () { App._alertOpen(a.id); el.remove(); };
-    stack.insertBefore(el, stack.firstChild);
-    while (stack.children.length > 5) stack.removeChild(stack.lastChild);
+    stack.appendChild(el);
+    // 30 秒后自动收起；没看到也没关系，异常页和角标里都还在。
+    this._alertHideTimer = setTimeout(function () { if (el.parentNode) el.remove(); }, 30000);
     // 页面在前台时再弹一条系统通知。iOS 页面内 new Notification 会抛错，
     // 吞掉即可 —— 那条由 Service Worker 的 push 事件负责。
     try {
       if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
         const n = new Notification(a.title || '学生异常', {
-          body: String(a.body || '').slice(0, 180),
+          body: this._alertShort(a),
           icon: 'icons/icon-192.png', tag: 'amy-issue-' + a.id,
         });
         n.onclick = function () { App._alertOpen(a.id); n.close(); };

@@ -3366,14 +3366,12 @@ function alertTitle(r) {
 }
 
 function alertBody(r) {
-  if (r.summary) return String(r.summary).slice(0, 600);
+  // v251：告警卡/通知栏只放一句短句，详细现场看截图或异常页。
+  if (r.summary) return String(r.summary).slice(0, 80);
   const who = r.student_name || '有学生';
-  const where = '第' + (Number(r.day_idx) + 1) + '天 第' + (Number(r.step_idx) + 1) + '步';
+  const where = '第' + (Number(r.day_idx) + 1) + '天 第' + (Number(r.q_idx) + 1) + '题';
   const what = ISSUE_CN[r.issue_type] || '出现异常';
-  const q = r.question ? '「' + String(r.question).slice(0, 60) + '」' : '';
-  const dev = r.device_label ? ' · ' + r.device_label : '';
-  return who + ' 在 ' + where + q + ' ' + what + dev
-    + '。系统已自动放行，孩子能继续做，这条只是把现场告诉你。';
+  return who + ' · ' + where + ' · ' + what;
 }
 
 function mapAlertRows(rows) {

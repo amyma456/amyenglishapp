@@ -552,8 +552,20 @@
   // 换手机、两台设备同时玩都不会互相覆盖。
   // ====================================================================
   var SYNC_KEY = 'amy_wordgame_sync_v1';
+  var BOARD_KEY = 'amy_wordgame_board_v1';
   var Q = [];
+  // v251：榜单存一份在本机。以前刷新进来先是空榜全 0，等后台回来才变；
+  // 现在第一帧就用上次那版真分数，后台拉取只做无感校正。
   var BOARD = { rows: [], at: 0, day: '', loading: false };
+  var boardReady = false;
+  try {
+    var cachedBoard = JSON.parse(localStorage.getItem(BOARD_KEY) || 'null');
+    if (cachedBoard && Array.isArray(cachedBoard.rows)) {
+      BOARD.rows = normalizeBoardRows(cachedBoard.rows);
+      BOARD.day = cachedBoard.day || '';
+      BOARD.at = Number(cachedBoard.at) || 0;
+    }
+  } catch (e) {}
   var syncing = false, boardTimer = null, ckTimer = null;
 
   function boardNameKey(name) {
@@ -752,10 +764,13 @@
     BOARD.loading = true;
     var done = function (d) {
       BOARD.loading = false;
+      boardReady = true;
       if (!d) return;                    // 断网保留上一份榜，不闪成空
       BOARD.rows = normalizeBoardRows(d.rows || []);   // v200：同名只留一人
       BOARD.day = d.server_day || '';
       BOARD.at = Date.now();
+      // v251：写回本机，下次打开第一帧就不是 0 分。
+      try { localStorage.setItem(BOARD_KEY, JSON.stringify(BOARD)); } catch (e) {}
       // 正在答题时绝不重画 —— 会把题目和连击打断
       if (G.phase !== 'playing' && document.getElementById('wg-root')) paint();
     };
@@ -773,7 +788,9 @@
     try {
       var p = Ap._pullCloudCheckins('class');
       if (p && p.then) p.then(function (n) {
-        if (!n || G.phase === 'playing') return;   // 答题中绝不打断
+        // v251：即使这次没有「新增」记录，也要用最新的那份打卡重算一次。
+        // 以前 n=0 直接 return，刚进游戏的第一屏就一直停在上次的 ✗ / 0 分。
+        if (G.phase === 'playing') return;         // 答题中绝不打断
         G.info = todayInfo();                      // 时长按最新打卡 / 错题数重算
         if (document.getElementById('wg-root')) paint();
       }, function () {});
@@ -1599,17 +1616,22 @@
       }
       return '<div id="wg-root" class="wg-root">' + G.html + '</div>';
     },
+    /** v251：登录后就预热榜单，不等孩子点进游戏页才发请求 */
+    prime: function () {
+      ensureDay();
+      startBoardSync();
+      startCheckinSync();
+      flushScores();
+      pullScores();
+      pullCheckins();
+    },
     /** 每次 renderContent 之后调；只在必要时刷新大厅 / 补时钟 */
     mount: function () {
       ensureDay();
       var root = document.getElementById('wg-root');
       if (!root) return;
       // v195：进游戏页就把没报完的分补上、把后台的榜拉回来，并开定时同步。
-      startBoardSync();
-      startCheckinSync();
-      flushScores();
-      pullScores();
-      pullCheckins();
+      this.prime();
       if (G.phase === 'lobby') { G.info = todayInfo(); paint(); }
       else if (G.phase === 'playing') paintClock();
       else if (!root.innerHTML) paint();
