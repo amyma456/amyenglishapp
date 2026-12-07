@@ -12,6 +12,7 @@
  */
 
 import TTS_STATIC from './tts-manifest.js';
+import TTS_STATIC_CF from './tts-manifest-cf.js';
 
 const MODEL = '@cf/openai/whisper';
 
@@ -480,13 +481,20 @@ async function tts(request, env, ctx) {
   //   · voice=...  —— 静态表里那一份是默认音色，拿它当 m1/m2 播出来还是一个人
   //     的声音，男女不分（v166 对话分角色朗读必须绕开）。
   // 表是空的（还没跑过预生成）时，这里整段都命不中，行为与以前完全一致。
-  if (!preferCf && !forceTtsQ && !voice && env.ASSETS
-      && Object.prototype.hasOwnProperty.call(TTS_STATIC, text)) {
+  // v253：prefer=cf（口语跟读示范音）也要能命中静态表。以前 cf 一律走在线，
+  // 而「问句 + 答句」拼接长句在 cf 通道实测要 12 秒以上（家长 2026-12-07：
+  // Harvey / Matt / jerry 用 iPad 反复报「没声音」）—— 正好越过前端 12 秒
+  // 超时，降级到 iPad 内建合成（无英文语音包）就静默。把这些长句用 cf 音色
+  // 预生成进 TTS_STATIC_CF 后，cf 请求命中即静态直出，音色不变、1.2 秒出声。
+  // 角色音色（voice）仍绕开：那一份是默认音色，男女不分。
+  const staticTable = preferCf && !voice ? TTS_STATIC_CF : (!preferCf && !voice ? TTS_STATIC : null);
+  if (staticTable && !forceTtsQ && env.ASSETS
+      && Object.prototype.hasOwnProperty.call(staticTable, text)) {
     try {
       // 用一个假域名，别用 url.origin：实测拿 amyeng.top 这个自家域名去
       // ASSETS.fetch 会绕回本 Worker 自己，请求直接挂住不返回（4 分钟没响应）。
       // 官方文档的示例也是 assets.local —— 只有 pathname 参与匹配，host 无意义。
-      const assetUrl = 'https://assets.local/tts/' + TTS_STATIC[text];
+      const assetUrl = 'https://assets.local/tts/' + staticTable[text];
       // 再上一道保险：静态这条通道再怎么样也不能把孩子的朗读卡住。1.5 秒拿不到
       // 就当没命中，直接走在线通道。
       const res = await Promise.race([
@@ -495,7 +503,7 @@ async function tts(request, env, ctx) {
       ]);
       if (res && res.ok) {
         const out = new Response(res.body, res);
-        out.headers.set('X-TTS-Source', 'static');
+        out.headers.set('X-TTS-Source', preferCf ? 'static-cf' : 'static');
         out.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
         return out;
       }

@@ -18,6 +18,7 @@ const src = fs.readFileSync(path.join(__dirname, '../worker/src/index.js'), 'utf
   // 没设 __TTS_STATIC 的用例自动拿到空表，行为跟以前一致。
   .replace("import TTS_STATIC from './tts-manifest.js';",
            'const TTS_STATIC = (typeof __TTS_STATIC === "object" && __TTS_STATIC) || {};')
+  .replace("import TTS_STATIC_CF from './tts-manifest-cf.js';", 'const TTS_STATIC_CF = (typeof __TTS_STATIC_CF === "object" && __TTS_STATIC_CF) || {};')
   .replace('export default {', 'const __worker = {');
 
 let pass = 0, fail = 0;

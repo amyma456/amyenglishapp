@@ -48,7 +48,8 @@ function loadWorker(sandboxExtra) {
   const src = fs.readFileSync(path.join(__dirname, '../worker/src/index.js'), 'utf8')
     .replace("import TTS_STATIC from './tts-manifest.js';",
              'const TTS_STATIC = (typeof __TTS_STATIC === "object" && __TTS_STATIC) || {};')
-    .replace('export default {', 'const __worker = {');
+    .replace("import TTS_STATIC_CF from './tts-manifest-cf.js';", 'const TTS_STATIC_CF = (typeof __TTS_STATIC_CF === "object" && __TTS_STATIC_CF) || {};')
+  .replace('export default {', 'const __worker = {');
   const sandbox = Object.assign({
     console: console,
     URL: URL, Request: Request, Response: Response, Headers: Headers,

@@ -44,9 +44,9 @@ const REAL = [
 
 // ------------------------------------------------------------------ 源码约束
 ok('版本钉子统一到 v202', () => {
-  assert(/name="app-version" content="252"/.test(html));
-  assert.strictEqual((html.match(/\?v=252/g) || []).length, 11, '首页 11 处脚本引用');
-  assert(/var CACHE_NAME = 'amy-english-v252';/.test(swSrc) && /var V = 252;/.test(swSrc));
+  assert(/name="app-version" content="253"/.test(html));
+  assert.strictEqual((html.match(/\?v=253/g) || []).length, 11, '首页 11 处脚本引用');
+  assert(/var CACHE_NAME = 'amy-english-v253';/.test(swSrc) && /var V = 253;/.test(swSrc));
 });
 ok('后端不再把「已下线但带分」的账号整行丢掉', () => {
   const fn = worker.slice(worker.indexOf('async function buildBoardRows'),

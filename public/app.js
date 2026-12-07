@@ -3063,6 +3063,15 @@ const App = {
       return fq ? this._buildReadSentence(m, fq) : '';
     }
     if (s.kind === 'speaking') {
+      // v253：口语跟读示范音播的是「问句 + 正确答句」整句（见
+      // _speakingReadSentence / startReadAlong），以前这里预取的只是单句
+      // q.sentence —— 文本对不上，整句从没被预取过，孩子点「先听示范」时
+      // 每次都要现场在线合成（cf 通道这类长句实测 12 秒+，iPad 上直接
+      // 静默报「没声音」）。改成预取与示范音完全一致的拼接长句。
+      // 正确答案文本不受选项乱序影响（shuffle 只换位置不换文本），所以
+      // 预取发生在 render 之前也不会取错。
+      var joined = this._speakingReadSentence(s.mi, s.qi, dayIdx);
+      if (joined) return joined;
       var q = m.questions && m.questions[s.qi];
       return (q && (q.audio_text || q.sentence)) || '';
     }
@@ -3147,6 +3156,12 @@ const App = {
       var copts = (cq && cq.options) || [];
       for (var k = 0; k < copts.length; k++) {
         if (copts[k]) this.prefetchTts(String(copts[k]), fromIdx, curPref);
+      }
+      // v253：口语题干单句（「重新听」按钮播的就是它）也要按 cf 预取。
+      // _stepSpeechText 在 speaking 分支返回的是拼接长句（示范音用的），
+      // 单句和长句是两份不同的音频，别把这一份漏了。
+      if (curStep.kind === 'speaking' && cq && cq.sentence) {
+        this.prefetchTts(String(cq.audio_text || cq.sentence), fromIdx, curPref);
       }
       // 完形填空一组里的**每一个空**的选项都要预取（v126）——孩子在一屏里
       // 连选好几个空的答案，点错的选项也要立刻读出来，不能等。

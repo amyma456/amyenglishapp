@@ -22,6 +22,7 @@ const path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '../worker/src/index.js'), 'utf8')
   .replace("import TTS_STATIC from './tts-manifest.js';",
            'const TTS_STATIC = (typeof __TTS_STATIC === "object" && __TTS_STATIC) || {};')
+  .replace("import TTS_STATIC_CF from './tts-manifest-cf.js';", 'const TTS_STATIC_CF = (typeof __TTS_STATIC_CF === "object" && __TTS_STATIC_CF) || {};')
   .replace('export default {', 'const __worker = {');
 
 let pass = 0, fail = 0;
@@ -43,6 +44,7 @@ function load(opts) {
     AbortController, AbortSignal, btoa, atob, TextDecoder, TextEncoder,
     setTimeout, clearTimeout, ReadableStream,
     __TTS_STATIC: rec.staticTable,
+    __TTS_STATIC_CF: rec.staticCF || {},
     fetch: async (u, init) => {
       const url = String(u && u.url ? u.url : u);
       rec.fetches.push(url);

@@ -42,15 +42,15 @@ console.log('v195 · 基地 / 实时榜 / 快出分 / AI 合分校验');
 async function main() {
 // ---------------------------------------------------------------- 版本钉子
 ok('版本钉子一致（meta / 7 处 ?v= / SW / game.js 预缓存）', () => {
-  assert(/<meta name="app-version" content="252">/.test(html), 'index.html meta 没升');
+  assert(/<meta name="app-version" content="253">/.test(html), 'index.html meta 没升');
   const vs = html.match(/<script defer src="[^"]+\?v=(\d+)"/g) || [];
   assert.strictEqual(vs.length, 8, '脚本引用应是 8 处，实际 ' + vs.length);
-  vs.forEach(s => assert(/\?v=252"/.test(s), '还有旧版本：' + s));
-  assert(/var CACHE_NAME = 'amy-english-v252'/.test(sw), 'SW CACHE_NAME 没升');
-  assert(/var V = 252;/.test(sw), 'SW V 没升');
+  vs.forEach(s => assert(/\?v=253"/.test(s), '还有旧版本：' + s));
+  assert(/var CACHE_NAME = 'amy-english-v253'/.test(sw), 'SW CACHE_NAME 没升');
+  assert(/var V = 253;/.test(sw), 'SW V 没升');
   assert(/\.\/game\.js\?v=' \+ V/.test(sw), 'SW 没预缓存 game.js');
-  const gi = html.indexOf('src="game.js?v=252"');
-  const ai = html.indexOf('src="app.js?v=252"');
+  const gi = html.indexOf('src="game.js?v=253"');
+  const ai = html.indexOf('src="app.js?v=253"');
   assert(gi > 0 && ai > gi, 'game.js 必须排在 app.js 之前');
 });
 
@@ -92,6 +92,7 @@ ok('AI 合分真的会算分：读全对比漏读高，空文本 0 分', () => {
   // 把 worker 源码变成可在 vm 里加载的普通脚本，直接测真实函数，
   // 不在校验脚本里另写一份「看起来一样」的实现。
   const src = worker
+    .replace(/^import TTS_STATIC_CF.*$/m, 'const TTS_STATIC_CF = {};')
     .replace(/^import .*$/m, 'const TTS_STATIC = {};')
     .replace(/^export default \{/m, 'const __app = {')
     + '\n;globalThis.__AI = aiCombineScore; globalThis.__ROUTES = __app;';

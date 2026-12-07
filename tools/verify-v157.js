@@ -112,10 +112,10 @@ section('5. 版本号 v157');
 {
   const html = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const sw = fs.readFileSync(path.join(ROOT, 'public', 'sw.js'), 'utf8');
-  ok(/app-version" content="252"/.test(html), 'index.html app-version = 157');
-  ok((html.match(/\?v=252/g) || []).length >= 4, 'index.html ?v=252 引用 ≥ 4 处', (html.match(/\?v=252/g) || []).length);
-  ok(/amy-english-v252/.test(sw), 'sw.js CACHE_NAME = amy-english-v252');
-  ok(/var V = 252;/.test(sw), 'sw.js var V = 157');
+  ok(/app-version" content="253"/.test(html), 'index.html app-version = 157');
+  ok((html.match(/\?v=253/g) || []).length >= 4, 'index.html ?v=253 引用 ≥ 4 处', (html.match(/\?v=253/g) || []).length);
+  ok(/amy-english-v253/.test(sw), 'sw.js CACHE_NAME = amy-english-v253');
+  ok(/var V = 253;/.test(sw), 'sw.js var V = 157');
 }
 
 console.log('\n' + (fail === 0 ? '✅ 全部 ' + (pass + fail) + ' 项通过' : '❌ ' + fail + '/' + (pass + fail) + ' 项失败'));

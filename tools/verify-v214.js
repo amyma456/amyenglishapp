@@ -159,7 +159,7 @@ section('5. 版本钉子四处一致（随发版滚动，不再写死 214）');
   // 这里钉的是「7 个 defer 脚本引用都跟当前版本一致」，只数 <script src>。
   const hits = (htmlSrc.match(new RegExp('<script[^>]+src="[^"]+\\.js\\?v=' + ver + '(?![0-9])', 'g')) || []).length;
   ok(hits === 8, 'index.html 8 处脚本引用 ?v=' + ver, hits);
-  // 只看脚本资源：图片/图标也带 ?v= 做缓存 bust（如 ?v=252），那不是版本钉子。
+  // 只看脚本资源：图片/图标也带 ?v= 做缓存 bust（如 ?v=253），那不是版本钉子。
   const stale = (htmlSrc.match(/\.js\?v=\d+/g) || []).filter(function (x) { return x !== '.js?v=' + ver; });
   ok(stale.length === 0, 'index.html 没有旧版本脚本 ?v= 残留', stale.join(','));
   ok(swSrc.indexOf("var CACHE_NAME = 'amy-english-v" + ver + "';") >= 0,

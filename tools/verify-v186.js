@@ -86,11 +86,11 @@ if (state) {
 console.log('== 8) 版本钉子 ==');
 const html = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
-ok((html.match(/\?v=252/g) || []).length === 11, 'index.html 十一处 ?v=252');
+ok((html.match(/\?v=253/g) || []).length === 11, 'index.html 十一处 ?v=253');
 ok(!/\?v=23[0-7]/.test(html), 'index.html 没有残留旧版本 ?v=');
-ok(/name="app-version" content="252"/.test(html), 'index.html meta app-version = 186');
-ok(/var CACHE_NAME = 'amy-english-v252';/.test(sw), 'sw.js CACHE_NAME = v193（旧缓存整体作废）');
-ok(/var V = 252;/.test(sw), 'sw.js V = 189');
+ok(/name="app-version" content="253"/.test(html), 'index.html meta app-version = 186');
+ok(/var CACHE_NAME = 'amy-english-v253';/.test(sw), 'sw.js CACHE_NAME = v193（旧缓存整体作废）');
+ok(/var V = 253;/.test(sw), 'sw.js V = 189');
 
 console.log('== 9) 读音网址带版本参数（防浏览器一年 immutable 缓存放旧音）==');
 const appSrc = fs.readFileSync(path.join(ROOT, 'public/app.js'), 'utf8');

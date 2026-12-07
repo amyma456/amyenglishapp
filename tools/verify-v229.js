@@ -80,12 +80,12 @@ section('4. 音频缓存键冻结，不再随发版失效');
 
 section('5. 版本号统一 229');
 {
-  ok(/<meta name="app-version" content="252">/.test(html), 'index.html meta = 229');
-  const scriptVer = (html.match(/\?v=252/g) || []).length;
-  ok(scriptVer === 11, '11 处脚本 URL 全是 ?v=252', '实测 ' + scriptVer);
+  ok(/<meta name="app-version" content="253">/.test(html), 'index.html meta = 229');
+  const scriptVer = (html.match(/\?v=253/g) || []).length;
+  ok(scriptVer === 11, '11 处脚本 URL 全是 ?v=253', '实测 ' + scriptVer);
   ok(!/\?v=23[0-7]\b/.test(html), 'html 里没有残留旧版本 23x');
-  ok(/var CACHE_NAME = 'amy-english-v252';/.test(sw), 'sw.js CACHE_NAME = v229');
-  ok(/var V = 252;/.test(sw), 'sw.js V = 229');
+  ok(/var CACHE_NAME = 'amy-english-v253';/.test(sw), 'sw.js CACHE_NAME = v229');
+  ok(/var V = 253;/.test(sw), 'sw.js V = 229');
   ok(/amy_boot_recover_v\d+/.test(html), '刷新看门狗 key 随版滚动（当前 v237）');
 }
 

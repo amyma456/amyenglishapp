@@ -137,9 +137,9 @@ section('[5] 周包与题库一致');
 }
 
 section('[6] 版本号 250 全线一致');
-ok(/app-version" content="252"/.test(htmlSrc), '★ index.html app-version=250');
-ok((htmlSrc.match(/\?v=252/g) || []).length === 11, '★ index.html 11 处 ?v=252', (htmlSrc.match(/\?v=252/g) || []).length);
-ok(/amy-english-v252/.test(swSrc) && /var V = 252;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 250');
+ok(/app-version" content="253"/.test(htmlSrc), '★ index.html app-version=250');
+ok((htmlSrc.match(/\?v=253/g) || []).length === 11, '★ index.html 11 处 ?v=253', (htmlSrc.match(/\?v=253/g) || []).length);
+ok(/amy-english-v253/.test(swSrc) && /var V = 253;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 250');
 // 负向断言一律用字符类（不要写死具体旧版本号）——下次批量升版不会把断言一起改坏。
 ok(!/amy-english-v24[0-9]/.test(swSrc), '★ sw.js 无 24x 旧缓存名残留（字符类）');
 ok(!/\?v=24[0-9]\b/.test(htmlSrc), '★ index.html 无 24x 旧 ?v= 残留（字符类）');

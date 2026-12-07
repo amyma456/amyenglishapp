@@ -98,10 +98,10 @@ section('3. 恢复名单与 showApp 接线');
 
 section('4. 版本号 v162');
 {
-  ok(htmlSrc.includes('app-version" content="252"'), 'index.html app-version=161');
-  ok(/\.js\?v=252/.test(htmlSrc), 'index.html 资源 ?v=252');
-  ok(swSrc.includes('amy-english-v252') && /var V = 252;/.test(swSrc), 'sw.js 版本 161');
-  ok(!/content="(?!252)\d{3}"/.test(htmlSrc) && !/\.js\?v=(?!252)\d{2,3}/.test(htmlSrc) && !/amy-english-v(?!252)\d{3}/.test(swSrc), '无旧版本残留（字符类负向断言）');
+  ok(htmlSrc.includes('app-version" content="253"'), 'index.html app-version=161');
+  ok(/\.js\?v=253/.test(htmlSrc), 'index.html 资源 ?v=253');
+  ok(swSrc.includes('amy-english-v253') && /var V = 253;/.test(swSrc), 'sw.js 版本 161');
+  ok(!/content="(?!253)\d{3}"/.test(htmlSrc) && !/\.js\?v=(?!253)\d{2,3}/.test(htmlSrc) && !/amy-english-v(?!253)\d{3}/.test(swSrc), '无旧版本残留（字符类负向断言）');
 }
 
 section('5. v162 专项：云端纯档 + 班级视图只认后台');

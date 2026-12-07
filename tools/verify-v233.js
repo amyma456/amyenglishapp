@@ -84,10 +84,10 @@ section('[3] app.js：三层 teacher-mode + 品牌名全称 + 页签顺序不变
 
 section('[4] 版本号 233');
 {
-  ok(/app-version" content="252"/.test(htmlSrc), 'index.html app-version=233');
-  ok((htmlSrc.match(/\?v=252/g) || []).length >= 1, '静态资源 ?v=252 已刷');
+  ok(/app-version" content="253"/.test(htmlSrc), 'index.html app-version=233');
+  ok((htmlSrc.match(/\?v=253/g) || []).length >= 1, '静态资源 ?v=253 已刷');
   ok(/amy_boot_recover_v\d+/.test(htmlSrc), '自愈键存在（key 随版滚动，v237 为当前值）');
-  ok(/amy-english-v252/.test(swSrc) && /var V = 252;/.test(swSrc), 'sw.js 缓存版本 v233');
+  ok(/amy-english-v253/.test(swSrc) && /var V = 253;/.test(swSrc), 'sw.js 缓存版本 v233');
   ok(!/app-version" content="23[0-7]"/.test(htmlSrc), '无残留 232 版本号');
 }
 

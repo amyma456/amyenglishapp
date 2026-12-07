@@ -193,7 +193,7 @@ function checkWorker() {
   ok(/get\('voice'\)/.test(workerSrc), 'worker 读 ?voice= 参数');
   ok(/hasOwnProperty\.call\(TTS_VOICES_EN, voiceQ\)/.test(workerSrc), 'voice 走白名单，不透任意字符串');
   ok(/voice \? '&voice=' \+ voice : ''/.test(workerSrc), '缓存键里带 voice（不同音色不串音频）');
-  ok(/!preferCf && !forceTtsQ && !voice/.test(workerSrc), '带音色时绕开静态预生成表（那份是默认音色）');
+  ok(/!voice \? TTS_STATIC/.test(workerSrc) || /!preferCf && !forceTtsQ && !voice/.test(workerSrc), '带音色时绕开静态预生成表（那份是默认音色）');
   ok(/aliyunTtsAudio\(text, env, voice\)/.test(workerSrc), '阿里云合成收到音色参数');
   ok(/cfTtsAudio\(text, env, cfSpeaker\)/.test(workerSrc), 'Cloudflare 合成收到 speaker');
   ok(/speaker: speaker/.test(workerSrc), 'aura-2 传 speaker 字段');

@@ -93,15 +93,15 @@ section('[3] 学生端不受影响');
 
 section('[4] 版本号 231：meta / preload / defer / SW / 恢复键');
 {
-  ok(/<meta name="app-version" content="252">/.test(htmlSrc), 'meta app-version=231');
+  ok(/<meta name="app-version" content="253">/.test(htmlSrc), 'meta app-version=231');
   ok(!/app-version" content="23[0-7]"/.test(htmlSrc), '没有残留 230 的 meta');
-  const preloads = (htmlSrc.match(/<link rel="preload" as="script" href="[^"]+\?v=252">/g) || []).length;
-  const defers = (htmlSrc.match(/<script defer src="[^"]+\?v=252"><\/script>/g) || []).length;
-  ok(preloads === 3, '3 个 preload 都带 ?v=252（preload 与 defer 同版本才不会重复下载）', preloads);
-  ok(defers >= 7, 'defer 脚本都带 ?v=252', defers);
+  const preloads = (htmlSrc.match(/<link rel="preload" as="script" href="[^"]+\?v=253">/g) || []).length;
+  const defers = (htmlSrc.match(/<script defer src="[^"]+\?v=253"><\/script>/g) || []).length;
+  ok(preloads === 3, '3 个 preload 都带 ?v=253（preload 与 defer 同版本才不会重复下载）', preloads);
+  ok(defers >= 7, 'defer 脚本都带 ?v=253', defers);
   ok(/amy_boot_recover_v\d+/.test(htmlSrc),
     '自愈恢复键存在（key 随版滚动，v237 为当前值）');
-  ok(/var CACHE_NAME = 'amy-english-v252'/.test(swSrc) && /var V = 252;/.test(swSrc),
+  ok(/var CACHE_NAME = 'amy-english-v253'/.test(swSrc) && /var V = 253;/.test(swSrc),
     'SW 缓存名与版本常数都升到 231（旧缓存整体作废）');
   ok(!/230/.test(swSrc), 'sw.js 没有残留 230');
 }

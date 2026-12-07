@@ -67,9 +67,9 @@ section('[5] 门禁用一套自检覆盖防回归的关键链路');
 
 section('[6] 版本号 241 全线一致');
 {
-  ok(/app-version" content="252"/.test(html), 'index.html meta = 241');
-  ok((html.match(/\?v=252/g) || []).length === 11, 'index.html 11 处 ?v=252', (html.match(/\?v=252/g) || []).length);
-  ok(/var CACHE_NAME = 'amy-english-v252';/.test(sw) && /var V = 252;/.test(sw), 'sw.js CACHE_NAME / V = 241');
+  ok(/app-version" content="253"/.test(html), 'index.html meta = 241');
+  ok((html.match(/\?v=253/g) || []).length === 11, 'index.html 11 处 ?v=253', (html.match(/\?v=253/g) || []).length);
+  ok(/var CACHE_NAME = 'amy-english-v253';/.test(sw) && /var V = 253;/.test(sw), 'sw.js CACHE_NAME / V = 241');
 }
 
 console.log('\nv246 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');
