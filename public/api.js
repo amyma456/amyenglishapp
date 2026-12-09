@@ -4038,6 +4038,17 @@ const Api = {
     } catch (e) { console.warn('fetchProgress failed:', e); return []; }
   },
 
+  // v255：每天「最高到过哪一题」的水位表。手机号是锚，名单 id 换了也认得。
+  async fetchProgressFloors(phone) {
+    try {
+      if (!phone) return {};
+      const res = await fetch(this._classUrl('/api/progress/floor?phone=' + encodeURIComponent(phone)));
+      if (!res.ok) return {};
+      const data = await res.json();
+      return (data && data.floors && typeof data.floors === 'object') ? data.floors : {};
+    } catch (e) { console.warn('fetchProgressFloors failed:', e); return {}; }
+  },
+
   // 换手机后把云端账本里的题补进本机 answers。本机已有的不覆盖（先答为准）。
   // list 的每一项是 [moduleIdx, qIdx, correct, value]。
   async adoptProgressAnswers(studentId, dayIdx, list) {

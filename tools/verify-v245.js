@@ -45,10 +45,10 @@ ok(/week_idx=' \+ encodeURIComponent\(q\.week_idx\)/.test(apiSrc), 'Api.listIssu
 section('4. 静态：版本一致');
 const meta = (html.match(/app-version" content="(\d+)"/) || [])[1];
 const sv = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '253' && sv === '253', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
+ok(meta === '255' && sv === '255', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || []).map(s => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length > 0 && refs.every(v => v === '253'), '所有脚本 ?v=253', refs.length + ' 处');
-ok(/amy-english-v253/.test(sw), 'SW 缓存名已更新');
+ok(refs.length > 0 && refs.every(v => v === '255'), '所有脚本 ?v=255', refs.length + ' 处');
+ok(/amy-english-v255/.test(sw), 'SW 缓存名已更新');
 
 // ---------- 行为级：真的渲染出来看顺序 ----------
 section('5. 行为级：本周概览内容');
@@ -93,7 +93,7 @@ try {
   App = factory({
     document, window: Object.assign({}, { addEventListener: noop, removeEventListener: noop, document }),
     location: { hostname: 'amyeng.top', search: '', href: '' },
-    navigator: { userAgent: 'Mozilla/5.0 (Linux; Android 14) HuaweiBrowser/14' },
+    navigator: { userAgent: 'Mozilla/5.0 (Linux; Android 14) HuaweiBrowser/15' },
     localStorage: { getItem: () => null, setItem: noop, removeItem: noop },
     sessionStorage: { getItem: () => null, setItem: noop, removeItem: noop },
     Api, HOMEWORK_DATA,

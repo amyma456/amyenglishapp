@@ -47,8 +47,11 @@ ok(/document\.body\.classList\.remove\('rec-sentence-on'\)/.test(appSrc),
   '换题收掉可能盖字的 fixed 句卡浮层');
 
 section('3. 进度：完成位不是「全部做完了」');
-ok(/cs < steps\.length/.test(appSrc) && /ps < steps\.length/.test(appSrc),
-  '★ 云端 / 老师判过的完成位一律不采用');
+// v255：云端完成位不再整条丢弃，而是夹到最后一题（仍不会送到「做完了」页）；
+// 老师判过的完成位照旧不采用。
+ok(/Math\.min\(cs, Math\.max\(0, steps\.length - 1\)\)/.test(appSrc)
+  && /ps < steps\.length/.test(appSrc),
+  '★ 云端完成位夹到最后一题，老师判过的完成位不采用');
 ok(/if \(s >= steps\.length\) s = fromAnswers;/.test(appSrc),
   '★ 断点续做不再信任被写进去的完成位');
 ok(/rec\.stepIdx === this\._dayStepCount\(dayIdx\)/.test(appSrc),
@@ -58,16 +61,17 @@ ok(/_todayDoneCount\(day\) <= 3/.test(appSrc) && /_todayDoneCount\(dayIdx\) <= 3
 ok(/_forcePos\(day\)/.test(appSrc) && /_forcePos\(dayIdx\)/.test(appSrc),
   '脏位置强制改写本机账本（换手机/刷新都能自愈）');
 ok(/nSteps - 1/.test(appSrc), '上报云端的位置封顶在最后一题，不写完成位');
-ok(/r\.student_id && String\(r\.student_id\) !== String\(sid\)/.test(appSrc),
-  '别的学生 / 旧名单 id 的账本不串进来');
+// v255：云端查询本来就按手机号过滤，换 id 后的旧账本要认领而不是丢掉。
+ok(/Api\.fetchProgressFloors/.test(appSrc) && /手机号/.test(appSrc),
+  '账本按手机号认领，名单 id 变化不再串号/丢号');
 
 section('4. 版本与门禁');
 const meta = (html.match(/app-version" content="(\d+)"/) || [])[1];
 const sv = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '253' && sv === '253', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
+ok(meta === '255' && sv === '255', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || []).map(s => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length > 0 && refs.every(v => v === '253'), '所有脚本 ?v=253', refs.length + ' 处');
-ok(/amy-english-v253/.test(sw), 'SW 缓存名已更新');
+ok(refs.length > 0 && refs.every(v => v === '255'), '所有脚本 ?v=255', refs.length + ' 处');
+ok(/amy-english-v255/.test(sw), 'SW 缓存名已更新');
 // v247 起发版门禁升到 8 道，这里只钉「本脚本确实被 deploy 调用」，不再写死序号。
 ok(/门禁 \d\/\d/.test(deploy) && /node tools\/verify-v246\.js/.test(deploy), '已接入发版门禁');
 

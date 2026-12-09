@@ -3023,6 +3023,9 @@ async function ensureSupportTables(db) {
        week_idx      INTEGER NOT NULL,
        day_idx       INTEGER NOT NULL,
        step_idx      INTEGER NOT NULL DEFAULT 0,
+       -- v255：跨设备/跨周「到过的最靠后一题」。只增不减，任何设备都不能
+       -- 把孩子拉回前面；换周/名单同步换了 student_id 也照样认得出来。
+       max_step_idx  INTEGER NOT NULL DEFAULT 0,
        answers_json  TEXT NOT NULL DEFAULT '[]',
        reads_json    TEXT NOT NULL DEFAULT '[]',
        client_ver    INTEGER NOT NULL DEFAULT 0,
@@ -3040,8 +3043,15 @@ async function ensureSupportTables(db) {
     'ALTER TABLE student_issues ADD COLUMN shot TEXT',
     'ALTER TABLE student_issues ADD COLUMN snapshot TEXT',
     'ALTER TABLE student_issues ADD COLUMN pushed INTEGER NOT NULL DEFAULT 0',
+    'ALTER TABLE student_progress ADD COLUMN max_step_idx INTEGER NOT NULL DEFAULT 0',
   ];
   for (const sql of addCols) { try { await db.prepare(sql).run(); } catch (e) {} }
+  // 老库补列后，历史行没有水位：拿现有 step_idx 回填一次（幂等）。
+  try {
+    await db.prepare(
+      'UPDATE student_progress SET max_step_idx = step_idx WHERE max_step_idx < step_idx'
+    ).run();
+  } catch (e) {}
   await db.prepare(
     `CREATE TABLE IF NOT EXISTS push_subscriptions (
        endpoint   TEXT PRIMARY KEY,
@@ -3367,6 +3377,8 @@ const ISSUE_CN = {
   tts_no_sound: '示范音没出声', mic_failed: '麦克风打不开',
   transcribe_failed: '语音识别失败', read_stuck: '连续读不过',
   gate_stuck: '反复不过', sync_failed: '同步失败', manual: '老师判过',
+  // v254：学生端自己发现「已达标却灰着」并补亮，仍报一笔留痕。
+  ui_gate_mismatch: '按钮误锁已自愈',
 };
 
 function alertTitle(r) {
@@ -3653,21 +3665,29 @@ async function progressApi(request, url, env) {
     const step = intOr(b.step_idx, 0);
     const now = new Date().toISOString();
     const prev = await db.prepare(
-      'SELECT step_idx, answers_json, reads_json FROM student_progress WHERE phone = ?1 AND week_idx = ?2 AND day_idx = ?3'
+      'SELECT step_idx, max_step_idx, answers_json, reads_json FROM student_progress WHERE phone = ?1 AND week_idx = ?2 AND day_idx = ?3'
     ).bind(phone, week, day).first();
+    // v255：水位按「手机号 + 第几天」跨周取最大值。名单同步把 s<时间戳>
+    // 换成名单 id、周一换周换新账本，都不许把孩子拉回前面的题。
+    const hi = await db.prepare(
+      'SELECT MAX(step_idx) AS s, MAX(max_step_idx) AS m FROM student_progress WHERE phone = ?1 AND day_idx = ?2'
+    ).bind(phone, day).first();
+    const floor = Math.max(intOr(hi && hi.s, 0), intOr(hi && hi.m, 0),
+      intOr(prev && prev.max_step_idx, 0));
     const answers = mergeLedger(prev && prev.answers_json, b.answers, 200);
     const reads = mergeLedger(prev && prev.reads_json, b.reads, 200);
-    const finalStep = Math.max(step, intOr(prev && prev.step_idx, 0));
+    const finalStep = Math.max(step, floor, intOr(prev && prev.step_idx, 0));
     await db.prepare(
       `INSERT INTO student_progress
          (phone, student_id, student_name, student_class, week_idx, day_idx,
-          step_idx, answers_json, reads_json, client_ver, updated_at)
-       VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)
+          step_idx, max_step_idx, answers_json, reads_json, client_ver, updated_at)
+       VALUES (?1,?2,?3,?4,?5,?6,?7,?7,?8,?9,?10,?11)
        ON CONFLICT(phone, week_idx, day_idx) DO UPDATE SET
          student_id = excluded.student_id,
          student_name = excluded.student_name,
          student_class = excluded.student_class,
          step_idx = MAX(student_progress.step_idx, excluded.step_idx),
+         max_step_idx = MAX(student_progress.max_step_idx, excluded.max_step_idx),
          answers_json = excluded.answers_json,
          reads_json = excluded.reads_json,
          client_ver = excluded.client_ver,
@@ -3676,7 +3696,25 @@ async function progressApi(request, url, env) {
       phone, clean(b.student_id, 80), clean(b.student_name, 60), clean(b.student_class, 60),
       week, day, finalStep, answers, reads, intOr(b.client_ver, 0), now
     ).run();
-    return json({ ok: true, step_idx: finalStep });
+    // 上报方如果带了比水位靠前的坐标，回包里给出权威值，学生端当场自愈。
+    return json({ ok: true, step_idx: finalStep, floor: floor,
+                  regression: step < floor });
+  }
+
+  // v255：学生端登录时只要拿这一张「每天最高到过哪一题」的小表即可，
+  // 不必遍历所有周的账本；手机号是锚，名单 id 换了也认得出来。
+  if (url.pathname === '/api/progress/floor' && request.method === 'GET') {
+    const phone = clean(url.searchParams.get('phone'), 30);
+    if (!phone) return json({ error: 'missing_phone' }, 400);
+    const rows = await db.prepare(
+      `SELECT day_idx, MAX(step_idx) AS s, MAX(max_step_idx) AS m
+         FROM student_progress WHERE phone = ?1 GROUP BY day_idx`
+    ).bind(phone).all();
+    const floors = {};
+    (((rows && rows.results) || [])).forEach(function (r) {
+      floors[String(r.day_idx)] = Math.max(intOr(r.s, 0), intOr(r.m, 0));
+    });
+    return json({ ok: true, phone: phone, floors: floors });
   }
 
   if (url.pathname === '/api/progress' && request.method === 'GET') {
@@ -3692,12 +3730,23 @@ async function progressApi(request, url, env) {
     } else {
       rows = await db.prepare('SELECT * FROM student_progress WHERE phone = ?1').bind(phone).all();
     }
+    // 同一张水位表也随列表带回，老学生端忽略新字段，新学生端能直接用。
+    const hiRows = await db.prepare(
+      `SELECT day_idx, MAX(step_idx) AS s, MAX(max_step_idx) AS m
+         FROM student_progress WHERE phone = ?1 GROUP BY day_idx`
+    ).bind(phone).all();
+    const floors = {};
+    (((hiRows && hiRows.results) || [])).forEach(function (r) {
+      floors[String(r.day_idx)] = Math.max(intOr(r.s, 0), intOr(r.m, 0));
+    });
     const out = ((rows && rows.results) || []).map(r => ({
       phone: r.phone, student_id: r.student_id, week_idx: r.week_idx, day_idx: r.day_idx,
-      step_idx: r.step_idx, answers: JSON.parse(r.answers_json || '[]'),
+      step_idx: r.step_idx, max_step_idx: intOr(r.max_step_idx, 0),
+      floor: floors[String(r.day_idx)] || intOr(r.step_idx, 0),
+      answers: JSON.parse(r.answers_json || '[]'),
       reads: JSON.parse(r.reads_json || '[]'), updated_at: r.updated_at,
     }));
-    return json({ progress: out });
+    return json({ progress: out, floors: floors });
   }
 
   return json({ error: 'not_found' }, 404);

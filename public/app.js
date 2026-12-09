@@ -863,6 +863,7 @@ const App = {
       tts_no_sound: '示范音没出声', mic_failed: '麦克风打不开',
       transcribe_failed: '语音识别失败', read_stuck: '连续读不过',
       gate_stuck: '反复不过', sync_failed: '云端同步失败', manual: '老师判过',
+      ui_gate_mismatch: '按钮误锁已自愈',
     }[type] || '出现异常';
     const detailCn = String(detail || '').replace(/\s+/g, ' ').slice(0, 100);
     const d = new Date();
@@ -1054,6 +1055,7 @@ const App = {
         const nSteps = this._buildSteps(day).length;
         if (nSteps > 0) reportStep = Math.max(0, Math.min(reportStep, nSteps - 1));
       } catch (e) {}
+      const self = this;
       Api.reportProgress({
         phone: this.state.phone,
         student_id: sid,
@@ -1064,8 +1066,42 @@ const App = {
         step_idx: reportStep,
         answers: answers.slice(0, 200),
         reads: reads.slice(0, 200),
-      });
+      }).then(function (r) {
+        // v255：服务端回包带权威水位；本机有比它靠前的坐标也不能倒退。
+        if (!r || !r.ok) return;
+        const f = Number(r.floor || r.step_idx || 0);
+        if (f > 0) self._progressFloorSave(day, f);
+      }).catch(function () {});
     } catch (e) {}
+  },
+
+  // ===== v255：进度水位（每天最高到过哪一题）============================
+  // 家长 2026-12-08：Gina / York / Harvey 做到几十题后又被送回第 1/6 题。
+  // 根因是名单同步换了 student_id、周一又换了周号，云端旧账本被学生端当成
+  // 「不是我的」丢掉，本机按答题记录反推时就退回模块第一屏。
+  // 水位只认手机号 + 第几天，且只增不减：任何设备、任何 id、任何周都拉不回去。
+  _progFloorKey() { return 'amyProgressFloorV1_' + (this.state.phone || ''); },
+  _progressFloors() {
+    try {
+      if (!this._progFloorsCache || this._progFloorsPhone !== this.state.phone) {
+        this._progFloorsPhone = this.state.phone;
+        this._progFloorsCache = JSON.parse(localStorage.getItem(this._progFloorKey()) || '{}') || {};
+      }
+      return this._progFloorsCache;
+    } catch (e) { return this._progFloorsCache || {}; }
+  },
+  _progressFloor(dayIdx) {
+    const n = Number(this._progressFloors()[String(dayIdx)] || 0);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  },
+  _progressFloorSave(dayIdx, n) {
+    if (this.isTeacher() || !this.state.phone) return;
+    if (!Number.isFinite(n) || n <= 0) return;
+    const f = this._progressFloors();
+    const k = String(dayIdx);
+    if (Number(f[k] || 0) >= n) return;
+    f[k] = Math.floor(n);
+    try { localStorage.setItem(this._progFloorKey(), JSON.stringify(f)); } catch (e) {}
   },
 
   // 换手机 / 换浏览器 / 页面被划掉再回来：云端账本与本机取"更靠后"的那份。
@@ -1080,9 +1116,12 @@ const App = {
       const results = await Promise.all([
         Api.fetchProgress(this.state.phone, week, day),
         Api.fetchManualPasses(this.state.phone),
+        (typeof Api.fetchProgressFloors === 'function'
+          ? Api.fetchProgressFloors(this.state.phone) : Promise.resolve({})),
       ]);
       const rows = results[0] || [];
       const passes = results[1] || [];
+      const floors = results[2] || {};
       const steps = this._buildSteps(day);
       let changed = false;
       const sid = this._myStudentId();
@@ -1090,9 +1129,9 @@ const App = {
 
       rows.forEach((r) => {
         if (Number(r.day_idx) !== day) return;
-        // v246：名单同步换了学生 id 之后，别的学生（或旧 id）的账本
-        // 不许拿来推本机位置 —— 只认「本学生 + 同一天」那一笔。
-        if (r.student_id && String(r.student_id) !== String(sid)) return;
+        // v255：这里查云端时已经按**手机号**过滤，名单同步前后 student_id
+        // 会变（实测 York 从 s1792559812193 变成 s1792561610073）。旧记录
+        // 不再是「别人的」，必须认领，否则按答题记录反推就送回第 1/6 题。
         if (Array.isArray(r.answers) && r.answers.length
             && typeof Api.adoptProgressAnswers === 'function') {
           if (Api.adoptProgressAnswers(sid, day, r.answers)) changed = true;
@@ -1101,15 +1140,30 @@ const App = {
           if (!Array.isArray(x) || x.length < 2) return;
           this._markReadPass(day, Number(x[0]), Number(x[1]), 60);
         });
+        if (Number(r.floor || r.max_step_idx || 0) > 0)
+          this._progressFloorSave(day, Number(r.floor || r.max_step_idx));
         const cs = Number(r.step_idx);
-        // v246：完成位 / 越界值一概不认。v244 曾把「做完」的位置写进 D1，
-        // 服务端又只增不减，恢复时一步把孩子送到「今天的作业做完了」——
-        // 家长报的「做了两三道题就返回今天的题，全部都做完了」根因就在这里。
-        if (!audioBusy && Number.isFinite(cs) && cs > this.state.stepIdx && cs < steps.length) {
-          this.state.stepIdx = cs;
-          changed = true;
+        // v255：越界值不再整条丢弃 —— 夹到这一屏的最后一题。以前 cs 等于
+        // 步骤总数时直接不认，孩子就停在按旧 id 反推出的第 1/6 题。
+        if (!audioBusy && Number.isFinite(cs) && cs > 0) {
+          const target = Math.min(cs, Math.max(0, steps.length - 1));
+          if (target > this.state.stepIdx) {
+            this.state.stepIdx = target;
+            changed = true;
+          }
         }
       });
+
+      // 服务端按手机号跨周算出的最高水位：本机再怎么反推也不许低于它。
+      const dayFloor = Number(floors[String(day)] || 0);
+      if (!audioBusy && Number.isFinite(dayFloor) && dayFloor > 0) {
+        this._progressFloorSave(day, dayFloor);
+        const target = Math.min(dayFloor, Math.max(0, steps.length - 1));
+        if (target > this.state.stepIdx) {
+          this.state.stepIdx = target;
+          changed = true;
+        }
+      }
 
       // 老师判过：同时补答案 + 补已读 + 把位置推过那一题。
       passes.forEach((p) => {
@@ -1438,6 +1492,8 @@ const App = {
     });
     // v179：出分卡死的最后一道保险（见 _stallGuardStart 的注释）。
     try { this._stallGuardStart(); } catch (e) {}
+    // v254：全局门禁自愈巡检（已达标却灰着的下一题，自己补亮并上报）。
+    try { this._gateWatchdogStart(); } catch (e) {}
   },
 
   // 进「孩子打卡 / 完成率对比」之前拉一次后台。失败保持本机数据不动 ——
@@ -1547,6 +1603,8 @@ const App = {
     } else {
       rec.stepIdx = this.state.stepIdx;
     }
+    // v255：位置只要落盘，水位跟着涨；以后任何一次重推都拉不回前面。
+    this._progressFloorSave(dayIdx, rec.stepIdx);
     rec.vocab = {
       mi: this.state.vocabMi,
       wordIdx: this.state.vocabWordIdx,
@@ -1592,6 +1650,10 @@ const App = {
     else if (s >= steps.length) s = fromAnswers;
     if (s < fromAnswers) s = fromAnswers;
     while (s < steps.length && this._stepIsDone(steps[s], dayIdx)) s++;
+    // v255：最后一道闸 —— 本地按答题记录反推（换 id / 换周容易推低）也算出的
+    // 坐标，绝不能低于手机号水位；越界时夹到最后一题，不送回第一题。
+    const f = this._progressFloor(dayIdx);
+    if (f > s) s = Math.min(f, Math.max(0, steps.length - 1));
     return s;
   },
 
@@ -6190,7 +6252,7 @@ const App = {
       tts_no_sound: '🔇 没声音', mic_failed: '🎤 麦克风打不开',
       transcribe_failed: '☁️ 识别失败', read_stuck: '🔁 反复读不过',
       gate_stuck: '🔁 反复不过', sync_failed: '📶 同步失败',
-      manual: '✋ 老师判过',
+      manual: '✋ 老师判过', ui_gate_mismatch: '🩹 按钮误锁已自愈',
     };
     return m[t] || ('⚠️ ' + String(t || '未知'));
   },
@@ -6541,10 +6603,44 @@ const App = {
       Api.pushConfigCached().then(function (c) { self._alertCfg = c || null; });
     } catch (e) {}
     try {
-      setTimeout(function () {
+      setTimeout(async function () {
+        // v254：先自愈订阅再查状态，避免「密钥配对、0 台设备」却没人知道。
+        try { await self._alertEnsureSubscription(); } catch (e) {}
         self._alertRefreshStatus();
         self._alertRefreshLatestShot();
-      }, 2200);
+      }, 900);
+    } catch (e) {}
+  },
+
+  // v254：订阅自愈 —— 以前只有点「开启实时提醒 / 发测试通知」才登记设备。
+  // 老师清过浏览器数据、换手机、订阅过期后，服务端 subs 会悄悄变成 0，
+  // 学生卡住时广播日志全是「订阅 0 台 / 成功 0 台」，老师却完全不知道。
+  // 现在只要浏览器已经给过通知权限，每次进后台都自动静默补绑一次。
+  async _alertEnsureSubscription() {
+    try {
+      if (!this.isTeacher() || !this.state.phone) return;
+      if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      if (!('serviceWorker' in navigator)) return;
+      const reg = await navigator.serviceWorker.ready;
+      if (!reg.pushManager) return;
+      const cfg = this._alertCfg || await Api.pushConfigCached();
+      if (!cfg || !cfg.enabled || !cfg.key) return;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: this._alertKeyToBytes(cfg.key),
+        });
+      }
+      const r = await Api.pushSubscribe(this.state.phone, sub.toJSON(),
+        (navigator.userAgent || '').slice(0, 300));
+      try {
+        const cache = await caches.open('amy-alert-meta-v1');
+        await cache.put('/__alert_teacher__', new Response(this.state.phone));
+      } catch (e) {}
+      try {
+        Api.pushDiag(this.state.phone, '进后台自动补绑', r && r.ok ? '成功' : '失败');
+      } catch (e) {}
     } catch (e) {}
   },
 
@@ -6553,6 +6649,12 @@ const App = {
     const s = await Api.pushStatus(this.state.phone);
     if (!s || !s.ok) return;
     this._alertStatusData = s;
+    if (!Number(s.subs || 0) && !this._alertNoSubsWarned) {
+      this._alertNoSubsWarned = 1;
+      try {
+        this._alertFeedback('⚠️ 当前没有设备绑定实时提醒：学生卡住时手机不会弹通知。请从手机桌面图标打开本后台，点「开启实时提醒」，再点「发测试通知」确认。');
+      } catch (e) {}
+    }
     const box = document.getElementById('amy-alert-diag');
     if (box) box.innerHTML = this._alertDiagHtml(s);
   },
@@ -6562,6 +6664,10 @@ const App = {
     const lines = [];
     lines.push('服务端：密钥 ' + (s.key_match ? '✅ 配对' : '⚠️ 不配对（会收不到）')
       + ' · 后台推送设备 ' + Number(s.subs || 0) + ' 台');
+    if (!Number(s.subs || 0)) {
+      lines.push('⚠️ 0 台设备 = 学生卡住时手机收不到系统通知。请用手机从桌面图标打开本页，'
+        + '点「开启实时提醒」并允许通知，再点「发测试通知」确认能弹。');
+    }
     lines.push('（这一项只管「App 关着时手机通知栏弹不弹」；学生卡住的现场图和页面内提醒'
       + '不受影响，照常送到这个后台。）');
     const logs = s.logs || [];
@@ -6658,6 +6764,7 @@ const App = {
       tts_no_sound: '示范音没出声', mic_failed: '麦克风打不开',
       transcribe_failed: '语音识别失败', read_stuck: '连续读不过',
       gate_stuck: '反复不过', sync_failed: '云端同步失败', manual: '老师判过',
+      ui_gate_mismatch: '按钮误锁已自愈',
     }[a.issue_type] || '';
     const day = Number(a.day_idx);
     const qi = Number(a.q_idx);
@@ -13944,20 +14051,73 @@ const App = {
     if (next) { next.disabled = false; next.classList.add('nudge'); }
   },
 
-  // v252：渲染兜底 —— 口语题「读完了（状态门已开）」但底部按钮还灰着时补亮。
-  // 家长 2026-12-07 报 HAVEY：第一题显示「已通过」，下一题标志却不亮，卡住。
-  // 只认 speaking + 状态门真开，绝不碰句子/阅读那几类恒开判据（否则会把没
-  // 做完的屏也点亮，踩 v138 红线）。
-  _selfHealSpeakingGate() {
+  // v254：全局门禁自愈哨兵 ——「已经达标，下一题却还是灰的」自己修好。
+  // 家长 2026-12-08：做完一道题 100 分，下一题按钮仍然灰色，孩子卡在原地。
+  // v252 只补了口语一种题型；现在按「正向证据」统一判：只有答题记录确实做对、
+  // 且跟读台账确实达标（或写作全对）时才补亮，绝不因为"看起来该开了"就去动
+  // 没做完的屏（v138 红线）。自愈本身静默完成；同时报一条 ui_gate_mismatch，
+  // 老师端照样实时收到，方便回头查是哪台设备/哪种题型在漏解锁。
+  _stepDefinitelyDone(step, dayIdx) {
+    try {
+      if (!step) return false;
+      const day = HOMEWORK_DATA[dayIdx];
+      const m = day && day.modules && day.modules[step.mi];
+      if (step.kind === 'speaking')
+        return this._speakingGateOpen(step.mi, step.qi, dayIdx);
+      if (step.kind === 'question') {
+        if (!m || !m.questions) return false;
+        const q = m.questions[step.qi];
+        if (!q) return false;
+        const solved = this._questionSolved(step.mi, step.qi, dayIdx);
+        if (!q.options) return solved;              // 填空：写对即达标
+        if (!this._buildReadSentence(m, q)) return solved;
+        const led = this.readLedgerGet(step.mi, step.qi, dayIdx);
+        const readOk = !!(led && led.pass && Number(led.score) >= (this.PASS_SCORE || 60));
+        return solved && readOk && this._readPassed(dayIdx, step.mi, step.qi);
+      }
+      if (step.kind === 'clozegroup') {
+        const list = step.qis || [step.qi];
+        return list.every((qi) => this._questionSolved(step.mi, qi, dayIdx)
+          && this._readPassed(dayIdx, step.mi, qi));
+      }
+      if (step.kind === 'writing') return !!m && this._writingAllBlanksRight(m, step.mi, dayIdx);
+      if (step.kind === 'writingread') return !!m && this._writingAllRead(m, step.mi);
+      return false;   // 句子/翻译/错词等题型解锁判据不同，不在这里乱动
+    } catch (e) { return false; }
+  },
+  _selfHealGate(quiet) {
     try {
       if (this.isTeacher() || this.state.currentTab !== 'today') return;
       const steps = this._buildSteps(this.state.currentDay);
       const st = steps[this.state.stepIdx];
-      if (!st || st.kind !== 'speaking') return;
-      if (!this._speakingGateOpen(st.mi, st.qi, this.state.currentDay)) return;
+      if (!this._stepDefinitelyDone(st, this.state.currentDay)) return;
       const nb = document.getElementById('stage-next-btn');
-      if (nb && nb.disabled) { nb.disabled = false; nb.classList.add('nudge'); }
+      if (!nb || !nb.disabled) return;
+      nb.disabled = false;
+      nb.classList.add('nudge');
+      if (quiet) return;
+      const key = this.state.currentDay + ':' + this.state.stepIdx + ':'
+        + st.mi + ':' + st.qi + ':' + (st.kind || '');
+      this._gateHealed = this._gateHealed || {};
+      if (this._gateHealed[key]) return;    // 每一步只报一次，别刷屏
+      this._gateHealed[key] = 1;
+      this._issue('ui_gate_mismatch',
+        '已自愈：本题已达标但下一题按钮灰着（' + (st.kind || '题') + '）',
+        { stepKind: st.kind });
     } catch (e) {}
+  },
+  // 老调用点保留：渲染时静默补亮，不重复上报。
+  _selfHealSpeakingGate() { this._selfHealGate(true); },
+  // 每 2 秒巡一次：哪怕某次重绘又把按钮锁回去，下一轮也会自己补亮。
+  _gateWatchdogStart() {
+    if (this._gateWatchdog) return;
+    const self = this;
+    this._gateWatchdog = setInterval(function () {
+      try {
+        if (document.visibilityState !== 'visible') return;
+        self._selfHealGate(false);
+      } catch (e) {}
+    }, 2000);
   },
 
   submitWriting(mi, dayIdx) {

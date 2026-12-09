@@ -1,5 +1,5 @@
 /* eslint-disable */
-// verify-v253：口语跟读「没声音」根因修复（拼接长句静态直出）
+// verify-v255：口语跟读「没声音」根因修复（拼接长句静态直出）
 //
 // 家长 2026-12-07 原话：
 //   「怎么 Harvey 的异常反馈里头还会出现没声音呢？好多同学有时候反映没声音」
@@ -15,7 +15,7 @@
 //   ① 服务端新增 cf 静态表，prefer=cf 也能静态命中（音色不变、1.2 秒直出）
 //   ② 预生成脚本枚举拼接长句并产出 cf 清单
 //   ③ 前端预取文本与示范音一致（拼接长句），单句也不漏
-//   ④ 版本钉子 253 + 第 13 道门禁
+//   ④ 版本钉子 255 + 第 13 道门禁
 const fs = require('fs');
 const path = require('path');
 
@@ -34,19 +34,19 @@ function ok(cond, msg) {
 }
 function section(s) { console.log('\n' + s); }
 
-section('[1] 版本钉子 253');
+section('[1] 版本钉子 255');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '253' && swV === '253', 'index.html / sw.js 都是 v253', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v253'/.test(sw), 'SW 缓存名 v253');
+ok(meta === '255' && swV === '255', 'index.html / sw.js 都是 v255', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v255'/.test(sw), 'SW 缓存名 v255');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '253'),
-  '首页 11 处脚本/预加载 ?v=253', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '255'),
+  '首页 11 处脚本/预加载 ?v=255', refs.length + ' 处');
 ok(!/\?v=252\b/.test(html) && !/\?v=25[0-1]\b/.test(html), '没有旧版本脚本引用');
-ok(/门禁 13\/13/.test(deploy) && /node tools\/verify-v253\.js/.test(deploy),
-  'v253 已接入发版门禁 13/13');
-ok(/十三道发版门禁全部通过/.test(deploy), '部署脚本文案为十三道');
+ok(/门禁 13\/15/.test(deploy) && /node tools\/verify-v255\.js/.test(deploy),
+  'v255 已接入发版门禁 13/15');
+ok(/十五道发版门禁全部通过/.test(deploy), '部署脚本文案为十五道');
 
 section('[2] 服务端：prefer=cf 命中静态表');
 ok(/import TTS_STATIC_CF from '\.\/tts-manifest-cf\.js'/.test(worker),
@@ -82,6 +82,6 @@ ok(/kind === 'speaking' && cq && cq\.sentence/.test(app),
   '单句题干（重新听）也保留预取');
 
 console.log('\n' + (fail === 0
-  ? '✅ v253 门禁 ' + pass + ' 项全部通过'
-  : '❌ v253 门禁 ' + fail + '/' + (pass + fail) + ' 项失败'));
+  ? '✅ v255 门禁 ' + pass + ' 项全部通过'
+  : '❌ v255 门禁 ' + fail + '/' + (pass + fail) + ' 项失败'));
 process.exit(fail === 0 ? 0 : 1);

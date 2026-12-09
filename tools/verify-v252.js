@@ -34,16 +34,16 @@ function section(s) { console.log('\n' + s); }
 section('[1] 版本钉子 252');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '253' && swV === '253', 'index.html / sw.js 都是 v253', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v253'/.test(sw), 'SW 缓存名 v253');
+ok(meta === '255' && swV === '255', 'index.html / sw.js 都是 v255', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v255'/.test(sw), 'SW 缓存名 v255');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '253'),
-  '首页 11 处脚本/预加载 ?v=253', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '255'),
+  '首页 11 处脚本/预加载 ?v=255', refs.length + ' 处');
 ok(!/\?v=252\b/.test(html) && !/\?v=24[0-9]\b/.test(html), '没有旧版本脚本引用');
-ok(/门禁 12\/13/.test(deploy) && /node tools\/verify-v252\.js/.test(deploy),
-  'v252 已接入发版门禁 12/13');
-ok(/十三道发版门禁全部通过/.test(deploy), '部署脚本文案为十三道');
+ok(/门禁 12\/15/.test(deploy) && /node tools\/verify-v252\.js/.test(deploy),
+  'v252 已接入发版门禁 12/15');
+ok(/十五道发版门禁全部通过/.test(deploy), '部署脚本文案为十五道');
 
 section('[2] 自评通过 = 真通过（落账 + 点亮）');
 // 截取 _selfScore 函数体
@@ -58,17 +58,21 @@ ok(/_unlockNextIfCurrent\(mi, qi\)/.test(selfScore),
 ok(/if \(passed\) \{[\s\S]*_markReadPass/.test(selfScore),
   '落账只在 passed 分支，没通过不放行');
 
-section('[3] 渲染兜底：口语已通过仍锁住则补亮');
-ok(/_selfHealSpeakingGate\(\)/.test(app), '渲染后调用口语门禁自愈');
-const shStart = app.indexOf('  _selfHealSpeakingGate() {');
+section('[3] 渲染兜底：已通过仍锁住则补亮');
+ok(/this\._selfHealSpeakingGate\(\)/.test(app), '渲染后调用门禁自愈（v255 已泛化为全题型）');
+const shStart = app.indexOf('  _selfHealGate(quiet) {');
 const shEnd = app.indexOf('\n  },', shStart);
 const selfHeal = app.slice(shStart, shEnd);
-ok(shStart >= 0 && shEnd > shStart, '定位到 _selfHealSpeakingGate 函数体');
-ok(/st\.kind !== 'speaking'\) return/.test(selfHeal),
-  '★ 只管 speaking，不碰句子/阅读的恒开判据（v138 红线）');
-ok(/_speakingGateOpen\(st\.mi, st\.qi, this\.state\.currentDay\)/.test(selfHeal),
-  '只认状态门真开才补亮');
-ok(/nb\.disabled\) \{ nb\.disabled = false; nb\.classList\.add\('nudge'\)/.test(selfHeal),
+ok(shStart >= 0 && shEnd > shStart, '定位到 _selfHealGate 函数体（v252 入口已并入）');
+const sdStart = app.indexOf('  _stepDefinitelyDone(step, dayIdx) {');
+const sdEnd = app.indexOf('\n  },', sdStart);
+const stepDone = app.slice(sdStart, sdEnd);
+ok(/step\.kind === 'speaking'/.test(stepDone)
+  && /_speakingGateOpen\(step\.mi, step\.qi, dayIdx\)/.test(stepDone),
+  '★ 口语仍只认状态门真开才补亮');
+ok(/句子\/翻译\/错词等题型解锁判据不同，不在这里乱动/.test(stepDone),
+  '★ 只管有正向证据的题，不碰句子/阅读恒开判据（v138 红线）');
+ok(/nb\.disabled = false/.test(selfHeal) && /nb\.classList\.add\('nudge'\)/.test(selfHeal),
   '补亮时加 nudge 提示');
 ok(/_unlockNextIfCurrent\(mi, qi\)/.test(app) && /_stepBelongsTo\(mi, qi\)/.test(app),
   '点亮入口仍走 _stepBelongsTo，晚到回调不许带开下一题');
