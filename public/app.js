@@ -8449,7 +8449,42 @@ const App = {
       }
       html += '</div>';
     });
+    // v257：AI 平台用量表放班级管理页底部（管理类页面，不新增选项卡）。
+    html += this._aiUsageCard();
     return html;
+  },
+
+  // v257：AI 平台用量快照。数据来自 2026-12-10 阿里云费用中心 OpenAPI 实查，
+  // 以及 Cloudflare 每日 neurons 上限。静态快照，升级时由助手重新查询更新。
+  _aiUsageSnapshot: {
+    updated: '2026-12-10 11:08',
+    account: 'Amyma (1014784710486039)',
+    balance: 10.47,
+    monthCost: 5.20,
+    rows: [
+      { model: 'qwen3-tts-flash', use: '≈20,763 字符', cost: 1.66104, free: '1 万字符/90 天', freeNote: '本月无抵扣记录，按量计费' },
+      { model: 'qwen3-asr-flash', use: '≈16,098 秒 (4.47 小时)', cost: 3.54156, free: '36,000 秒/90 天', freeNote: '本月无抵扣记录，按量计费' },
+    ],
+  },
+
+  _aiUsageCard() {
+    const d = this._aiUsageSnapshot;
+    let h = '<div class="card mt-16">';
+    h += '<div class="card-title" style="font-size:16px">💰 AI 平台用量与费用</div>';
+    h += '<div class="text-sub fs-12 mt-8">数据更新：' + d.updated + ' · 账号：' + d.account + '</div>';
+    h += '<div class="stat-row mt-8 mb-16">';
+    h += '<div class="stat-box"><div class="num">¥' + d.balance.toFixed(2) + '</div><div class="label">账户可用余额</div></div>';
+    h += '<div class="stat-box"><div class="num">¥' + d.monthCost.toFixed(2) + '</div><div class="label">本月已花</div></div>';
+    h += '</div>';
+    h += '<table class="data-table"><thead><tr><th>AI 模型 / 用途</th><th>本月用量(流量)</th><th>花费</th><th>免费额度</th><th>剩余说明</th></tr></thead><tbody>';
+    d.rows.forEach(r => {
+      h += '<tr><td>' + r.model + '</td><td>' + r.use + '</td><td>¥' + r.cost.toFixed(2) + '</td><td>' + r.free + '</td><td class="fs-12">' + r.freeNote + '</td></tr>';
+    });
+    h += '<tr><td><b>合计</b></td><td>—</td><td><b>¥' + d.monthCost.toFixed(2) + '</b></td><td>—</td><td class="fs-12">余额 ¥' + d.balance.toFixed(2) + ' 可继续用</td></tr>';
+    h += '</tbody></table>';
+    h += '<div class="text-sub fs-12 mt-8">说明：阿里云按字符/秒计费(非流量字节)；免费额度剩余费用接口不提供，需到百炼控制台查看；Cloudflare 每天 10,000 neurons，北京时间 08:00 重置。</div>';
+    h += '</div>';
+    return h;
   },
 
   addClass() {
