@@ -3379,13 +3379,25 @@ const ISSUE_CN = {
   gate_stuck: '反复不过', sync_failed: '同步失败', manual: '老师判过',
   // v254：学生端自己发现「已达标却灰着」并补亮，仍报一笔留痕。
   ui_gate_mismatch: '按钮误锁已自愈',
+  // v256：学生卡住后自己点「跳过继续」放行，给老师一句安心的通知。
+  self_skip: '卡住后自己跳过继续了',
 };
 
 function alertTitle(r) {
+  // v256：自助跳过是"已解决"的好消息，不该再吓人地喊"卡住了"。
+  if (r.issue_type === 'self_skip') {
+    return '✅ ' + (r.student_name || '有学生') + ' 卡住后自己继续了';
+  }
   return '🚨 ' + (r.student_name || '有学生') + ' 卡住了';
 }
 
 function alertBody(r) {
+  // v256：自助跳过用专门的安心文案，别把"已放行"的内部说明塞给老师。
+  if (r.issue_type === 'self_skip') {
+    const who = r.student_name || '有学生';
+    const where = '第' + (Number(r.day_idx) + 1) + '天 第' + (Number(r.q_idx) + 1) + '题';
+    return who + ' 卡住了，自己点跳过继续了 · ' + where + '（不用你处理）';
+  }
   // v251：告警卡/通知栏只放一句短句，详细现场看截图或异常页。
   if (r.summary) return String(r.summary).slice(0, 80);
   const who = r.student_name || '有学生';

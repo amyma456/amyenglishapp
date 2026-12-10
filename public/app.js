@@ -709,6 +709,9 @@ const App = {
       this._issueLast = this._issueLast || {};
       if (now - (this._issueLast[key] || 0) < 60000) return;   // 坏设备别刷屏
       this._issueLast[key] = now;
+      // v256：系统判定真卡住 → 给学生一个「跳过这题继续」的自救出口。
+      // 只在上报异常的这一刻出现，平时不显示，绝不碰正常门禁。
+      try { this._showStuckRelief(type); } catch (e) {}
 
       const who = this._myWho();
       const dev = (typeof Api !== 'undefined' && Api && typeof Api.deviceInfo === 'function') ? Api.deviceInfo() : {};
@@ -757,6 +760,105 @@ const App = {
         }).catch(function () {});
       }
     } catch (e) {}
+  },
+
+  // ===== v256：学生自助脱困 ==============================================
+  // 家长 2026-12-10：卡住不必等老师判过 —— 学生自己点一下「跳过这题继续」
+  // 就能往下做，同时给老师发一条「XX 卡住了，自己点跳过继续了」的通知。
+  // 这条通道只在上面 _issue() 判定真卡住后才渲染出来，平时学生端看不到，
+  // 所以「没读不能下一题 / 学生端无跳过出口」这些老门禁都不受影响。
+  _stuckRelief: null,
+  _showStuckRelief(type) {
+    if (this.isTeacher() || this.state.currentTab !== 'today') return;
+    // self_skip 是"已经点了跳过"的回执，绝不能再把自己那只求救框弹回来。
+    if (type === 'self_skip') return;
+    if (typeof document === 'undefined') return;
+    const self = this;
+    this._hideStuckRelief();
+    const box = document.createElement('div');
+    box.id = 'amy-stuck-relief';
+    box.className = 'amy-stuck-relief';
+    const why = {
+      tts_no_sound: '没听见示范声音', mic_failed: '麦克风打不开',
+      transcribe_failed: '没听清你说的', read_stuck: '这道题老读不过',
+      gate_stuck: '这道题过不去', sync_failed: '同步出了点问题',
+    }[type] || '卡住了';
+    box.innerHTML = '<div class="asr-title">😣 遇到点麻烦：' + this._escHtml(why) + '</div>'
+      + '<div class="asr-sub">没关系，点一下就能继续往下做，老师也会收到消息</div>'
+      + '<div class="asr-actions">'
+      + '<button class="asr-go" id="amy-stuck-skip-btn">跳过这题，继续 →</button>'
+      + '<button class="asr-later" id="amy-stuck-later-btn">再试一下</button>'
+      + '</div>';
+    (document.body || document.documentElement).appendChild(box);
+    this._stuckRelief = box;
+    const go = box.querySelector('#amy-stuck-skip-btn');
+    if (go) go.onclick = function () { self.studentSelfSkip(type); };
+    const later = box.querySelector('#amy-stuck-later-btn');
+    if (later) later.onclick = function () { self._hideStuckRelief(); };
+    // 40 秒不点自动收起，别一直挡着屏幕
+    this._stuckReliefTimer = setTimeout(function () { self._hideStuckRelief(); }, 40000);
+  },
+  _hideStuckRelief() {
+    if (this._stuckReliefTimer) { clearTimeout(this._stuckReliefTimer); this._stuckReliefTimer = null; }
+    let box = this._stuckRelief;
+    if (!box && typeof document !== 'undefined') box = document.getElementById('amy-stuck-relief');
+    if (box && box.parentNode) { try { box.parentNode.removeChild(box); } catch (e) {} }
+    this._stuckRelief = null;
+  },
+  // 学生自助放行：把当前这一题按"通过"落账并推进到下一题，然后给老师发通知。
+  // 走和 _selfHealGate 相同的"正向落账"口径（_markReadPass + 状态门），
+  // 不放宽任何判据、不改 _stepGateOpen / nextStep 的红线。
+  studentSelfSkip(type) {
+    const self = this;
+    this._hideStuckRelief();
+    try {
+      const day = this.state.currentDay;
+      const steps = this._buildSteps(day);
+      const st = steps[this.state.stepIdx] || {};
+      const mi = st.mi, qi = st.qi;
+      const kind = st.kind || '';
+      // 落账：和正常通过一样记下"读过/做过"，进度水位只增不减。
+      if (mi !== undefined && mi !== null && qi !== undefined && qi !== null) {
+        try { this._markReadPass(day, mi, qi, 60); } catch (e) {}
+      }
+      let solved = false;
+      try { solved = !!this._questionSolved(mi, qi, day); } catch (e) {}
+      // 通知老师（含现场图沿用 _issue 链路）：一句话说清"谁 + 第几题 + 自己跳过了"。
+      try {
+        this._issue('self_skip',
+          '孩子卡住后自己点了跳过继续，已放行到下一题（' + (kind || '题') + '）',
+          { moduleIdx: mi, qIdx: qi, question: this._issueQuestionOf(st), stepKind: kind });
+      } catch (e) {}
+      // 点亮并翻到下一题（复用既有状态门口径，下一题由正常流程渲染）。
+      const nb = document.getElementById('stage-next-btn');
+      if (nb) { nb.disabled = false; nb.classList.add('nudge'); }
+      try { this.showToast('✅ 好了，继续下一题！老师那边也已收到消息'); } catch (e) {}
+      // _markReadPass 已让状态门认账（口语看 _spPassed、选择题看 _readPassed），
+      // 按钮也已点亮 —— 走正常 nextStep 即可，不改任何门禁判据。
+      setTimeout(function () {
+        try { self.nextStep(); } catch (e) {
+          // 万一状态门仍拦着，直接按位置推进，保证孩子一定能继续。
+          if (self.state.stepIdx < (self._buildSteps(self.state.currentDay) || []).length - 1) {
+            self.state.stepIdx++; self.renderContent();
+          }
+        }
+      }, 60);
+    } catch (e) {
+      // 出了任何意外也要让孩子往下走，绝不能因为通知失败把孩子卡死。
+      try {
+        if (this.state.stepIdx < (this._buildSteps(this.state.currentDay) || []).length - 1) {
+          this.state.stepIdx++; this.renderContent();
+        }
+      } catch (e2) {}
+    }
+  },
+  _issueQuestionOf(st) {
+    try {
+      const day = HOMEWORK_DATA[this.state.currentDay] || {};
+      const m = (day.modules || [])[st.mi];
+      const q = m && m.questions && m.questions[st.qi];
+      return (q && (q.question || q.sentence || q.audio_text)) || '';
+    } catch (e) { return ''; }
   },
 
   // v249：家长 2026-12-06 ——「别再画卡片了，把孩子卡住那一屏的真实图片
@@ -863,7 +965,7 @@ const App = {
       tts_no_sound: '示范音没出声', mic_failed: '麦克风打不开',
       transcribe_failed: '语音识别失败', read_stuck: '连续读不过',
       gate_stuck: '反复不过', sync_failed: '云端同步失败', manual: '老师判过',
-      ui_gate_mismatch: '按钮误锁已自愈',
+      ui_gate_mismatch: '按钮误锁已自愈', self_skip: '自己跳过继续了',
     }[type] || '出现异常';
     const detailCn = String(detail || '').replace(/\s+/g, ' ').slice(0, 100);
     const d = new Date();
@@ -6253,6 +6355,7 @@ const App = {
       transcribe_failed: '☁️ 识别失败', read_stuck: '🔁 反复读不过',
       gate_stuck: '🔁 反复不过', sync_failed: '📶 同步失败',
       manual: '✋ 老师判过', ui_gate_mismatch: '🩹 按钮误锁已自愈',
+      self_skip: '✅ 自己跳过继续了',
     };
     return m[t] || ('⚠️ ' + String(t || '未知'));
   },
@@ -6764,7 +6867,7 @@ const App = {
       tts_no_sound: '示范音没出声', mic_failed: '麦克风打不开',
       transcribe_failed: '语音识别失败', read_stuck: '连续读不过',
       gate_stuck: '反复不过', sync_failed: '云端同步失败', manual: '老师判过',
-      ui_gate_mismatch: '按钮误锁已自愈',
+      ui_gate_mismatch: '按钮误锁已自愈', self_skip: '自己跳过继续了（不用处理）',
     }[a.issue_type] || '';
     const day = Number(a.day_idx);
     const qi = Number(a.q_idx);
