@@ -6,7 +6,7 @@
 // 运营成本属管理类信息，且该页已是老师端最后一个管理页，改动面最小。
 //
 // 钉住：
-//   ① 版本钉子 258 + 第 17 道门禁；
+//   ① 版本钉子 259 + 第 17 道门禁；
 //   ② 老师端选项卡数量不变（13 个），不新增 tab；
 //   ③ renderClassMgmt 底部调用 _aiUsageCard()；
 //   ④ 用量数据含余额/本月花费 + 三条模型行(TTS/ASR/合计)，字段齐全；
@@ -34,18 +34,18 @@ function method(src, sig) {
   return e > s ? src.slice(s, e) : '';
 }
 
-section('[1] 版本钉子 258');
+section('[1] 版本钉子 259');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '258' && swV === '258', 'index.html / sw.js 都是 v258', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v258'/.test(sw), 'SW 缓存名 v258');
+ok(meta === '259' && swV === '259', 'index.html / sw.js 都是 v259', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v259'/.test(sw), 'SW 缓存名 v259');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '258'),
-  '首页 11 处脚本/预加载 ?v=258', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '259'),
+  '首页 11 处脚本/预加载 ?v=259', refs.length + ' 处');
 ok(/verify-v257\.js/.test(deploy) && /门禁 18\/18/.test(deploy),
-  'v258 已接入发版门禁 18/18');
-ok(/十八道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
+  'v259 已接入发版门禁 18/18');
+ok(/十九道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
 
 section('[2] 老师端选项卡数量不变（13 个，不新增）');
 const tabsBlock = (app.match(/if \(isTeacher\) \{[\s\S]*?tabs = \[([\s\S]*?)\];/) || [])[1] || '';
@@ -72,6 +72,6 @@ ok(/字符/.test(snap) && /秒/.test(snap), '用量含字符/秒(流量)口径')
 ok(/更新时间|updated:/.test(snap), '标注数据更新时间');
 
 console.log('\n' + (fail === 0
-  ? '✅ v258 门禁 ' + pass + ' 项全部通过'
-  : '❌ v258 门禁 ' + fail + '/' + (pass + fail) + ' 项失败'));
+  ? '✅ v259 门禁 ' + pass + ' 项全部通过'
+  : '❌ v259 门禁 ' + fail + '/' + (pass + fail) + ' 项失败'));
 process.exit(fail === 0 ? 0 : 1);

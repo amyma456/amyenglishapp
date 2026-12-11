@@ -166,7 +166,15 @@ if ! node tools/verify-v258.js; then
   echo "❌ v258 门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "✅ 十八道发版门禁全部通过，继续部署。"
+# v259：家长 2026-12-12 —— 老师手机端，顶部弹出的告警消息卡（绿色「已处理」
+#   反馈卡）浮在屏幕最顶端 z-index:3000，盖住 z-index:100 的整排选项卡，
+#   导致「每个选项卡都看不见」。把告警卡下移到导航栏下方，不再遮挡选项卡。
+echo "🔒 发版前门禁 19/19：告警卡不遮挡顶部选项卡…"
+if ! node tools/verify-v259.js; then
+  echo "❌ v259 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "✅ 十九道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"

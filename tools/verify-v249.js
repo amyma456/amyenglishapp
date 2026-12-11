@@ -29,16 +29,16 @@ const deploy = fs.readFileSync(P('tools/deploy-cf.sh'), 'utf8');
 console.log('[1] 版本钉子');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '258' && swV === '258', 'index.html / sw.js 都是 v251', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v258'/.test(sw), 'SW 缓存名 v251');
+ok(meta === '259' && swV === '259', 'index.html / sw.js 都是 v251', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v259'/.test(sw), 'SW 缓存名 v251');
 // 只数 .js 脚本（photo.jpeg?v=65 是独立的图片缓存键，与版本无关）
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '258'),
-  '首页 11 处脚本/预加载 ?v=258（含新增的截图库）', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '259'),
+  '首页 11 处脚本/预加载 ?v=259（含新增的截图库）', refs.length + ' 处');
 ok(/门禁 10\/17/.test(deploy) && /node tools\/verify-v249\.js/.test(deploy),
   'v249 已接入发版门禁 10/17');
-ok(/十八道发版门禁全部通过/.test(deploy), '部署脚本文案同步为十八道');
+ok(/十九道发版门禁全部通过/.test(deploy), '部署脚本文案同步为十八道');
 
 console.log('[2] 真实屏幕截图：本地库 / 引用 / 离线预缓存');
 const vendorPath = P('public/vendor/html2canvas.min.js');
@@ -48,7 +48,7 @@ if (fs.existsSync(vendorPath)) {
   ok(v.length > 100000 && /html2canvas/.test(v.slice(0, 200)), '库文件完整', v.length + ' 字节');
   ok(/Copyright/.test(v.slice(0, 400)), '带原许可证头');
 }
-ok(/<script defer src="vendor\/html2canvas\.min\.js\?v=258"><\/script>/.test(html),
+ok(/<script defer src="vendor\/html2canvas\.min\.js\?v=259"><\/script>/.test(html),
   '首页引用本地截图库');
 ok(/\.\/vendor\/html2canvas\.min\.js\?v=' \+ V/.test(sw), 'SW 预缓存截图库（离线也能截）');
 
