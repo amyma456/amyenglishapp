@@ -772,6 +772,15 @@ const App = {
     if (this.isTeacher() || this.state.currentTab !== 'today') return;
     // self_skip 是"已经点了跳过"的回执，绝不能再把自己那只求救框弹回来。
     if (type === 'self_skip') return;
+    // v258（家长 2026-12-11「打着打着就跳」）：识别失败 / 没声音 / 同步失败
+    // 都是**设备或网络**的问题，不是孩子不会做。这类情况绝不能弹「跳过这题」
+    // ——那会把没做的题直接跳过去，看起来就是"跳题"。只保留"再试一下"，
+    // 并把故障留给老师端提示（_issue 照常上报）。真正读不过/过不去的题仍可跳。
+    if (type === 'transcribe_failed' || type === 'tts_no_sound' || type === 'sync_failed') return;
+    // 防连跳冷却：同一屏 45 秒内只弹一次，避免识别抖动连着弹、连着点、连着跳。
+    const now = Date.now();
+    if (this._reliefLastAt && now - this._reliefLastAt < 45000) return;
+    this._reliefLastAt = now;
     if (typeof document === 'undefined') return;
     const self = this;
     this._hideStuckRelief();

@@ -5,7 +5,7 @@
 // 就能往下做，同时给老师发一条"XX 卡住了、自己点跳过继续了"的通知。
 //
 // 钉住：
-//   ① 版本钉子 257 + 第 16 道门禁；
+//   ① 版本钉子 258 + 第 16 道门禁；
 //   ② 求救框只在 _issue() 判定真卡住后出现，self_skip 自己不会再弹回来；
 //   ③ studentSelfSkip 落账（_markReadPass）后走正常 nextStep，不改门禁判据；
 //   ④ worker 有 self_skip 文案与专门的"不用你处理"通知正文。
@@ -34,18 +34,18 @@ function method(src, sig) {
   return e > s ? src.slice(s, e) : '';
 }
 
-section('[1] 版本钉子 257');
+section('[1] 版本钉子 258');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '257' && swV === '257', 'index.html / sw.js 都是 v257', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v257'/.test(sw), 'SW 缓存名 v257');
+ok(meta === '258' && swV === '258', 'index.html / sw.js 都是 v258', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v258'/.test(sw), 'SW 缓存名 v258');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '257'),
-  '首页 11 处脚本/预加载 ?v=257', refs.length + ' 处');
-ok(/verify-v256\.js/.test(deploy) && /门禁 17\/17/.test(deploy),
-  'v256 已接入发版门禁 17/17');
-ok(/十七道发版门禁全部通过/.test(deploy), '部署脚本文案为十七道');
+ok(refs.length === 11 && refs.every((v) => v === '258'),
+  '首页 11 处脚本/预加载 ?v=258', refs.length + ' 处');
+ok(/verify-v256\.js/.test(deploy) && /门禁 18\/18/.test(deploy),
+  'v256 已接入发版门禁 18/18');
+ok(/十八道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
 
 section('[2] 学生端：卡住才给求救框，平时无出口');
 const issue = method(app, '  _issue(type, detail, extra) {');

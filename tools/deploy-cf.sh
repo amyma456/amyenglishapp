@@ -158,7 +158,15 @@ if ! node tools/verify-v257.js; then
   echo "❌ v257 门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "✅ 十七道发版门禁全部通过，继续部署。"
+# v258：家长 2026-12-11 —— 修「打着打着就跳」。识别失败/没声音/同步失败
+#   都是设备或网络问题，不再弹「跳过这题」出口（弹了等于把没做的题算做过），
+#   并加同一屏 45 秒防连跳冷却。真正读不过/过不去的题仍保留跳过兜底。
+echo "🔒 发版前门禁 18/18：识别类故障不再弹跳过 + 防连跳冷却…"
+if ! node tools/verify-v258.js; then
+  echo "❌ v258 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "✅ 十八道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"
