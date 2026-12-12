@@ -1,0 +1,221 @@
+{
+  "day_cn": "周一",
+  "day_en": "Monday",
+  "theme_cn": "白鹤滩水电站 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 金沙江上的大白坝",
+  "spell_name": "今天学的词，敲一遍",
+  "speaking": [
+    {
+      "sentence": "What can you see at the big Baihetan dam on the Jinsha River?",
+      "sentence_cn": "在金沙江上的白鹤滩大坝，你能看到什么？",
+      "options": [
+        "I can see a huge concrete wall and clear green water.",
+        "I can see a big sandcastle on the beach.",
+        "I can see many tall trees in a forest.",
+        "I can see a train flying in the sky."
+      ],
+      "options_cn": [
+        "我能看到一堵巨大的混凝土墙和清澈的绿水。",
+        "我能看到沙滩上的大沙堡。",
+        "我能看到森林里许多高大的树。",
+        "我能看到一列火车在天上飞。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "Baihetan 按汉语拼音读「白鹤滩」，dam 里 a 读短音 /æ/，concrete 的 cre 读 /kriː/",
+      "explanation_cn": "问在大坝能看到什么，答句要说出大坝的样子。A 说了巨大的混凝土墙和清澈的水，正是水电站的景色；B 沙堡、C 森林、D 火车飞天都不对。",
+      "answer_cn_hint": "用 I can see… 说出大坝的墙和绿绿的水。"
+    },
+    {
+      "sentence": "How does a dam make clean power for our homes?",
+      "sentence_cn": "大坝是怎样为我们的家提供清洁电力的？",
+      "options": [
+        "Water falls down and turns a big turbine, which makes electricity.",
+        "The dam burns coal to make hot power.",
+        "The dam keeps the electricity in a box under the ground.",
+        "Workers carry electricity up the hill in baskets."
+      ],
+      "options_cn": [
+        "水落下来推动大水轮机，水轮机就发出电来。",
+        "大坝烧煤来产生热电力。",
+        "大坝把电藏在地下的一只盒子里。",
+        "工人们用篮子把电背上山。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "turbine 重音在 tur /ˈtɜː/，electricity 有五个音节 e-lec-tri-ci-ty，falls down 连读",
+      "explanation_cn": "问大坝如何发电，答句要说出「水推动轮机发电」的原理。A 说得准确；B 烧煤不是水电站；C、D 都不科学。",
+      "answer_cn_hint": "用 Water falls down and turns… 说出水推动轮机发电。"
+    },
+    {
+      "sentence": "Why is hydropower called clean energy?",
+      "sentence_cn": "为什么水电被称为清洁能源？",
+      "options": [
+        "Because it makes electricity without smoke or dirty gas.",
+        "Because the water in the dam is very clean to drink.",
+        "Because the power station is painted white.",
+        "Because only clean people work there."
+      ],
+      "options_cn": [
+        "因为它发电时不冒烟、不排出脏气体。",
+        "因为大坝里的水干净得能直接喝。",
+        "因为发电站被刷成了白色。",
+        "因为只有爱干净的人在那里工作。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "hydropower 由 hydro（水）+ power（电力）组成，energy 重音在 en /ˈenədʒi/，because 弱读成 /bɪˈkɒz/",
+      "explanation_cn": "Why 问原因，要用 Because 说清。A 说发电不冒烟不排脏气，正是「清洁」的意思；B 理解成水能喝、C 说颜色、D 说人，都跑偏了。",
+      "answer_cn_hint": "用 Because… without smoke 说出清洁的原因。"
+    },
+    {
+      "sentence": "A wire from the dam carries power to a faraway city. What should we do near a power line?",
+      "sentence_cn": "从大坝接出的电线把电送到很远的城市。在电线附近我们该怎么做？",
+      "options": [
+        "We must stay away from it and never touch it.",
+        "We should climb the tower to see the view.",
+        "We can fly a kite right under the wire.",
+        "We should hang our wet clothes on it."
+      ],
+      "options_cn": [
+        "我们必须远离电线，绝不碰它。",
+        "我们应该爬上铁塔看风景。",
+        "我们可以在电线正下方放风筝。",
+        "我们应该把湿衣服挂在电线上。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "wire 与 fire 押韵，faraway 重音在 far，stay away 连读成 /steɪ əˈweɪ/",
+      "explanation_cn": "问电线附近怎么做，要有安全意识。A 远离、不触摸是对的；B 爬塔、C 线下放风筝、D 挂湿衣服都非常危险。",
+      "answer_cn_hint": "用 We must stay away… and never… 说出远离电线的安全做法。"
+    },
+    {
+      "sentence": "When the big dam opens, how will it help people far away?",
+      "sentence_cn": "大坝建成发电后，会怎样帮助远方的人们？",
+      "options": [
+        "It will send clean electricity to millions of homes and factories.",
+        "It will make the river water taste sweet.",
+        "It will move the faraway city next to the dam.",
+        "It will turn every house into a power station."
+      ],
+      "options_cn": [
+        "它会把清洁的电力送到千千万万的家庭和工厂。",
+        "它会让河水尝起来变甜。",
+        "它会把远方的城市搬到大坝旁边。",
+        "它会把每座房子都变成发电站。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "millions 里 mi 读 /mɪ/，factories 重音在 fac，electricity 的 ci 读 /sɪ/",
+      "explanation_cn": "问大坝的帮助，答句要说真实好处。A 说了送清洁电力到千家万户和工厂，正是水电站的贡献；B、C、D 都不现实。",
+      "answer_cn_hint": "用 It will send… 说出把清洁电力送到远方的好处。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "dam",
+      "phonetic": "/dæm/",
+      "meaning": "大坝",
+      "emoji": "🏗️",
+      "example_en": "The big dam keeps the river water in a wide lake.",
+      "example_cn": "这座大坝把河拦成了一个宽阔的湖。",
+      "hint_cn": "拦住河水的高墙",
+      "syllables": ["dam"]
+    },
+    {
+      "word": "power",
+      "phonetic": "/ˈpaʊə/",
+      "meaning": "电力",
+      "emoji": "⚡",
+      "example_en": "The dam makes power for many homes.",
+      "example_cn": "大坝为许多家庭提供电力。",
+      "hint_cn": "让电灯亮起来、机器转起来的能量",
+      "syllables": ["pow", "er"]
+    },
+    {
+      "word": "river",
+      "phonetic": "/ˈrɪvə/",
+      "meaning": "河流",
+      "emoji": "🏞️",
+      "example_en": "A long river runs down from the high mountains.",
+      "example_cn": "一条长长的高原河流从高山上奔流而下。",
+      "hint_cn": "从山上流下来、弯弯曲曲的水道",
+      "syllables": ["riv", "er"]
+    },
+    {
+      "word": "turbine",
+      "phonetic": "/ˈtɜːbaɪn/",
+      "meaning": "水轮机",
+      "emoji": "🌀",
+      "example_en": "The falling water turns the big turbine round and round.",
+      "example_cn": "落下的水让大水轮机一圈圈地转。",
+      "hint_cn": "被水冲得飞快旋转、用来发电的大轮子",
+      "syllables": ["tur", "bine"]
+    },
+    {
+      "word": "wire",
+      "phonetic": "/ˈwaɪə/",
+      "meaning": "电线",
+      "emoji": "🔌",
+      "example_en": "A long wire carries power to the faraway city.",
+      "example_cn": "一根长长的电线把电送到远方的城市。",
+      "hint_cn": "把电从一处送到另一处的细线",
+      "syllables": ["wire"]
+    }
+  ],
+  "reading": {
+    "passage": "Baihetan is a huge hydropower station on the Jinsha River in Sichuan. It has the biggest dam in the world, as tall as a very high mountain. The dam stops the fast river water and makes a big, quiet lake. When water falls down through the dam, it turns a giant turbine and makes clean power. Long wires carry this power to millions of homes and factories far away. Now the green energy from Baihetan lights up cities and keeps the air clean.",
+    "passage_cn": "白鹤滩是四川金沙江上一座巨大的水电站。它有世界上最大的大坝，高得像一座山。大坝拦住湍急的江水，形成一个又大又平静的湖。当水从大坝里落下来时，会推动巨大的水轮机，发出清洁的电力。长长的电线把这些电送到远方千千万万的家庭和工厂。现在，来自白鹤滩的绿色能源点亮了城市，也让空气保持干净。",
+    "questions": [
+      {
+        "question": "Where is the Baihetan hydropower station?",
+        "qtype_cn": "细节定位",
+        "options": ["On the Jinsha River in Sichuan", "On the Yellow River in Shandong", "Near the sea in Guangdong", "In a desert in Xinjiang"],
+        "answer": 0,
+        "explanation_cn": "细节定位：第一句 on the Jinsha River in Sichuan 直接给出位置，选 A。B、C、D 都不是文中的地点。方法：地点题在第一句里找地名。",
+        "explanation_en": "The first sentence says the station is on the Jinsha River in Sichuan."
+      },
+      {
+        "question": "What turns the giant turbine to make power?",
+        "qtype_cn": "细节定位",
+        "options": ["Strong wind", "Falling water", "Hot fire", "Big machines driven by horses"],
+        "answer": 1,
+        "explanation_cn": "细节定位：第四句 water falls down… turns a giant turbine，是落下的水推动水轮机，选 B。A 风、C 火、D 马拉机器都不是水电站的做法。方法：看 makes power 前后的动作。",
+        "explanation_en": "Falling water turns the turbine, as the fourth sentence explains."
+      },
+      {
+        "question": "In 'keeps the air clean', what does 'clean' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["Very big", "Fresh and without smoke", "Wet and cold", "Far away"],
+        "answer": 1,
+        "explanation_cn": "词义猜测：水电不烧煤、不冒烟，所以空气「干净、清新」，clean 是「干净的」，选 B。A 大、C 湿冷、D 远都不是 clean 的意思。方法：联系上文的 green energy 猜词义。",
+        "explanation_en": "Clean air means fresh air without smoke, which fits green energy."
+      },
+      {
+        "question": "Which is the best title for this passage?",
+        "qtype_cn": "标题选择",
+        "options": ["A Trip to the Beach", "How to Feed a Fish", "Baihetan: A Giant Dam on the Jinsha River", "My Favourite Toy"],
+        "answer": 2,
+        "explanation_cn": "标题选择：全文都在讲白鹤滩大坝和它发的清洁电，标题要罩住全文，选 C。A、B、D 只沾边或不相关。方法：标题必须概括整篇文章。",
+        "explanation_en": "The whole passage is about the Baihetan dam, so option C is the best title."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "大坝：d___ [填完整单词]",
+      "answer": "dam",
+      "explanation_cn": "dam 大坝；a 读短音 /æ/，只有三个字母。"
+    },
+    {
+      "question": "电力：p____ [填完整单词]",
+      "answer": "power",
+      "explanation_cn": "pow + er；ow 在这里读 /aʊ/。"
+    },
+    {
+      "question": "河流：r_____ [填完整单词]",
+      "answer": "river",
+      "explanation_cn": "riv + er；两个 er 都是轻轻的 /ə/。"
+    },
+    {
+      "question": "电线：w___ [填完整单词]",
+      "answer": "wire",
+      "explanation_cn": "wire 电线；与 fire 押韵，结尾 e 不发音。"
+    }
+  ]
+}

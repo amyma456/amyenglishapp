@@ -68,11 +68,11 @@ console.log('== 1. 「数据来自后台」横幅只点名本班 ==');
   const App = built.App;
 
   App.state.role = 'teacher';
-  App.state.phone = '13259532991';
+  App.state.phone = '13261532991';
   App.state.classes = ['少儿英语A班'];
   App.state.className = '少儿英语A班';
   App.state.students = [
-    { id: 'a1', name: '陈皓正-Yunus', phone: '13259532909', class: '少儿英语A班' },
+    { id: 'a1', name: '陈皓正-Yunus', phone: '13261532909', class: '少儿英语A班' },
     { id: 'a2', name: '张子皓-Harvey', phone: '15109549632', class: '少儿英语A班' },
     { id: 'j1', name: '小舟-Zoe', phone: '13900139300', class: '' },
     { id: 'j2', name: '小舟-Zoe', phone: '13900139210', class: '' },

@@ -1,5 +1,5 @@
 /* eslint-disable */
-// verify-v259：修老师手机端「顶部绿色告警卡盖住整排选项卡」
+// verify-v261：修老师手机端「顶部绿色告警卡盖住整排选项卡」
 //
 // 家长 2026-12-12：老师端手机上，弹出的绿色消息卡（「已处理」反馈卡）挡住
 // 边条、每个选项卡的选项都看不见。根因：告警卡容器 .amy-alert-stack 用
@@ -9,7 +9,7 @@
 // 绿色那张是 _alertFeedback 生成的 .amy-alert-ok（绿字 #389E0D + 浅绿底）。
 //
 // 钉住：
-//   ① 版本钉子 259 + 第 19 道门禁；
+//   ① 版本钉子 261 + 第 19 道门禁；
 //   ② .amy-alert-stack 的 top 下移到导航栏下方（桌面 76px / 手机 72px）；
 //   ③ 仍保留 fixed + z-index:3000 + 居中 + 指针穿透（告警功能不被削弱）；
 //   ④ .amy-alert-ok 绿色反馈卡仍在（「已处理」反馈不变）；
@@ -31,18 +31,18 @@ function ok(cond, msg, extra) {
 }
 function section(s) { console.log('\n' + s); }
 
-section('[1] 版本钉子 259');
+section('[1] 版本钉子 261');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '259' && swV === '259', 'index.html / sw.js 都是 v259', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v259'/.test(sw), 'SW 缓存名 v259');
+ok(meta === '261' && swV === '261', 'index.html / sw.js 都是 v261', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v261'/.test(sw), 'SW 缓存名 v261');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '259'),
-  '首页 11 处脚本/预加载 ?v=259', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '261'),
+  '首页 11 处脚本/预加载 ?v=261', refs.length + ' 处');
 ok(/verify-v259\.js/.test(deploy) && /门禁 19\/19/.test(deploy),
-  'v259 已接入发版门禁 19/19');
-ok(/十九道发版门禁全部通过/.test(deploy), '部署脚本文案为十九道');
+  'v261 已接入发版门禁 19/19');
+ok(/二十一道发版门禁全部通过/.test(deploy), '部署脚本文案为十九道');
 
 section('[2] 告警卡下移到导航栏下方，不再遮挡选项卡');
 const stackCss = (html.match(/\.amy-alert-stack\{[^}]*\}/) || [])[0] || '';
@@ -67,6 +67,6 @@ ok(/stack\.innerHTML = ''/.test(app), '告警仍一次一张（v251 不拆）');
 ok(/_alertFeedback\(msg, shotUrl\)/.test(app), '_alertFeedback 入口仍在');
 
 console.log('\n' + (fail === 0
-  ? '✅ v259 门禁 ' + pass + ' 项全部通过'
-  : '❌ v259 门禁 ' + fail + '/' + (pass + fail) + ' 项失败'));
+  ? '✅ v261 门禁 ' + pass + ' 项全部通过'
+  : '❌ v261 门禁 ' + fail + '/' + (pass + fail) + ' 项失败'));
 process.exit(fail === 0 ? 0 : 1);

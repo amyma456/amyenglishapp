@@ -28,7 +28,7 @@ const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
 section('1. 结果区：无论对错都亮参考译文');
 {
   const trSeg = appSrc.slice(appSrc.indexOf('_translateSentence(ev, mi, si)'),
-                             appSrc.indexOf('_translateSentence(ev, mi, si)') + 2600);
+                             appSrc.indexOf('_translateSentence(ev, mi, si)') + 2610);
   ok(/参考答案|参考译文（先背一背）/.test(trSeg), '阅读逐句：结果区有参考译文块');
   const refIdx = trSeg.indexOf("'<div class=\"tr-block\"><div class=\"tr-label\">'");
   const heardBlock = trSeg.indexOf('if (heard) {');

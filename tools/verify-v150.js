@@ -73,7 +73,7 @@ console.log('== 1. 刷新后回到原来那一屏 ==');
   const App = built.App;
 
   App.state.role = 'teacher';
-  App.state.phone = '13259532991';
+  App.state.phone = '13261532991';
   App._saveTab('checkin');
   ok(App._restoreTab() === 'checkin', '老师存了「打卡监控」，刷新后还原成打卡监控');
   App._saveTab('students');
@@ -91,7 +91,7 @@ console.log('== 1. 刷新后回到原来那一屏 ==');
   const showAppBody = appSrc.slice(_sa, appSrc.indexOf('  // ===== TTS / Voice =====', _sa));
   ok(/_restoreTab\(\)/.test(showAppBody), 'showApp 用 _restoreTab 决定进哪一屏（不再写死 weekly）');
   ok(!/currentTab = this\.isTeacher\(\) \? 'weekly'/.test(appSrc), '写死回首页的旧代码已移除');
-  const swBody = appSrc.slice(appSrc.indexOf('  async switchTab(tab) {'), appSrc.indexOf('  async switchTab(tab) {') + 2600);
+  const swBody = appSrc.slice(appSrc.indexOf('  async switchTab(tab) {'), appSrc.indexOf('  async switchTab(tab) {') + 2610);
   ok(/_saveTab\(tab\)/.test(swBody), '每次切页都记下当前 tab');
   ok(/restore[\s\S]{0,80}_pullCloudCheckins|_pullCloudCheckins[\s\S]{0,600}renderContent/.test(showAppBody),
      '恢复到数据页后会补拉云端再重画（刷新后看到的是新数据）');
@@ -100,7 +100,7 @@ console.log('== 1. 刷新后回到原来那一屏 ==');
   console.log('\n== 2. 只显示本班学生 ==');
   App.state.classes = ['少儿英语A班'];
   App.state.students = [
-    { id: 'a1', name: '陈皓正-Yunus', phone: '13259532909', class: '少儿英语A班' },
+    { id: 'a1', name: '陈皓正-Yunus', phone: '13261532909', class: '少儿英语A班' },
     { id: 'a2', name: '张子皓-Harvey', phone: '15109549632', class: '少儿英语A班' },
     { id: 'j1', name: '小舟-Zoe', phone: '13900139300', class: '' },
     { id: 'j2', name: '小舟-Zoe', phone: '13900139210', class: '' },
@@ -162,7 +162,7 @@ console.log('\n== 3. 删掉的学生不会再回来 ==');
 
   // ③ down()：本机名单里还留着 47 个测试号，云端合并后必须被删掉
   const local = [
-    { id: 'a1', name: '陈皓正-Yunus', phone: '13259532909', class: '少儿英语A班' },
+    { id: 'a1', name: '陈皓正-Yunus', phone: '13261532909', class: '少儿英语A班' },
     { id: 'j1', name: '小舟-Zoe', phone: '13900139300', class: '' },
     { id: 'j2', name: '测试-Test', phone: '13800138000', class: '少儿英语A班' },
     { id: 'j3', name: '田墨翰-Matt', phone: '11840843943', class: '' },
@@ -170,7 +170,7 @@ console.log('\n== 3. 删掉的学生不会再回来 ==');
   const classes = ['少儿英语A班'];
   // 把 Cloud.loadAll 换成返回我们造的"云端 blob"
   const fakeCloud = {
-    students: [{ id: 'a1', name: '陈皓正-Yunus', phone: '13259532909', class: '少儿英语A班' }],
+    students: [{ id: 'a1', name: '陈皓正-Yunus', phone: '13261532909', class: '少儿英语A班' }],
     classes: ['少儿英语A班'],
     deletedPhones: ['13900139300', '13800138000', '11840843943'],
     revivedPhones: [],
@@ -190,7 +190,7 @@ console.log('\n== 3. 删掉的学生不会再回来 ==');
     } catch (e) {
       ok(false, '云端下行成功', e.message);
     }
-    ok(local.length === 1 && local[0].phone === '13259532909',
+    ok(local.length === 1 && local[0].phone === '13261532909',
        '本机那 3 个测试号被删掉，只剩本班学生', local.map(s => s.name).join(','));
     ok(classes.length === 1, '班级列表不受影响');
 

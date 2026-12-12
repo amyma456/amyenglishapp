@@ -230,7 +230,7 @@ const tick = (ms) => new Promise(r => setTimeout(r, ms || 40));
 const asTeacher = async (dev) => {
   await dev.ready;
   dev.App.state.role = 'teacher';
-  dev.App.state.phone = '13259532991';
+  dev.App.state.phone = '13261532991';
   dev.App.state.name = 'AMy';
   dev.App.state.currentTab = 'students';
   return dev;

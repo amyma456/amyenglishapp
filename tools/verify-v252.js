@@ -34,16 +34,16 @@ function section(s) { console.log('\n' + s); }
 section('[1] 版本钉子 252');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '259' && swV === '259', 'index.html / sw.js 都是 v259', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v259'/.test(sw), 'SW 缓存名 v259');
+ok(meta === '261' && swV === '261', 'index.html / sw.js 都是 v261', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v261'/.test(sw), 'SW 缓存名 v261');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '259'),
-  '首页 11 处脚本/预加载 ?v=259', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '261'),
+  '首页 11 处脚本/预加载 ?v=261', refs.length + ' 处');
 ok(!/\?v=252\b/.test(html) && !/\?v=24[0-9]\b/.test(html), '没有旧版本脚本引用');
 ok(/门禁 12\/17/.test(deploy) && /node tools\/verify-v252\.js/.test(deploy),
   'v252 已接入发版门禁 12/17');
-ok(/十九道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
+ok(/二十一道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
 
 section('[2] 自评通过 = 真通过（落账 + 点亮）');
 // 截取 _selfScore 函数体
@@ -70,8 +70,9 @@ const stepDone = app.slice(sdStart, sdEnd);
 ok(/step\.kind === 'speaking'/.test(stepDone)
   && /_speakingGateOpen\(step\.mi, step\.qi, dayIdx\)/.test(stepDone),
   '★ 口语仍只认状态门真开才补亮');
-ok(/句子\/翻译\/错词等题型解锁判据不同，不在这里乱动/.test(stepDone),
-  '★ 只管有正向证据的题，不碰句子/阅读恒开判据（v138 红线）');
+ok(/其余题型（错词等）解锁判据不同，不在这里乱动/.test(stepDone)
+  && /return false/.test(stepDone),
+  '★ 只管有正向证据的题，不碰错词恒开判据（v138 红线；v261 逐句题改为凭 _gatePassHas 正向标记）');
 ok(/nb\.disabled = false/.test(selfHeal) && /nb\.classList\.add\('nudge'\)/.test(selfHeal),
   '补亮时加 nudge 提示');
 ok(/_unlockNextIfCurrent\(mi, qi\)/.test(app) && /_stepBelongsTo\(mi, qi\)/.test(app),

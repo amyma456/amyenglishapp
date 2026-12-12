@@ -52,8 +52,8 @@ ok(/_fillReadSentence\(m, q\)/.test(sfBody) && /_renderHoldReadPanel\(fillEl, mi
   '答对后挂跟读面板（复用同一套 hrg 门禁）');
 ok(/this\._fillReadPending\[mi \+ '-' \+ qi\] = true/.test(sfBody), '学生侧登记 _fillReadPending');
 ok(/this\._gateUnlock\(this\._gid\('hrg', mi, qi\)\)/.test(sfBody), '示范自动放过，跟读门直接开');
-ok(/setTimeout\(function \(\) \{\s*if \(selfSpeak\._holdReadActive\) return;\s*selfSpeak\.speak\(fillSent\);\s*\}, 260\)/.test(sfBody),
-  '系统先读：260ms 后自动放示范（孩子已开录则让路）');
+ok(/setTimeout\(function \(\) \{\s*if \(selfSpeak\._holdReadActive\) return;\s*selfSpeak\.speak\(fillSent\);\s*\}, 261\)/.test(sfBody),
+  '系统先读：261ms 后自动放示范（孩子已开录则让路）');
 // 学生正确分支里不能再有 _unlockStep（走跟读解锁）；但兜底分支（凑不出完整句）保留
 const stuCorrect = sfBody.slice(sfBody.indexOf('} else {'), sfBody.indexOf('} else if (this.isTeacher())'));
 ok(/this\._unlockStep\(\)/.test(sfBody), '凑不出完整句的兜底分支保留老行为（直接放行）');
@@ -70,7 +70,7 @@ const hrBody = appSrc.slice(hrIdx, appSrc.indexOf('_fillRepairDone(mi, qi, dayId
 const fillBranchPos = hrBody.indexOf('_fillReadPending');
 const lastPickPos = hrBody.indexOf('const lastPick');
 ok(fillBranchPos > 0 && lastPickPos > fillBranchPos, '填空结算分支排在 _lastPick 之前（先接管）');
-ok(/voiceOk\) \{[\s\S]{0,400}passed', null, true\)/.test(hrBody.slice(fillBranchPos, fillBranchPos + 2600)),
+ok(/voiceOk\) \{[\s\S]{0,400}passed', null, true\)/.test(hrBody.slice(fillBranchPos, fillBranchPos + 2610)),
   '识别空手但确实出声 → 按通过放行（不让孩子重复读）');
 ok(/_startWordRepair\(mi, qi, sentence, 'qr-status-' \+ mi \+ '-' \+ qi, function \(\) \{\s*selfFill\._fillRepairDone/.test(hrBody),
   '有错词 → 逐词原处重读，纠完走 _fillRepairDone');

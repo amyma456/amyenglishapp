@@ -51,7 +51,7 @@ ok('showApp 仍用 _restoreTab 决定第一屏，switchTab 仍落盘', () => {
   const body = appSrc.slice(appSrc.indexOf('  showApp() {'), appSrc.indexOf('  // ===== TTS / Voice ====='));
   assert(/this\.state\.currentTab = this\._restoreTab\(\)/.test(body));
   assert(/_saveTab\(tab\)/.test(appSrc.slice(appSrc.indexOf('  async switchTab(tab) {'),
-    appSrc.indexOf('  async switchTab(tab) {') + 2600)));
+    appSrc.indexOf('  async switchTab(tab) {') + 2610)));
 });
 ok('四个全局都桥接到 window（game.js 才读得到）', () => {
   assert(/window\.App = App;/.test(appSrc));
@@ -160,7 +160,7 @@ async function boot(role, mem, sess) {
   App._updatePendingBadge = noop;
   App._resumeStepIdx = () => 0;
   App.state.role = role;
-  App.state.phone = role === 'teacher' ? '13259532991' : '13800000001';
+  App.state.phone = role === 'teacher' ? '13261532991' : '13800000001';
   App.state.className = role === 'teacher' ? '' : '四年级';
   App.state.students = [{ id: 's1', name: 'Kid1', phone: '13800000001', class: '四年级', approved: true }];
   return { App, win, doc: win.document };

@@ -11253,6 +11253,31 @@ const App = {
     return r.total ? '出入太大，照着原文再说一遍' : '这次没录到声音，再说一次';
   },
 
+  // v261：逐句跟读/翻译（sentence/translate/cqtrans/passage）的"通过"持久标记。
+  // 病根（家长 2026-12-12 报 Harvey 又卡住）：这些题型满分后只有 _gateStep
+  // 当场点亮按钮，没有可离开 DOM 的判据；后续任何一次重绘把按钮锁灰，
+  // 看门狗 _stepDefinitelyDone 又明确 return false，就再也救不回来 —— 系统
+  // 明明检测到了满分、也说"全部没问题"，下一题标志却出不来，孩子卡死。
+  // 现在 _gateStep 通过时记一笔（内存 + localStorage，只增不减），看门狗照
+  // 正向证据补亮。没做过的题不会有标记，绝不虚标（v138 红线不变）。
+  _GATE_PASS_KEY: 'amyGatePassV1',
+  _gatePassAll() {
+    try { return JSON.parse(localStorage.getItem(this._GATE_PASS_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  },
+  _gatePassSet(day, stepIdx) {
+    try {
+      const all = this._gatePassAll();
+      all[day + ':' + stepIdx] = 1;
+      const keys = Object.keys(all);
+      if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(function (k) { delete all[k]; });
+      localStorage.setItem(this._GATE_PASS_KEY, JSON.stringify(all));
+    } catch (e) {}
+  },
+  _gatePassHas(day, stepIdx) {
+    return !!this._gatePassAll()[day + ':' + stepIdx];
+  },
+
   _gateStep(score, hasSpeech) {
     const next = document.getElementById('stage-next-btn');
     let passed = !!hasSpeech && score >= this.PASS_SCORE;
@@ -11274,6 +11299,9 @@ const App = {
     } else {
       delete this._gateFail[key];
     }
+    // v261：满分/达标通过时记下持久标记，让看门狗在按钮被后续重绘锁灰后
+    // 仍能凭正向证据补亮「下一题」标志。未达标绝不写，绝不虚标。
+    if (passed) this._gatePassSet(this.state.currentDay, this.state.stepIdx);
     if (next) {
       next.disabled = !passed;
       next.classList.toggle('nudge', passed);
@@ -14229,7 +14257,16 @@ const App = {
       }
       if (step.kind === 'writing') return !!m && this._writingAllBlanksRight(m, step.mi, dayIdx);
       if (step.kind === 'writingread') return !!m && this._writingAllRead(m, step.mi);
-      return false;   // 句子/翻译/错词等题型解锁判据不同，不在这里乱动
+      // v261：逐句跟读 / 逐句翻译 / 完形翻译这几类题型，满分达标时由 _gateStep
+      // 记下 _gatePass 持久标记（离开 DOM 的正向证据）。以前这里一律 false，
+      // 孩子读满分、系统也说没问题，但按钮被重绘锁灰后看门狗救不了 → 卡死
+      // （家长 2026-12-12 报 Harvey 又卡住）。现在凭标记补亮，只在确实通过
+      // 过才认，没做过的题绝不会被点亮。
+      if (step.kind === 'sentence' || step.kind === 'translate'
+          || step.kind === 'cqtrans' || step.kind === 'passage') {
+        return this._gatePassHas(dayIdx, this.state.stepIdx);
+      }
+      return false;   // 其余题型（错词等）解锁判据不同，不在这里乱动
     } catch (e) { return false; }
   },
   _selfHealGate(quiet) {

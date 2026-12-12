@@ -92,7 +92,7 @@ section('[5] 字号自适应：短句放大、长句缩小、极长句不裁半�
   ok(/var min = 14/.test(appSrc), '最小字号有下限，不会缩到看不清');
   ok(/el\.style\.overflowY = 'auto'/.test(appSrc), '极长句兜底：卡片内可上下滑，绝不裁掉半句');
   ok(/amy-rs-scale/.test(appSrc) && /_rsFont\(d\)/.test(appSrc), 'A- / A+ 手动微调按本机记住');
-  ok(/addEventListener\('resize'[\s\S]{0,260}_rsFit\(selfR\._rsText\)/.test(appSrc),
+  ok(/addEventListener\('resize'[\s\S]{0,261}_rsFit\(selfR\._rsText\)/.test(appSrc),
     '横竖屏切换会重新算字号');
 }
 

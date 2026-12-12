@@ -1,5 +1,5 @@
 /* eslint-disable */
-// verify-v259：修「打着打着就跳」—— 设备/网络类故障不再弹「跳过这题」出口
+// verify-v261：修「打着打着就跳」—— 设备/网络类故障不再弹「跳过这题」出口
 //
 // 家长 2026-12-11：最近很多学生反映打着打着就跳，Yunus 今天跳了好多次。
 // 线上异常数据印证：transcribe_failed 83 次、ui_gate_mismatch 67 次、
@@ -8,7 +8,7 @@
 // 这类故障是设备/网络问题，不是孩子不会做；弹跳过会把没做的题算成做过。
 //
 // 钉住：
-//   ① 版本钉子 259 + 第 18 道门禁；
+//   ① 版本钉子 261 + 第 18 道门禁；
 //   ② _showStuckRelief 对 transcribe_failed / tts_no_sound / sync_failed 直接 return；
 //   ③ 防连跳冷却：同一屏 45 秒内只弹一次；
 //   ④ 真正读不过/过不去的题（read_stuck/gate_stuck/mic_failed）仍有跳过出口；
@@ -36,17 +36,17 @@ function method(src, sig) {
   return e > s ? src.slice(s, e) : '';
 }
 
-section('[1] 版本钉子 259');
+section('[1] 版本钉子 261');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '259' && swV === '259', 'index.html / sw.js 都是 v259', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v259'/.test(sw), 'SW 缓存名 v259');
+ok(meta === '261' && swV === '261', 'index.html / sw.js 都是 v261', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v261'/.test(sw), 'SW 缓存名 v261');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '259'),
-  '首页 11 处脚本/预加载 ?v=259', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '261'),
+  '首页 11 处脚本/预加载 ?v=261', refs.length + ' 处');
 ok(/verify-v258\.js/.test(deploy) && /门禁 18\/18/.test(deploy),
-  'v259 已接入发版门禁 18/18');
+  'v261 已接入发版门禁 18/18');
 
 section('[2] 设备/网络类故障不再弹「跳过这题」');
 const show = method(app, '  _showStuckRelief(type) {');
@@ -74,6 +74,6 @@ ok(/_issue\('self_skip'/.test(skip), '自助跳过仍上报 self_skip 通知老�
 ok((app.match(/self_skip:/g) || []).length >= 3, '前端 self_skip 标签仍齐全');
 
 console.log('\n' + (fail === 0
-  ? '✅ v259 门禁 ' + pass + ' 项全部通过'
-  : '❌ v259 门禁 ' + fail + '/' + (pass + fail) + ' 项失败'));
+  ? '✅ v261 门禁 ' + pass + ' 项全部通过'
+  : '❌ v261 门禁 ' + fail + '/' + (pass + fail) + ' 项失败'));
 process.exit(fail === 0 ? 0 : 1);

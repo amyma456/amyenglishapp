@@ -194,11 +194,11 @@ try {
 
 const SID = 'stu-yusuf';
 App.state.role = 'student';
-App.state.phone = '13259532902';
+App.state.phone = '13261532902';
 App.state.userName = '陈皓铭-Yusuf';
 App.state.className = '少儿英语A班';
 App.state.students = [
-  { id: SID, phone: '13259532902', name: '陈皓铭-Yusuf', class: '少儿英语A班' },
+  { id: SID, phone: '13261532902', name: '陈皓铭-Yusuf', class: '少儿英语A班' },
   { id: 'stu2', phone: '13900000002', name: '田墨翰-Matt', class: '少儿英语A班' },
 ];
 App.state.checkins = {};

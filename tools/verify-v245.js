@@ -45,10 +45,10 @@ ok(/week_idx=' \+ encodeURIComponent\(q\.week_idx\)/.test(apiSrc), 'Api.listIssu
 section('4. 静态：版本一致');
 const meta = (html.match(/app-version" content="(\d+)"/) || [])[1];
 const sv = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '259' && sv === '259', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
+ok(meta === '261' && sv === '261', 'html / sw 都是 v246', 'html=' + meta + ' sw=' + sv);
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || []).map(s => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length > 0 && refs.every(v => v === '259'), '所有脚本 ?v=259', refs.length + ' 处');
-ok(/amy-english-v259/.test(sw), 'SW 缓存名已更新');
+ok(refs.length > 0 && refs.every(v => v === '261'), '所有脚本 ?v=261', refs.length + ' 处');
+ok(/amy-english-v261/.test(sw), 'SW 缓存名已更新');
 
 // ---------- 行为级：真的渲染出来看顺序 ----------
 section('5. 行为级：本周概览内容');
@@ -105,14 +105,14 @@ try {
 } catch (e) { console.log('app.js 装载失败：' + e.message); process.exit(1); }
 
 App.state.role = 'teacher';
-App.state.phone = '13259532991';
+App.state.phone = '13261532991';
 App.state.className = '少儿英语A班';
 App.state.students = [
   { id: 's1', phone: '13900002222', name: '田墨翰-Matt', class: '少儿英语A班' },
   { id: 's2', phone: '13900003333', name: '薛懿格-Gina', class: '少儿英语A班' },
   { id: 's3', phone: '13900004444', name: '黄耀-York', class: '少儿英语A班' },
   { id: 's4', phone: '13900005555', name: '张子皓-Harvey', class: '少儿英语A班' },
-  { id: 's5', phone: '13259532909', name: '陈皓正-Yunus', class: '少儿英语A班' },
+  { id: 's5', phone: '13261532909', name: '陈皓正-Yunus', class: '少儿英语A班' },
 ];
 
 App.renderIssues().then(htmlOut => {

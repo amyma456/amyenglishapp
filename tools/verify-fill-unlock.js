@@ -293,7 +293,7 @@ console.log('\n=== 7. 老师端预览也走同一套门槛（v138 起）+ 有跳
 {
   App.state.role = 'teacher';
   App.state.currentDay = DAY;
-  App.state.phone = '13259532991';
+  App.state.phone = '13261532991';
   App.state.currentTab = 'preview';
   App.state.stepIdx = stepOf(GMI, FQI);
   App._lockNextOnRender = false;

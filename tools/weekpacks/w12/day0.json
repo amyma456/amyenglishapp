@@ -1,221 +1,258 @@
 {
   "day_cn": "周一",
   "day_en": "Monday",
-  "theme_cn": "白鹤滩水电站 · 高频词汇 + 阅读理解 + 键盘拼写",
-  "reading_name": "阅读理解 · 金沙江上的大白坝",
-  "spell_name": "今天学的词，敲一遍",
-  "speaking": [
-    {
-      "sentence": "What can you see at the big Baihetan dam on the Jinsha River?",
-      "sentence_cn": "在金沙江上的白鹤滩大坝，你能看到什么？",
-      "options": [
-        "I can see a huge concrete wall and clear green water.",
-        "I can see a big sandcastle on the beach.",
-        "I can see many tall trees in a forest.",
-        "I can see a train flying in the sky."
-      ],
-      "options_cn": [
-        "我能看到一堵巨大的混凝土墙和清澈的绿水。",
-        "我能看到沙滩上的大沙堡。",
-        "我能看到森林里许多高大的树。",
-        "我能看到一列火车在天上飞。"
-      ],
-      "answer": 0,
-      "pronunciation_tips": "Baihetan 按汉语拼音读「白鹤滩」，dam 里 a 读短音 /æ/，concrete 的 cre 读 /kriː/",
-      "explanation_cn": "问在大坝能看到什么，答句要说出大坝的样子。A 说了巨大的混凝土墙和清澈的水，正是水电站的景色；B 沙堡、C 森林、D 火车飞天都不对。",
-      "answer_cn_hint": "用 I can see… 说出大坝的墙和绿绿的水。"
-    },
-    {
-      "sentence": "How does a dam make clean power for our homes?",
-      "sentence_cn": "大坝是怎样为我们的家提供清洁电力的？",
-      "options": [
-        "Water falls down and turns a big turbine, which makes electricity.",
-        "The dam burns coal to make hot power.",
-        "The dam keeps the electricity in a box under the ground.",
-        "Workers carry electricity up the hill in baskets."
-      ],
-      "options_cn": [
-        "水落下来推动大水轮机，水轮机就发出电来。",
-        "大坝烧煤来产生热电力。",
-        "大坝把电藏在地下的一只盒子里。",
-        "工人们用篮子把电背上山。"
-      ],
-      "answer": 0,
-      "pronunciation_tips": "turbine 重音在 tur /ˈtɜː/，electricity 有五个音节 e-lec-tri-ci-ty，falls down 连读",
-      "explanation_cn": "问大坝如何发电，答句要说出「水推动轮机发电」的原理。A 说得准确；B 烧煤不是水电站；C、D 都不科学。",
-      "answer_cn_hint": "用 Water falls down and turns… 说出水推动轮机发电。"
-    },
-    {
-      "sentence": "Why is hydropower called clean energy?",
-      "sentence_cn": "为什么水电被称为清洁能源？",
-      "options": [
-        "Because it makes electricity without smoke or dirty gas.",
-        "Because the water in the dam is very clean to drink.",
-        "Because the power station is painted white.",
-        "Because only clean people work there."
-      ],
-      "options_cn": [
-        "因为它发电时不冒烟、不排出脏气体。",
-        "因为大坝里的水干净得能直接喝。",
-        "因为发电站被刷成了白色。",
-        "因为只有爱干净的人在那里工作。"
-      ],
-      "answer": 0,
-      "pronunciation_tips": "hydropower 由 hydro（水）+ power（电力）组成，energy 重音在 en /ˈenədʒi/，because 弱读成 /bɪˈkɒz/",
-      "explanation_cn": "Why 问原因，要用 Because 说清。A 说发电不冒烟不排脏气，正是「清洁」的意思；B 理解成水能喝、C 说颜色、D 说人，都跑偏了。",
-      "answer_cn_hint": "用 Because… without smoke 说出清洁的原因。"
-    },
-    {
-      "sentence": "A wire from the dam carries power to a faraway city. What should we do near a power line?",
-      "sentence_cn": "从大坝接出的电线把电送到很远的城市。在电线附近我们该怎么做？",
-      "options": [
-        "We must stay away from it and never touch it.",
-        "We should climb the tower to see the view.",
-        "We can fly a kite right under the wire.",
-        "We should hang our wet clothes on it."
-      ],
-      "options_cn": [
-        "我们必须远离电线，绝不碰它。",
-        "我们应该爬上铁塔看风景。",
-        "我们可以在电线正下方放风筝。",
-        "我们应该把湿衣服挂在电线上。"
-      ],
-      "answer": 0,
-      "pronunciation_tips": "wire 与 fire 押韵，faraway 重音在 far，stay away 连读成 /steɪ əˈweɪ/",
-      "explanation_cn": "问电线附近怎么做，要有安全意识。A 远离、不触摸是对的；B 爬塔、C 线下放风筝、D 挂湿衣服都非常危险。",
-      "answer_cn_hint": "用 We must stay away… and never… 说出远离电线的安全做法。"
-    },
-    {
-      "sentence": "When the big dam opens, how will it help people far away?",
-      "sentence_cn": "大坝建成发电后，会怎样帮助远方的人们？",
-      "options": [
-        "It will send clean electricity to millions of homes and factories.",
-        "It will make the river water taste sweet.",
-        "It will move the faraway city next to the dam.",
-        "It will turn every house into a power station."
-      ],
-      "options_cn": [
-        "它会把清洁的电力送到千千万万的家庭和工厂。",
-        "它会让河水尝起来变甜。",
-        "它会把远方的城市搬到大坝旁边。",
-        "它会把每座房子都变成发电站。"
-      ],
-      "answer": 0,
-      "pronunciation_tips": "millions 里 mi 读 /mɪ/，factories 重音在 fac，electricity 的 ci 读 /sɪ/",
-      "explanation_cn": "问大坝的帮助，答句要说真实好处。A 说了送清洁电力到千家万户和工厂，正是水电站的贡献；B、C、D 都不现实。",
-      "answer_cn_hint": "用 It will send… 说出把清洁电力送到远方的好处。"
-    }
-  ],
+  "theme_cn": "衣物词汇 + 丑小鸭（上）阅读 + 看图写话起步",
+  "reading_name": "阅读理解 · 丑小鸭（上）",
+  "spell_name": "衣物词，敲一遍",
   "vocab": [
     {
-      "word": "dam",
-      "phonetic": "/dæm/",
-      "meaning": "大坝",
-      "emoji": "🏗️",
-      "example_en": "The big dam keeps the river water in a wide lake.",
-      "example_cn": "这座大坝把河拦成了一个宽阔的湖。",
-      "hint_cn": "拦住河水的高墙",
-      "syllables": ["dam"]
+      "word": "sweater",
+      "phonetic": "/ˈswetə(r)/",
+      "meaning": "毛衣",
+      "emoji": "🧶",
+      "example_en": "She wears a warm sweater in winter.",
+      "example_cn": "她冬天穿一件暖和的毛衣。",
+      "hint_cn": "穿在身上保暖的针织上衣",
+      "syllables": [
+        "sweat",
+        "er"
+      ]
     },
     {
-      "word": "power",
-      "phonetic": "/ˈpaʊə/",
-      "meaning": "电力",
-      "emoji": "⚡",
-      "example_en": "The dam makes power for many homes.",
-      "example_cn": "大坝为许多家庭提供电力。",
-      "hint_cn": "让电灯亮起来、机器转起来的能量",
-      "syllables": ["pow", "er"]
+      "word": "boots",
+      "phonetic": "/buːts/",
+      "meaning": "靴子",
+      "emoji": "👢",
+      "example_en": "He puts on his black boots.",
+      "example_cn": "他穿上他的黑靴子。",
+      "hint_cn": "盖住脚踝的鞋",
+      "syllables": [
+        "boots"
+      ]
     },
     {
-      "word": "river",
-      "phonetic": "/ˈrɪvə/",
-      "meaning": "河流",
-      "emoji": "🏞️",
-      "example_en": "A long river runs down from the high mountains.",
-      "example_cn": "一条长长的高原河流从高山上奔流而下。",
-      "hint_cn": "从山上流下来、弯弯曲曲的水道",
-      "syllables": ["riv", "er"]
+      "word": "dress",
+      "phonetic": "/dres/",
+      "meaning": "连衣裙",
+      "emoji": "👗",
+      "example_en": "Tessa wants to buy a new dress.",
+      "example_cn": "Tessa 想买一条新裙子。",
+      "hint_cn": "一件式的女装",
+      "syllables": [
+        "dress"
+      ]
     },
     {
-      "word": "turbine",
-      "phonetic": "/ˈtɜːbaɪn/",
-      "meaning": "水轮机",
-      "emoji": "🌀",
-      "example_en": "The falling water turns the big turbine round and round.",
-      "example_cn": "落下的水让大水轮机一圈圈地转。",
-      "hint_cn": "被水冲得飞快旋转、用来发电的大轮子",
-      "syllables": ["tur", "bine"]
+      "word": "jacket",
+      "phonetic": "/ˈdʒækɪt/",
+      "meaning": "夹克",
+      "emoji": "🧥",
+      "example_en": "The boy has a dark jacket.",
+      "example_cn": "男孩有一件深色夹克。",
+      "hint_cn": "短上衣，前面有扣子",
+      "syllables": [
+        "jack",
+        "et"
+      ]
     },
     {
-      "word": "wire",
-      "phonetic": "/ˈwaɪə/",
-      "meaning": "电线",
-      "emoji": "🔌",
-      "example_en": "A long wire carries power to the faraway city.",
-      "example_cn": "一根长长的电线把电送到远方的城市。",
-      "hint_cn": "把电从一处送到另一处的细线",
-      "syllables": ["wire"]
+      "word": "trainers",
+      "phonetic": "/ˈtreɪnəz/",
+      "meaning": "运动鞋",
+      "emoji": "👟",
+      "example_en": "She runs in her white trainers.",
+      "example_cn": "她穿着白色运动鞋跑步。",
+      "hint_cn": "跑步穿的软底鞋",
+      "syllables": [
+        "train",
+        "ers"
+      ]
     }
   ],
   "reading": {
-    "passage": "Baihetan is a huge hydropower station on the Jinsha River in Sichuan. It has the biggest dam in the world, as tall as a very high mountain. The dam stops the fast river water and makes a big, quiet lake. When water falls down through the dam, it turns a giant turbine and makes clean power. Long wires carry this power to millions of homes and factories far away. Now the green energy from Baihetan lights up cities and keeps the air clean.",
-    "passage_cn": "白鹤滩是四川金沙江上一座巨大的水电站。它有世界上最大的大坝，高得像一座山。大坝拦住湍急的江水，形成一个又大又平静的湖。当水从大坝里落下来时，会推动巨大的水轮机，发出清洁的电力。长长的电线把这些电送到远方千千万万的家庭和工厂。现在，来自白鹤滩的绿色能源点亮了城市，也让空气保持干净。",
+    "passage": "Once upon a time, a mother duck had six little ducklings. Five were small and yellow, but the last one was big and grey. The other ducklings called him an ugly duckling and were not kind to him. Mother Duck told them to be nice, saying he was still one of them. The ugly duckling swam very well in the river. But the other ducklings still laughed at him and drove him away.",
+    "passage_cn": "从前，一只鸭妈妈有六只小鸭子。五只又小又黄，但最后一只却很大、是灰色的。其它小鸭叫他丑小鸭，对他很不友善。鸭妈妈叫他们要友好，说他仍然是他们中的一员。丑小鸭在河里游得很好。但其它小鸭还是嘲笑他，把他赶走。",
     "questions": [
       {
-        "question": "Where is the Baihetan hydropower station?",
-        "qtype_cn": "细节定位",
-        "options": ["On the Jinsha River in Sichuan", "On the Yellow River in Shandong", "Near the sea in Guangdong", "In a desert in Xinjiang"],
-        "answer": 0,
-        "explanation_cn": "细节定位：第一句 on the Jinsha River in Sichuan 直接给出位置，选 A。B、C、D 都不是文中的地点。方法：地点题在第一句里找地名。",
-        "explanation_en": "The first sentence says the station is on the Jinsha River in Sichuan."
-      },
-      {
-        "question": "What turns the giant turbine to make power?",
-        "qtype_cn": "细节定位",
-        "options": ["Strong wind", "Falling water", "Hot fire", "Big machines driven by horses"],
+        "question": "How many ducklings did the mother duck have?",
+        "type": "choice",
+        "options": [
+          "Five",
+          "Six",
+          "Seven",
+          "Four"
+        ],
         "answer": 1,
-        "explanation_cn": "细节定位：第四句 water falls down… turns a giant turbine，是落下的水推动水轮机，选 B。A 风、C 火、D 马拉机器都不是水电站的做法。方法：看 makes power 前后的动作。",
-        "explanation_en": "Falling water turns the turbine, as the fourth sentence explains."
+        "explanation_cn": "第一句 had six little ducklings，鸭妈妈有六只小鸭，选 B。",
+        "qtype_cn": "细节定位",
+        "explanation_en": "She had six ducklings."
       },
       {
-        "question": "In 'keeps the air clean', what does 'clean' mean?",
-        "qtype_cn": "词义猜测",
-        "options": ["Very big", "Fresh and without smoke", "Wet and cold", "Far away"],
-        "answer": 1,
-        "explanation_cn": "词义猜测：水电不烧煤、不冒烟，所以空气「干净、清新」，clean 是「干净的」，选 B。A 大、C 湿冷、D 远都不是 clean 的意思。方法：联系上文的 green energy 猜词义。",
-        "explanation_en": "Clean air means fresh air without smoke, which fits green energy."
-      },
-      {
-        "question": "Which is the best title for this passage?",
-        "qtype_cn": "标题选择",
-        "options": ["A Trip to the Beach", "How to Feed a Fish", "Baihetan: A Giant Dam on the Jinsha River", "My Favourite Toy"],
+        "question": "What colour was the last duckling?",
+        "type": "choice",
+        "options": [
+          "Yellow",
+          "White",
+          "Grey",
+          "Black"
+        ],
         "answer": 2,
-        "explanation_cn": "标题选择：全文都在讲白鹤滩大坝和它发的清洁电，标题要罩住全文，选 C。A、B、D 只沾边或不相关。方法：标题必须概括整篇文章。",
-        "explanation_en": "The whole passage is about the Baihetan dam, so option C is the best title."
+        "explanation_cn": "第二句 big and grey，最后一只是灰色的，选 C。",
+        "qtype_cn": "细节定位",
+        "explanation_en": "The last one was big and grey."
+      },
+      {
+        "question": "What could the ugly duckling do very well?",
+        "type": "choice",
+        "options": [
+          "Swim",
+          "Run",
+          "Fly",
+          "Sing"
+        ],
+        "answer": 0,
+        "explanation_cn": "第五句 swam very well in the river，它游泳很好，选 A。",
+        "qtype_cn": "细节定位",
+        "explanation_en": "He swam very well in the river."
       }
     ]
   },
+  "speaking": [
+    {
+      "sentence": "What are you wearing today?",
+      "sentence_cn": "你今天穿着什么？",
+      "options": [
+        "I am wearing a sweater and jeans.",
+        "I am eating a cake.",
+        "I am reading a book.",
+        "I am sleeping."
+      ],
+      "options_cn": [
+        "我穿着毛衣和牛仔裤。",
+        "我在吃蛋糕。",
+        "我在读书。",
+        "我在睡觉。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "wearing 的 wear 读 /weə(r)/，sweater 的 swea 读 /ˈswet/",
+      "explanation_cn": "问穿着，要用 be wearing 回答衣物。A 说穿毛衣和牛仔裤，正确。",
+      "answer_cn_hint": "用 I am wearing… 说出你穿的衣服。"
+    },
+    {
+      "sentence": "Which do you wear on your feet?",
+      "sentence_cn": "你脚上穿什么？",
+      "options": [
+        "A hat",
+        "Boots",
+        "A belt",
+        "A watch"
+      ],
+      "options_cn": [
+        "帽子",
+        "靴子",
+        "腰带",
+        "手表"
+      ],
+      "answer": 1,
+      "pronunciation_tips": "boots 里 oo 读长音 /uː/",
+      "explanation_cn": "问脚上穿的，boots 靴子穿在脚上，选 B。",
+      "answer_cn_hint": "说出穿在脚上的衣物。"
+    },
+    {
+      "sentence": "Is this dress cheap or expensive?",
+      "sentence_cn": "这条裙子便宜还是贵？",
+      "options": [
+        "It is very cheap.",
+        "It is a dog.",
+        "It is Monday.",
+        "It is rainy."
+      ],
+      "options_cn": [
+        "它很便宜。",
+        "它是一只狗。",
+        "今天是周一。",
+        "今天下雨。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "cheap 里 ch 读 /tʃ/，ea 读长音 /iː/",
+      "explanation_cn": "问便宜还是贵，要回答价格高低，选 A。",
+      "answer_cn_hint": "用 It is cheap / expensive 回答。"
+    },
+    {
+      "sentence": "What does Tessa want to buy?",
+      "sentence_cn": "Tessa 想买什么？",
+      "options": [
+        "A book",
+        "A dress",
+        "A football",
+        "A pen"
+      ],
+      "options_cn": [
+        "一本书",
+        "一条裙子",
+        "一个足球",
+        "一支笔"
+      ],
+      "answer": 1,
+      "pronunciation_tips": "dress 的 dr 连读 /dres/",
+      "explanation_cn": "教材故事里 Tessa 想买一条裙子 dress，选 B。",
+      "answer_cn_hint": "回答她想买的衣物。"
+    },
+    {
+      "sentence": "Do you like your new jacket?",
+      "sentence_cn": "你喜欢你的新夹克吗？",
+      "options": [
+        "Yes, I do. It is nice.",
+        "No, it is a cat.",
+        "Yes, it is Tuesday.",
+        "I am ten."
+      ],
+      "options_cn": [
+        "喜欢，它很好看。",
+        "不，它是一只猫。",
+        "是的，今天是周二。",
+        "我十岁。"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "jacket 的 ja 读 /ˈdʒæ/",
+      "explanation_cn": "问喜不喜欢，用 Yes, I do 回答并评价，选 A。",
+      "answer_cn_hint": "用 Yes, I do / No, I don't 回答。"
+    }
+  ],
   "spell": [
     {
-      "question": "大坝：d___ [填完整单词]",
-      "answer": "dam",
-      "explanation_cn": "dam 大坝；a 读短音 /æ/，只有三个字母。"
+      "question": "毛衣：______ [填完整单词]",
+      "answer": "sweater",
+      "explanation_cn": "sweat + er；ea 读 /e/。"
     },
     {
-      "question": "电力：p____ [填完整单词]",
-      "answer": "power",
-      "explanation_cn": "pow + er；ow 在这里读 /aʊ/。"
+      "question": "裙子：____ [填完整单词]",
+      "answer": "dress",
+      "explanation_cn": "dr + ess；e 读短音 /e/。"
     },
     {
-      "question": "河流：r_____ [填完整单词]",
-      "answer": "river",
-      "explanation_cn": "riv + er；两个 er 都是轻轻的 /ə/。"
-    },
-    {
-      "question": "电线：w___ [填完整单词]",
-      "answer": "wire",
-      "explanation_cn": "wire 电线；与 fire 押韵，结尾 e 不发音。"
+      "question": "靴子：____ [填完整单词]",
+      "answer": "boots",
+      "explanation_cn": "boot + s；oo 读长音 /uː/。"
     }
-  ]
+  ],
+  "writing_drill": {
+    "name_cn": "作文跟读 · 看图写话天天练",
+    "title": "第 1 天 · 进服装店",
+    "focus_cn": "先记两句开头：Tessa 进店想买裙子，Tom 进店想买毛衣。看中文把空里的词填成英文，再跟读。",
+    "sentences": [
+      {
+        "en": "Tessa goes into a clothes shop because she wants to buy a dress.",
+        "cn": "Tessa 走进一家服装店，因为她想买一条裙子。",
+        "blank": "dress",
+        "blank_cn": "裙子"
+      },
+      {
+        "en": "Tom goes into a clothes shop because he wants to buy a new sweater.",
+        "cn": "Tom 走进一家服装店，因为他想买一件新毛衣。",
+        "blank": "sweater",
+        "blank_cn": "毛衣"
+      }
+    ]
+  }
 }

@@ -153,7 +153,7 @@ function resetStudent() {
 }
 function resetTeacher() {
   App.state.role = 'teacher';
-  App.state.phone = '13259532991';
+  App.state.phone = '13261532991';
   App.state.currentTab = 'preview';
   App._lockNextOnRender = false;
 }

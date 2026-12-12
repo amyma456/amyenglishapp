@@ -1,114 +1,170 @@
 {
   "day_cn": "周二",
   "day_en": "Tuesday",
-  "theme_cn": "深中通道 阅读 + 一般过去时（did/didn't） + 跨海大桥听力 + 键盘拼写",
+  "theme_cn": "深中通道阅读 + 形容词比较级变法 + 听力 + 拼写",
   "reading_name": "阅读理解 · 海上的大桥与隧道",
-  "grammar_name": "语法 · 一般过去时：did / didn't",
-  "listening_name": "听力 · 深中通道通车日",
-  "spell_name": "阅读重点词，敲一遍",
+  "grammar_name": "语法 · 形容词比较级的变法",
+  "listening_name": "听力 · 购物对话",
+  "spell_name": "比较级词，敲一遍",
   "reading": {
-    "passage": "The Shenzhen-Zhongshan Link is a new wonder in Guangdong. It is a long road that crosses the sea, with a big bridge and an undersea tunnel. People started to build it many years ago and finished it in 2024. Before the link opened, a car had to drive around the sea for hours. Now people can drive from Shenzhen to Zhongshan in only about thirty minutes. Families on both sides can visit each other more easily, and the whole area grows together.",
-    "passage_cn": "深中通道是广东的一项新奇迹。它是一条跨海的长路，由一座大桥和一条海底隧道组成。人们很多年前就开始修建它，在 2024 年建成通车。通道开通前，汽车要绕海开好几个小时。现在人们从深圳开车到中山只要大约三十分钟。两岸的家人可以更容易地互相拜访，整个地区也一起发展起来。",
+    "passage": "The Shenzhen-Zhongshan Link is a new wonder in Guangdong. It is a long road that crosses the sea, with a big bridge and an undersea tunnel. People started to build it many years ago and finished it in 2024. Before the link opened, a car had to drive around the sea for hours. Now people can drive from Shenzhen to Zhongshan in only about thirty minutes. Families on both sides can visit each other more easily.",
+    "passage_cn": "深中通道是广东的一项新奇迹。它是一条跨海的长路，由一座大桥和一条海底隧道组成。人们很多年前就开始修建，2024 年建成。开通前，汽车要绕海开好几个小时。现在从深圳开车到中山只要大约三十分钟。两岸的家人可以更方便地互相拜访。",
     "questions": [
       {
         "question": "What does the Shenzhen-Zhongshan Link include?",
+        "type": "choice",
+        "options": [
+          "Only a long bridge",
+          "A big bridge and an undersea tunnel",
+          "A big tunnel under a mountain",
+          "A train station"
+        ],
+        "answer": 1,
+        "explanation_cn": "第二句 with a big bridge and an undersea tunnel，选 B。",
         "qtype_cn": "细节定位",
-        "options": ["Only a long bridge", "A big bridge and an undersea tunnel", "A big tunnel under a mountain", "A train station and a bridge"],
-        "answer": 1,
-        "explanation_cn": "细节定位：第二句 with a big bridge and an undersea tunnel 直接给出组成，选 B。A 只有桥、C 山底隧道、D 火车站都不完整或不对。方法：include 题回到第二句找并列结构。",
-        "explanation_en": "It includes a big bridge and an undersea tunnel."
+        "explanation_en": "It includes a bridge and an undersea tunnel."
       },
       {
-        "question": "When did people finish building the link?",
-        "qtype_cn": "数字细节",
-        "options": ["In 2004", "In 2014", "In 2024", "In 2042"],
+        "question": "When did people finish the link?",
+        "type": "choice",
+        "options": [
+          "In 2004",
+          "In 2014",
+          "In 2024",
+          "In 1994"
+        ],
         "answer": 2,
-        "explanation_cn": "数字细节：第三句 finished it in 2024 给出年份，选 C。A、B、D 都是数字陷阱。方法：数字题圈出 finished 后面的年份。",
-        "explanation_en": "It was finished in 2024, as the third sentence says."
+        "explanation_cn": "第三句 finished it in 2024，选 C。",
+        "qtype_cn": "数字细节",
+        "explanation_en": "They finished it in 2024."
       },
       {
-        "question": "In 'a new wonder in Guangdong', what does 'wonder' mean?",
-        "qtype_cn": "词义猜测",
-        "options": ["A very old story", "Something amazing and wonderful", "A kind of sea animal", "A big hole in the ground"],
-        "answer": 1,
-        "explanation_cn": "词义猜测：深中通道是一项了不起的工程，wonder 是「奇迹、令人惊叹的事物」，选 B。A 古老故事、C 海动物、D 大洞都不对。方法：联系全文赞美工程的语气猜词义。",
-        "explanation_en": "A wonder is something amazing, which fits this great project."
-      },
-      {
-        "question": "How does the link help families on both sides?",
-        "qtype_cn": "推理判断",
-        "options": ["They can visit each other more easily", "They all move to the same house", "They no longer need any cars", "They can fish in the tunnel"],
+        "question": "How long does the drive take now?",
+        "type": "choice",
+        "options": [
+          "About thirty minutes",
+          "About two hours",
+          "About three hours",
+          "About ten hours"
+        ],
         "answer": 0,
-        "explanation_cn": "推理判断：最后一句 Families on both sides can visit each other more easily，两岸家人更容易互相拜访，选 A。B 搬到一起、C 不用车、D 在隧道钓鱼都没依据。方法：抓住 visit each other 这个关键。",
-        "explanation_en": "Families can visit each other more easily, as the last sentence says."
+        "explanation_cn": "第五句 only about thirty minutes，选 A。",
+        "qtype_cn": "细节定位",
+        "explanation_en": "It takes about thirty minutes now."
       }
     ]
   },
   "grammar": [
     {
-      "question": "— ___ you visit the Shenzhen-Zhongshan Link last holiday? — Yes, I did.",
+      "question": "This sweater is ___ than that one. (cheap)",
       "type": "choice",
-      "options": ["Did", "Do", "Does", "Were"],
+      "options": [
+        "cheaper",
+        "cheap",
+        "cheapest",
+        "more cheap"
+      ],
       "answer": 0,
-      "explanation_cn": "last holiday 表示过去，一般过去时的一般疑问句用 Did 开头；答句 Yes, I did 也提示了这一点。"
+      "explanation_cn": "两者比较用比较级；cheap 是单音节词，直接加 -er 变 cheaper。方法：单音节加 er。"
     },
     {
-      "question": "People ___ the great link many years ago.",
+      "question": "The blue dress is ___ than the red one. (large)",
       "type": "choice",
-      "options": ["start", "started", "will start", "are starting"],
+      "options": [
+        "large",
+        "larger",
+        "largest",
+        "more larger"
+      ],
       "answer": 1,
-      "explanation_cn": "many years ago 是过去的时间，动词用过去式 started。"
+      "explanation_cn": "large 以不发音的 e 结尾，比较级只加 -r 变 larger。方法：e 结尾加 r。"
     },
     {
-      "question": "— What did you see on the bridge? — I ___ a very long road over the sea.",
+      "question": "Tom is ___ than his brother. (thin)",
       "type": "choice",
-      "options": ["see", "saw", "will see", "am seeing"],
-      "answer": 1,
-      "explanation_cn": "问句 What did you see 是过去时，答句也要用过去式 saw。"
+      "options": [
+        "thinnest",
+        "thin",
+        "thinner",
+        "more thin"
+      ],
+      "answer": 2,
+      "explanation_cn": "thin 是重读闭音节、末尾一个辅音，双写 n 再加 -er 变 thinner。方法：双写末尾字母加 er。"
     },
     {
-      "question": "Before the link opened, people ___ (not / drive) across so fast.",
-      "type": "fill",
-      "answer": "didn't drive",
-      "explanation_cn": "过去时的否定用 didn't + 动词原形 drive。"
-    },
-    {
-      "question": "___ the workers finish the tunnel in 2024?（用 do 的正确形式开头）",
+      "question": "She is ___ than me. (happy)",
       "type": "choice",
-      "options": ["Did", "Do", "Does", "Was"],
+      "options": [
+        "happy",
+        "happiest",
+        "more happy",
+        "happier"
+      ],
+      "answer": 3,
+      "explanation_cn": "happy 以辅音+y 结尾，把 y 变 i 再加 -er 变 happier。方法：辅音+y，变 y 为 i 加 er。"
+    },
+    {
+      "question": "This story is ___ than that one. (beautiful)",
+      "type": "choice",
+      "options": [
+        "more beautiful",
+        "beautiful",
+        "beautifuler",
+        "most beautiful"
+      ],
       "answer": 0,
-      "explanation_cn": "in 2024 提示过去时，一般疑问句用 Did 开头，后面 finish 用原形。"
+      "explanation_cn": "beautiful 是多音节词，比较级前面加 more 变 more beautiful。方法：长词加 more。"
     },
     {
-      "question": "— Did your family drive to Zhongshan? — No, we ___.",
+      "question": "You are ___ at English than before. (good)",
       "type": "choice",
-      "options": ["didn't", "don't", "doesn't", "won't"],
-      "answer": 0,
-      "explanation_cn": "Did 开头的一般疑问句，否定回答用 No, we didn't。"
+      "options": [
+        "good",
+        "gooder",
+        "best",
+        "better"
+      ],
+      "answer": 3,
+      "explanation_cn": "good 的比较级是不规则变化 better，不能加 er。方法：good → better 要背。"
     }
   ],
   "listening": [
     {
       "question": "Listen to the dialogue. How long does the drive take now?",
       "audio_text": "Boy: Mum, how long does it take to drive to Zhongshan now? Woman: Only about thirty minutes, dear. Before the link opened, it took more than two hours! Boy: That's so fast, like a rocket!",
-      "options": ["About two hours", "About thirty minutes", "About three hours", "About ten minutes"],
+      "options": [
+        "About two hours",
+        "About thirty minutes",
+        "About three hours",
+        "About ten minutes"
+      ],
       "answer": 1,
       "explanation_cn": "妈妈说 Only about thirty minutes，现在开车只要大约三十分钟。"
     },
     {
       "question": "Listen to the dialogue. What did the girl see under the sea?",
       "audio_text": "Girl: Dad, our car is going under the sea! Dad: Yes, we are in the undersea tunnel now. Look at the lights on the wall. Girl: Wow, I can see fish swimming outside the glass!",
-      "options": ["A big mountain", "A long train", "An undersea tunnel", "A tall tower"],
+      "options": [
+        "A big mountain",
+        "A long train",
+        "An undersea tunnel",
+        "A tall tower"
+      ],
       "answer": 2,
       "explanation_cn": "爸爸说 we are in the undersea tunnel，他们在海底隧道里。"
     },
     {
       "question": "Which picture matches the sentence you hear?",
       "audio_text": "A long bridge carries many cars across the blue sea.",
-      "options": ["🌉", "🚂", "🏔️", "🌳"],
+      "options": [
+        "🌉",
+        "🚂",
+        "🏔️",
+        "🌳"
+      ],
       "picture_options": true,
       "answer": 0,
-      "explanation_cn": "句子说 a long bridge carries many cars across the sea（长桥载着许多汽车跨过海），所以选大桥 🌉。"
+      "explanation_cn": "句子说长桥载着许多汽车跨过海，所以选大桥 🌉。"
     },
     {
       "type": "fill",
@@ -120,24 +176,38 @@
   ],
   "spell": [
     {
-      "question": "桥：b____ [填完整单词]",
-      "answer": "bridge",
-      "explanation_cn": "bri + dge；dge 读 /dʒ/。"
+      "question": "更便宜的：______ [填完整单词]",
+      "answer": "cheaper",
+      "explanation_cn": "cheap + er。"
     },
     {
-      "question": "隧道：t_____ [填完整单词]",
-      "answer": "tunnel",
-      "explanation_cn": "tun + nel；双写 n，词尾 le 读 /l/。"
+      "question": "更大的：_____ [填完整单词]",
+      "answer": "larger",
+      "explanation_cn": "large 加 r 变 larger。"
     },
     {
-      "question": "海：s__ [填完整单词]",
-      "answer": "sea",
-      "explanation_cn": "sea 海；与 see 同音，ea 读 /iː/。"
-    },
-    {
-      "question": "分钟：m______ [填完整单词]",
-      "answer": "minute",
-      "explanation_cn": "min + ute；词尾 ute 读 /ɪt/。"
+      "question": "更瘦的：______ [填完整单词]",
+      "answer": "thinner",
+      "explanation_cn": "thin 双写 n 加 er。"
     }
-  ]
+  ],
+  "writing_drill": {
+    "name_cn": "作文跟读 · 看图写话天天练",
+    "title": "第 2 天 · 找到喜欢的",
+    "focus_cn": "继续两句：找到喜欢的那件，并看看价格。注意 finds 和 price。",
+    "sentences": [
+      {
+        "en": "She finds a beautiful dress and she looks at the price.",
+        "cn": "她找到一条漂亮的裙子，并看了看价格。",
+        "blank": "price",
+        "blank_cn": "价格"
+      },
+      {
+        "en": "He finds a nice one that he likes.",
+        "cn": "他找到一件他喜欢的、好看的。",
+        "blank": "nice",
+        "blank_cn": "好看的"
+      }
+    ]
+  }
 }

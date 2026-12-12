@@ -148,7 +148,7 @@ Api.getAnswers(SID, 5).then(rows => {
 });
 
 console.log('== 4) saveCheckin 真的会写下来，数字对得上 ==');
-Api.saveCheckin(SID, 0, day0Total, { name: '陈皓铭-Yusuf', phone: '13259532902', klass: '少儿英语A班' })
+Api.saveCheckin(SID, 0, day0Total, { name: '陈皓铭-Yusuf', phone: '13261532902', klass: '少儿英语A班' })
   .then(rec => {
     ok(!!rec, 'saveCheckin 返回了记录（以前这里 return null —— 打卡永远写不下来）');
     if (!rec) return;

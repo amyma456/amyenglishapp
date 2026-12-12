@@ -136,7 +136,7 @@ function loadApp(storage, els) {
   return { App: sandbox.__App, Api: sandbox.__Api, Store: sandbox.__Store, doc: doc, win: win, sandbox: sandbox };
 }
 
-const PHONE = '13800000001';   // 学生号（13259532991 是老师端，走的是另一条路）
+const PHONE = '13800000001';   // 学生号（13261532991 是老师端，走的是另一条路）
 const NAME = '马慧-Amy';
 
 // =========================================================================

@@ -1,0 +1,142 @@
+{
+  "day_cn": "周四",
+  "day_en": "Thursday",
+  "theme_cn": "良渚古城 阅读 + 一般将来时（will / be going to） + 古城研学听力 + 键盘拼写",
+  "reading_name": "阅读理解 · 五千年前的良渚古城",
+  "grammar_name": "语法 · 一般将来时：will / be going to",
+  "listening_name": "听力 · 良渚古城研学日",
+  "spell_name": "阅读重点词，敲一遍",
+  "reading": {
+    "passage": "Liangzhu is an old city near Hangzhou, and it is more than five thousand years old. Long ago, people there built big walls of earth and dug long waterways for their boats. They grew rice in the fields and made beautiful things from jade. In 2019, the old city became a World Heritage site. Next month, our class will visit the Liangzhu museum. We are going to see the old walls and learn how people lived so long ago.",
+    "passage_cn": "良渚是杭州附近的一座古城，已经有五千多年的历史。很久以前，那里的人们用泥土筑起高大的城墙，还挖了长长的水道给船通行。他们在田里种水稻，用玉石做出漂亮的东西。2019 年，这座古城成为世界遗产。下个月，我们班将要参观良渚博物馆。我们打算去看看古老的城墙，了解很久以前的人们是怎样生活的。",
+    "questions": [
+      {
+        "question": "How old is the Liangzhu city?",
+        "qtype_cn": "数字细节",
+        "options": ["More than five hundred years old", "More than five thousand years old", "About fifty years old", "Only ten years old"],
+        "answer": 1,
+        "explanation_cn": "数字细节：第一句 more than five thousand years old 给出年代，选 B。A 五百、C 五十、D 十年都是数字陷阱。方法：数字题圈出 five thousand。",
+        "explanation_en": "It is more than five thousand years old."
+      },
+      {
+        "question": "What did people long ago make from jade?",
+        "qtype_cn": "细节定位",
+        "options": ["Boats", "Beautiful things", "Rice", "Walls of earth"],
+        "answer": 1,
+        "explanation_cn": "细节定位：第三句 made beautiful things from jade，他们用玉石做漂亮的东西，选 B。A 船、C 水稻、D 土墙都不是玉石做的。方法：from jade 直接定位第三句。",
+        "explanation_en": "They made beautiful things from jade."
+      },
+      {
+        "question": "In 'dug long waterways for their boats', what does 'waterways' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["Roads made of stone", "Long channels of water for boats", "Tall walls of earth", "Big fields of rice"],
+        "answer": 1,
+        "explanation_cn": "词义猜测：waterways 由 water（水）+ ways（路）组成，是给船走的「水道」，选 B。A 石路、C 土墙、D 稻田都不对。方法：拆词 water + way 来猜。",
+        "explanation_en": "Waterways are channels of water where boats travel."
+      },
+      {
+        "question": "What will the class do next month?",
+        "qtype_cn": "细节定位",
+        "options": ["Build a new city", "Visit the Liangzhu museum", "Dig a waterway", "Grow rice in a field"],
+        "answer": 1,
+        "explanation_cn": "细节定位：第五句 our class will visit the Liangzhu museum，下个月全班要参观良渚博物馆，选 B。A 建城、C 挖水道、D 种稻都不是全班要做的事。方法：will visit 直接给出计划。",
+        "explanation_en": "The class will visit the Liangzhu museum."
+      }
+    ]
+  },
+  "grammar": [
+    {
+      "question": "Next month, our class ___ visit the Liangzhu museum.",
+      "type": "choice",
+      "options": ["will", "did", "was", "is"],
+      "answer": 0,
+      "explanation_cn": "next month 表示将来，一般将来时用 will + 动词原形 visit。"
+    },
+    {
+      "question": "We ___ going to see the old walls tomorrow.",
+      "type": "choice",
+      "options": ["are", "is", "am", "be"],
+      "answer": 0,
+      "explanation_cn": "主语 We 是复数，be going to 结构里用 are going to。"
+    },
+    {
+      "question": "用 will 或 be going to 填空：I think it ___ be a wonderful trip.",
+      "type": "fill",
+      "answer": "will",
+      "explanation_cn": "I think 后表示看法、预想，用 will be 最自然。"
+    },
+    {
+      "question": "— What ___ you do at the museum? — I will take many photos.",
+      "type": "choice",
+      "options": ["will", "did", "do", "were"],
+      "answer": 0,
+      "explanation_cn": "答句 I will take 是将来时，问句也用 will 提问。"
+    },
+    {
+      "question": "用 will 或 be going to 填空：We ___ going to learn about old Liangzhu.",
+      "type": "fill",
+      "answer": "are",
+      "explanation_cn": "主语 We 用 are going to；空格在 going 前，填 are。"
+    },
+    {
+      "question": "The guide says it ___ rain, so take your umbrella.",
+      "type": "choice",
+      "options": ["will", "did", "is", "was"],
+      "answer": 0,
+      "explanation_cn": "根据天气预报推测将来，用 will rain。"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. How old is the old city of Liangzhu?",
+      "audio_text": "Girl: Grandpa, how old is this old city? Grandpa: It is more than five thousand years old, dear. People lived here long before you and me. Girl: Wow, that is older than a hundred grandpas!",
+      "options": ["About fifty years old", "More than five thousand years old", "Only one year old", "About five months old"],
+      "answer": 1,
+      "explanation_cn": "爷爷说 It is more than five thousand years old，古城有五千多年历史。"
+    },
+    {
+      "question": "Listen to the dialogue. What did people make from jade long ago?",
+      "audio_text": "Boy: Teacher, what did people make from jade? Teacher: They made beautiful things, like small rings and lovely animals. Boy: Can we see them in the museum today? Teacher: Yes, we can, after lunch.",
+      "options": ["Big walls", "Long boats", "Beautiful things like rings", "Fields of rice"],
+      "answer": 2,
+      "explanation_cn": "老师说 They made beautiful things, like small rings，他们用玉石做漂亮的东西。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "People long ago grew rice in the green fields near the city.",
+      "options": ["🌾", "🐟", "🚗", "🏔️"],
+      "picture_options": true,
+      "answer": 0,
+      "explanation_cn": "句子说 grew rice in the green fields（在绿色田里种水稻），所以选稻田 🌾。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: Next month, our class will visit the Liangzhu ___.",
+      "audio_text": "Next month, our class will visit the Liangzhu museum.",
+      "answer": "museum",
+      "explanation_cn": "听到 visit the Liangzhu museum，空里填 museum。"
+    }
+  ],
+  "spell": [
+    {
+      "question": "墙：w___ [填完整单词]",
+      "answer": "wall",
+      "explanation_cn": "wall 墙；all 读 /ɔːl/。"
+    },
+    {
+      "question": "水道：w_______ [填完整单词]",
+      "answer": "waterway",
+      "explanation_cn": "water + way；水 + 路 = 水道。"
+    },
+    {
+      "question": "玉石：j___ [填完整单词]",
+      "answer": "jade",
+      "explanation_cn": "jade 玉石；j 读 /dʒ/，a 读长音 /eɪ/。"
+    },
+    {
+      "question": "博物馆：m______ [填完整单词]",
+      "answer": "museum",
+      "explanation_cn": "mu + seum；重音在 zee /mjuˈziːəm/。"
+    }
+  ]
+}

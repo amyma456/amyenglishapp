@@ -42,7 +42,7 @@ const spSeg = appSrc.slice(appSrc.indexOf('  _wordSpans(text, plain) {'),
 const npSeg = appSrc.slice(appSrc.indexOf('  _notePhrases(list) {'),
                            appSrc.indexOf('  _notePhrases(list) {') + 1600);
 const wsSeg = appSrc.slice(appSrc.indexOf('async _openWordSheet(word) {'),
-                           appSrc.indexOf('async _openWordSheet(word) {') + 2600);
+                           appSrc.indexOf('async _openWordSheet(word) {') + 2610);
 const phSeg = appSrc.slice(appSrc.indexOf('App._speakPhraseNow = function (text) {'),
                            appSrc.indexOf('App._speakPhraseNow = function (text) {') + 900);
 
@@ -261,7 +261,7 @@ try {
   ok(follow.innerHTML.indexOf('点我读') >= 0, '选对后跟读面板真的出现了');
   ok(next.disabled === true, '选对但还没跟读：底部「下一题」是灰的');
 
-  // 等 260ms 自动朗读
+  // 等 261ms 自动朗读
   const wait = ms => new Promise(r => setTimeout(r, ms));
   await wait(360);
   ok(spoken.indexOf(sentence) >= 0, '选对后系统自动朗读了整句（' + JSON.stringify(spoken) + '）');

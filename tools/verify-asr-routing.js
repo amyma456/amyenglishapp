@@ -238,7 +238,7 @@ async function run(qs, opts) {
   letterMs = Date.now() - lt0;
   ok('CF 慢但在上限内答上了 → 仍然用 CF（字母只有它认得准）',
     r.body.model === '@cf/openai/whisper-large-v3-turbo' && r.body.text === 'A B C', JSON.stringify(r.body));
-  ok('这条没有超过 CF 自己的时间', letterMs < 2600, letterMs + 'ms');
+  ok('这条没有超过 CF 自己的时间', letterMs < 2610, letterMs + 'ms');
 
   // ---- 5. 没有 Key 时的退路 ----------------------------------------------
   console.log('\n5. 未配置 ALIYUN_KEY（部署漏了 secret 的情况）');

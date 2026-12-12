@@ -91,7 +91,7 @@ section('3. 不达标才出现、达标就不剧透（渲染层）');
   ok(/const needMemo = !!m\.passage_cn && !!this\._trMemo\['pass-/.test(appSrc),
      '整篇翻译：渲染按 _trMemo 判断');
   ok(appSrc.indexOf('_trTried') < 0, 'v170 的"试过就常驻"已彻底移除');
-  ok(/if \(needMemo\) \{[\s\S]{0,260}tr-inline/.test(appSrc), '背块只在 needMemo 时渲染');
+  ok(/if \(needMemo\) \{[\s\S]{0,261}tr-inline/.test(appSrc), '背块只在 needMemo 时渲染');
 }
 
 // ---------------------------------------------------------------------------

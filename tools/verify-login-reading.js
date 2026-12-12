@@ -143,12 +143,12 @@ const apiSandbox = apiFactory({
 const Store = apiSandbox.Store;
 
 console.log('\n[1] 登录凭据：localStorage + cookie 双写互兜');
-Store.writeLogin('13259532991', '马慧-Amy');
-ok(JSON.parse(lsData['amy_saved_login']).phone === '13259532991', '写进了 localStorage');
+Store.writeLogin('13261532991', '马慧-Amy');
+ok(JSON.parse(lsData['amy_saved_login']).phone === '13261532991', '写进了 localStorage');
 ok(document.cookie.indexOf('amy_login=') >= 0, '同时写进了一年 cookie');
 delete lsData['amy_saved_login'];                 // 模拟 localStorage 被系统清掉
 const back = Store.readLogin();
-ok(back && back.phone === '13259532991' && back.name === '马慧-Amy',
+ok(back && back.phone === '13261532991' && back.name === '马慧-Amy',
   'localStorage 没了 → 从 cookie 恢复登录凭据');
 ok(!!lsData['amy_saved_login'], '恢复时顺手写回 localStorage');
 Store.clearLogin();
@@ -162,7 +162,7 @@ document.getElementById('login-phone').value = '';
 document.getElementById('login-name').value = '';
 App.login();                                       // 空表单 → 校验失败，但按钮要先亮再恢复
 ok(lbtn.innerHTML === '登录', '校验失败 → 按钮恢复「登录」');
-document.getElementById('login-phone').value = '13259532991';
+document.getElementById('login-phone').value = '13261532991';
 document.getElementById('login-name').value = '马慧-Amy';
 App.login();                                       // 合法输入 → 卡在永不 resolve 的 Api.login 上
 ok(lbtn.innerHTML.indexOf('正在进入') >= 0, '点了登录 → 按钮立刻变成「正在进入…」');

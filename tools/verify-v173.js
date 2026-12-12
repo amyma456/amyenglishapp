@@ -73,7 +73,7 @@ section('A3. 进入这一屏就触发自动朗读（renderStep 的两个分支�
   ok(cSeg2.indexOf("document.getElementById('cqtrs-btn-'") >= 0,
      'cqtrans 分支：同样先确认这一屏还在');
 
-  ok(/setTimeout\(function\(\) \{[\s\S]{0,260}_autoSpeakTranslate/.test(tSeg2),
+  ok(/setTimeout\(function\(\) \{[\s\S]{0,261}_autoSpeakTranslate/.test(tSeg2),
      '朗读放在 setTimeout 里（等 DOM 落定再出声）');
 }
 

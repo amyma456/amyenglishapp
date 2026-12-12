@@ -1,0 +1,149 @@
+{
+  "day_cn": "周日",
+  "day_en": "Sunday",
+  "theme_cn": "高频词汇 + 完形填空（塞罕坝林场） + 键盘拼写",
+  "cloze_name": "完形填空 · 塞罕坝的绿色奇迹",
+  "spell_name": "今天学的词，敲一遍",
+  "vocab": [
+    {
+      "word": "tree",
+      "phonetic": "/triː/",
+      "meaning": "树木",
+      "emoji": "🌳",
+      "example_en": "A tall tree gives us shade on a hot day.",
+      "example_cn": "高大的树木在热天给我们阴凉。",
+      "hint_cn": "有树干和树枝、长着叶子的植物",
+      "syllables": ["tree"]
+    },
+    {
+      "word": "plant",
+      "phonetic": "/plænt/",
+      "meaning": "种植",
+      "emoji": "🌱",
+      "example_en": "We plant small trees on the hill every spring.",
+      "example_cn": "我们每年春天在山上种小树。",
+      "hint_cn": "把种子或小苗放进土里让它长大",
+      "syllables": ["plant"]
+    },
+    {
+      "word": "sand",
+      "phonetic": "/sænd/",
+      "meaning": "沙子",
+      "emoji": "🏜️",
+      "example_en": "Yellow sand covered the dry land long ago.",
+      "example_cn": "很久以前，黄沙覆盖了这片干地。",
+      "hint_cn": "沙漠里细细的黄色小颗粒",
+      "syllables": ["sand"]
+    },
+    {
+      "word": "seedling",
+      "phonetic": "/ˈsiːdlɪŋ/",
+      "meaning": "树苗",
+      "emoji": "🌿",
+      "example_en": "A tiny seedling grows into a tall tree.",
+      "example_cn": "一株小小的树苗长成大树。",
+      "hint_cn": "刚发芽、还很小的小树",
+      "syllables": ["seed", "ling"]
+    },
+    {
+      "word": "green",
+      "phonetic": "/ɡriːn/",
+      "meaning": "绿色",
+      "emoji": "💚",
+      "example_en": "The hills turn green after many years of work.",
+      "example_cn": "经过许多年的努力，山丘变成了绿色。",
+      "hint_cn": "草和树叶的颜色",
+      "syllables": ["green"]
+    }
+  ],
+  "cloze": {
+    "passage": "Last spring, our class visited Saihanba, a big forest in the north. Long ago, this place was dry land with yellow 1___ and strong wind. Sixty years ago, brave workers came here to 2___ trees. They put a tiny 3___ into every hole they dug. Year by year, each little 4___ grew tall and strong. Now the hills are covered in 5___ and the air is fresh. We learned that hard work can turn a desert into a 6___ place.",
+    "passage_cn": "去年春天，我们班参观了塞罕坝，这是北方的一片大森林。很久以前，这里是干裂的土地，到处是黄沙和大风。六十年前，勇敢的工人们来到这里种树。他们在挖好的每个坑里放下一株小树苗。一年又一年，每棵小树都长得又高又壮。现在群山披上了绿色，空气也很清新。我们懂得了，努力能把沙漠变成美丽的地方。",
+    "sentences_cn": [
+      "去年春天，我们班参观了塞罕坝，这是北方的一片大森林。",
+      "很久以前，这里是干裂的土地，到处是黄沙和大风。",
+      "六十年前，勇敢的工人们来到这里种树。",
+      "他们在挖好的每个坑里放下一株小树苗。",
+      "一年又一年，每棵小树都长得又高又壮。",
+      "现在群山披上了绿色，空气也很清新。",
+      "我们懂得了，努力能把沙漠变成美丽的地方。"
+    ],
+    "questions": [
+      {
+        "question": "1___",
+        "qtype_cn": "词义理解",
+        "options": ["snow", "sand", "grass", "water"],
+        "answer": 1,
+        "explanation_cn": "词义理解：很久以前这里是干裂的土地，yellow sand 黄沙和大风，选 B。snow 雪、grass 草、water 水都与 dry land 不符。方法：看 yellow 和 dry land 来判断。",
+        "explanation_en": "Yellow sand fits the dry land described here."
+      },
+      {
+        "question": "2___",
+        "qtype_cn": "语义搭配",
+        "options": ["cut", "plant", "eat", "draw"],
+        "answer": 1,
+        "explanation_cn": "语义搭配：工人们来这里种树，plant trees 是固定搭配，选 B。cut 砍、eat 吃、draw 画都不能和 trees 搭成「种树」。方法：到塞罕坝是为了种树。",
+        "explanation_en": "Workers came to plant trees, which is the fixed phrase 'plant trees'."
+      },
+      {
+        "question": "3___",
+        "qtype_cn": "上下文线索",
+        "options": ["seedling", "stone", "book", "shell"],
+        "answer": 0,
+        "explanation_cn": "上下文线索：放进坑里的是小小的树苗 seedling，选 A。stone 石头、book 书、shell 贝壳都不是种的东西。方法：put into every hole 是种树的动作。",
+        "explanation_en": "They put a tiny seedling into each hole."
+      },
+      {
+        "question": "4___",
+        "qtype_cn": "上下文线索",
+        "options": ["bird", "tree", "fish", "cloud"],
+        "answer": 1,
+        "explanation_cn": "上下文线索：上句说放下一株小树苗，这里说 each little tree grew tall，小树长高，选 B。bird 鸟、fish 鱼、cloud 云都不会 grow tall。方法：跟着上句的 seedling 往下想。",
+        "explanation_en": "Each little tree grew tall and strong."
+      },
+      {
+        "question": "5___",
+        "qtype_cn": "固定搭配",
+        "options": ["red", "green", "black", "grey"],
+        "answer": 1,
+        "explanation_cn": "固定搭配：群山披上绿色 be covered in green，塞罕坝是绿色奇迹，选 B。red 红、black 黑、grey 灰都不符合森林的样子。方法：全文讲种树变绿。",
+        "explanation_en": "The hills are covered in green after the trees grew."
+      },
+      {
+        "question": "6___",
+        "qtype_cn": "推理判断",
+        "options": ["beautiful", "lazy", "noisy", "empty"],
+        "answer": 0,
+        "explanation_cn": "推理判断：努力把沙漠变成美丽的地方 a beautiful place，选 A。lazy 懒、noisy 吵、empty 空都与「绿色奇迹」相反。方法：结尾要积极美好。",
+        "explanation_en": "Hard work turned the desert into a beautiful place."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "树：t___ [填完整单词]",
+      "answer": "tree",
+      "explanation_cn": "tree 树；ee 读长音 /iː/。"
+    },
+    {
+      "question": "种植：p____ [填完整单词]",
+      "answer": "plant",
+      "explanation_cn": "plant 种植；a 读短音 /æ/。"
+    },
+    {
+      "question": "沙子：s____ [填完整单词]",
+      "answer": "sand",
+      "explanation_cn": "sand 沙子；与 hand 押韵。"
+    },
+    {
+      "question": "树苗：s_______ [填完整单词]",
+      "answer": "seedling",
+      "explanation_cn": "seed + ling；种子 + 小 = 树苗。"
+    },
+    {
+      "question": "绿色：g_____ [填完整单词]",
+      "answer": "green",
+      "explanation_cn": "green 绿色；ee 读长音 /iː/。"
+    }
+  ]
+}

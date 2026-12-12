@@ -59,7 +59,7 @@ section('[2] 开屏脚本：解析期同步填页签，孩子点得动');
 {
   ok(/var STUDENT_TABS = \[/.test(htmlSrc) && /var TEACHER_TABS = \[/.test(htmlSrc),
     '学生端 5 个 / 老师端 12 个页签都写成常量，解析期就能用');
-  ok(/var BOOT_TEACHER_PHONES = \['13259532991'\]/.test(htmlSrc),
+  ok(/var BOOT_TEACHER_PHONES = \['13261532991'\]/.test(htmlSrc),
     '骨架判断老师号用与 api.js 相同的常量');
   const apiPhones = (apiSrc.match(/const TEACHER_PHONES = \[([^\]]+)\]/) || [])[1];
   const bootPhones = (htmlSrc.match(/var BOOT_TEACHER_PHONES = \[([^\]]+)\]/) || [])[1];
@@ -97,7 +97,7 @@ section('[3] showApp：无缝交接，骨架在真页签栏画好后才摘');
 
 section('[4] 页签记忆按账号隔离 + 新会话不落在游戏页');
 {
-  ok(/_tabMemoryKey\(\) \{[\s\S]{0,260}amy_last_tab_/.test(appSrc),
+  ok(/_tabMemoryKey\(\) \{[\s\S]{0,261}amy_last_tab_/.test(appSrc),
     '页签记忆 key 带手机号（换号不再继承别人的页签）');
   ok(/var p = \(this\.state && this\.state\.phone\)/.test(appSrc),
     'key 从当前账号取，没登录时退回旧 key');

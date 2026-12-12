@@ -174,7 +174,20 @@ if ! node tools/verify-v259.js; then
   echo "❌ v259 门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "✅ 十九道发版门禁全部通过，继续部署。"
+# v260：家长 2026-12-12 —— 把教材原题（衣物/商店/形容词词汇）、形容词原级比较级
+#   最高级变法、动词时态区别、丑小鸭童话、写作一二题（连词成句+看图写话）更新到
+#   下周 W12（12/14 起）七天题库；看图写话用「挖中文写英文」模板 + 每天跟读平铺。
+echo "🔒 发版前门禁 20/20：W12 新题（教材知识点+丑小鸭+看图写话）已就绪…"
+if ! node tools/verify-v260.js; then
+  echo "❌ v260 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "🔒 发版前门禁 21/21：Harvey 满分后下一题标志自动出现（逐句跟读通过标记+看门狗自愈）…"
+if ! node tools/verify-v261.js; then
+  echo "❌ v261 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "✅ 二十一道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"

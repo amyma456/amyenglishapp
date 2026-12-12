@@ -64,7 +64,7 @@ section('[3] 真跑接口：抠 classApi 出来，用 D1 mock 验证');
   // D1 mock：只实现新接口跑到的几条 SQL
   function makeD1() {
     const T = {
-      removed: [{ phone: '13900139002', name: '小刚-Ken' }, { phone: '13259532902', name: '陈皓铭-Yusuf' }],
+      removed: [{ phone: '13900139002', name: '小刚-Ken' }, { phone: '13261532902', name: '陈皓铭-Yusuf' }],
       approved: [{ phone: '15109549632', name: '正式学生' }],
       joinReq: [{ id: 'x1', phone: '13900139002', status: 'pending' }],
     };
@@ -96,8 +96,8 @@ section('[3] 真跑接口：抠 classApi 出来，用 D1 mock 验证');
 
   const json = (o, s) => ({ status: s || 200, body: o });
   const readJsonBody = async (req) => req._body;
-  const isTeacher = (b) => b && b.teacher === '13259532991';
-  const isTeacherPhone = (p) => p === '13259532991';
+  const isTeacher = (b) => b && b.teacher === '13261532991';
+  const isTeacherPhone = (p) => p === '13261532991';
   const ensureRosterTables = async () => {};
 
   const classApi = new Function('json', 'readJsonBody', 'isTeacher', 'isTeacherPhone', 'ensureRosterTables',
@@ -120,7 +120,7 @@ section('[3] 真跑接口：抠 classApi 出来，用 D1 mock 验证');
     // 老师 → 清空，白名单不动
     {
       const { db, env } = mkEnv();
-      const req = { method: 'POST', _body: { teacher: '13259532991' } };
+      const req = { method: 'POST', _body: { teacher: '13261532991' } };
       const r = await classApi(req, mkUrl(), env);
       ok(r.status === 200 && r.body.ok, '老师调用成功', JSON.stringify(r.body));
       ok(db.tables.removed.length === 0, '★ 被删名单已清空', db.tables.removed.length);
