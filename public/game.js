@@ -168,8 +168,23 @@
         if (w > info.wrong) info.wrong = w;
         if (ck.time || ck.at) info.ckAt = String(ck.time || ck.at || '');
       };
-      takeCk((st.checkins || {})[sid + tag + '_d' + info.dayIdx]);
-      try { if (App._clsCk) takeCk(App._clsCk(sid, info.dayIdx)); } catch (e) {}
+      // v263：同一个孩子可能在几台设备上留下不同的 s<时间戳> 编号，后台行
+      // 已认领到名单号，但本机 _myStudentId() 还可能是旧号 —— 只查一个 sid
+      // 就会把“已打卡”误判成没打卡，配额掉回 30 秒。按手机号把所有属于
+      // 自己的编号都查一遍，谁更完整听谁的。
+      var ids = [sid, 's' + String(st.phone || '')];
+      try {
+        (st.students || []).forEach(function (s) {
+          if (s && s.id && String(s.phone || '') === String(st.phone || '')) ids.push(s.id);
+        });
+      } catch (e) {}
+      var seenId = {};
+      ids.forEach(function (id) {
+        if (!id || seenId[id]) return;
+        seenId[id] = 1;
+        takeCk((st.checkins || {})[id + tag + '_d' + info.dayIdx]);
+        try { if (App._clsCk) takeCk(App._clsCk(id, info.dayIdx)); } catch (e) {}
+      });
     } catch (e) {}
     // 老师是试玩，不按任何学生的错题扣时长
     if (info.teacher) { info.wrong = 0; info.done = true; }
@@ -804,6 +819,14 @@
       if (!document.getElementById('wg-root')) return;
       pullCheckins();
     }, 60000);
+    // v263：孩子做完作业切回游戏页，第一眼就该是新的配额，不要等满 60 秒。
+    try {
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible') return;
+        if (!document.getElementById('wg-root')) return;
+        pullCheckins();
+      });
+    } catch (e) {}
   }
 
   function startBoardSync() {

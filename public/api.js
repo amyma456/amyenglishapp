@@ -2586,7 +2586,11 @@ const Api = {
     if (opts.studentId) q.push('student_id=' + encodeURIComponent(opts.studentId));
     else if (opts.klass) q.push('class=' + encodeURIComponent(opts.klass));
     else return null;
-    q.push('week=' + ((typeof HOMEWORK_WEEK_IDX === 'number') ? HOMEWORK_WEEK_IDX : 0));
+    // v263：老师翻「上周」打卡时显式指定周号；不传仍按当前周（老行为不变）。
+    const week = (typeof opts.week === 'number' && isFinite(opts.week))
+      ? opts.week
+      : ((typeof HOMEWORK_WEEK_IDX === 'number') ? HOMEWORK_WEEK_IDX : 0);
+    q.push('week=' + week);
     try {
       const res = await fetch(this._classUrl('/api/checkins?' + q.join('&')), { cache: 'no-store' });
       if (!res.ok) return null;

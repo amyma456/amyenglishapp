@@ -106,12 +106,12 @@ function resetRound(G) {
 
 // ---------------------------------------------------------------- 版本钉子
 ok('版本钉子一致（meta / 7 处 ?v= / SW / game.js 预缓存）', () => {
-  assert(/<meta name="app-version" content="262">/.test(html), 'index.html meta 没升');
+  assert(/<meta name="app-version" content="263">/.test(html), 'index.html meta 没升');
   const vs = html.match(/<script defer src="[^"]+\?v=(\d+)"/g) || [];
   assert.strictEqual(vs.length, 8, '脚本引用应是 8 处，实际 ' + vs.length);
-  vs.forEach(s => assert(/\?v=262"/.test(s), '还有旧版本：' + s));
-  assert(/var CACHE_NAME = 'amy-english-v262'/.test(sw), 'SW CACHE_NAME 没升');
-  assert(/var V = 262;/.test(sw), 'SW V 没升');
+  vs.forEach(s => assert(/\?v=263"/.test(s), '还有旧版本：' + s));
+  assert(/var CACHE_NAME = 'amy-english-v263'/.test(sw), 'SW CACHE_NAME 没升');
+  assert(/var V = 263;/.test(sw), 'SW V 没升');
   assert(/\.\/game\.js\?v=' \+ V/.test(sw), 'SW 没预缓存 game.js');
 });
 

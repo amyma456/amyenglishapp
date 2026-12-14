@@ -167,9 +167,9 @@ ok('学生端「我的错题本」没有名单字段时，卡片结构照旧', (
     assert(line.indexOf(NAMES[2]) < 0, '全对的 Matt 不该出现在做错名单里');
   });
   ok('版本钉子统一到 v202', () => {
-    assert(/name="app-version" content="262"/.test(html));
-    assert.strictEqual((html.match(/\?v=262/g) || []).length, 11, '首页 11 处脚本引用');
-    assert(/var CACHE_NAME = 'amy-english-v262';/.test(sw) && /var V = 262;/.test(sw));
+    assert(/name="app-version" content="263"/.test(html));
+    assert.strictEqual((html.match(/\?v=263/g) || []).length, 11, '首页 11 处脚本引用');
+    assert(/var CACHE_NAME = 'amy-english-v263';/.test(sw) && /var V = 263;/.test(sw));
   });
   console.log('\n全部 ' + pass + ' 项通过 ✅');
   process.exit(0);

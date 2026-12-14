@@ -194,7 +194,13 @@ if ! node tools/verify-v262.js; then
   echo "❌ v262 门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "✅ 二十二道发版门禁全部通过，继续部署。"
+# v263：打完卡显示没打卡（进度账本自愈）+ 游戏 30 秒 + 上周打卡 + 没声音误报
+echo "🔒 发版前门禁 23/23：打卡自愈 / 游戏配额 / 上周核对 / 声音误报已就绪…"
+if ! node tools/verify-v263.js; then
+  echo "❌ v263 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "✅ 二十三道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"

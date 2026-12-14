@@ -155,9 +155,9 @@ async function beaconPayload(b) {
 
   console.log('\n== 7. 版本号 = 152 ==');
   {
-    ok(/app-version" content="262"/.test(htmlSrc), 'index.html meta = 152');
-    ok((htmlSrc.match(/\?v=262/g) || []).length >= 5, '脚本引用 ?v=262（' + (htmlSrc.match(/\?v=262/g) || []).length + ' 处）');
-    ok(/amy-english-v262/.test(swSrc) && /var V = 262;/.test(swSrc), 'sw.js 缓存名与 V = 152');
+    ok(/app-version" content="263"/.test(htmlSrc), 'index.html meta = 152');
+    ok((htmlSrc.match(/\?v=263/g) || []).length >= 5, '脚本引用 ?v=263（' + (htmlSrc.match(/\?v=263/g) || []).length + ' 处）');
+    ok(/amy-english-v263/.test(swSrc) && /var V = 263;/.test(swSrc), 'sw.js 缓存名与 V = 152');
   }
 
   console.log('');

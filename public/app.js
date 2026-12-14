@@ -1438,6 +1438,12 @@ const App = {
       const rec = {
         id: 'cloud_' + k,
         studentId: sid,
+        // v263：留下后台原行身份。换手机会换 s<时间戳> 编号，游戏页 / 老师端
+        // 要靠“手机号 + 姓名”把这些编号认成同一个孩子，否则明明打过卡还是
+        // 显示“没打卡 / 只给 30 秒试玩”。
+        studentName: r.student_name || '',
+        studentClass: r.student_class || '',
+        studentPhone: r.student_phone || '',
         dayIdx: r.day_idx,
         done: !!r.done,
         completed: r.completed || (r.done ? 'full' : 'partial'),
@@ -3801,10 +3807,28 @@ const App = {
     absoluteTimeout = setTimeout(function() {
       if (self._ttsDone || myToken !== self._speakToken) return;
       if (!self._audioStarted) {
+        // v263：Jerry 那台平板确实在出声，但 onplaying 事件就是不回（安卓
+        // WebView 常见）。12 秒一到旧代码就往后台报“没声音”，老师端一直挂着
+        // 🔇。播放器的 currentTime / paused 是更硬的证据：只要它在走，就按
+        // 已经播出来处理，绝不误报，也不再叠加一次本地合成。
+        var reallyPlaying = false;
+        try {
+          reallyPlaying = (audioEl && (audioEl.currentTime > 0.05 || !audioEl.paused));
+        } catch (e) {}
+        if (reallyPlaying) {
+          self._audioStarted = true;
+          if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; }
+          finishTTS();
+          return;
+        }
         if (!synthFallbackCalled) {
           trySynthFallback();   // 内部转 _speakWithSynthesis，由它管理结束与回调
           return;
         }
+        // 内建合成已经开始说，同样是“有声音”，别再误报。
+        var synthLive = false;
+        try { synthLive = !!(window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)); } catch (e) {}
+        if (synthLive) { finishTTS(); return; }
         self.showToast('🔇 语音播放失败，可点击🔊按钮重试', 'warn');
         // v244：这台设备真的没出声，后台记一笔（学生 + 设备 + 这句文本）。
         self._issue('tts_no_sound', cleanText, { stepKind: 'tts', question: cleanText });
@@ -3986,12 +4010,36 @@ const App = {
   // 老师预览时点出来的 —— 掺进班级统计里，手机和电脑就会各看各的。班级
   // 层面的唯一可信来源是 D1 后台：一台设备上报，所有设备拉到的都是同一份。
   // （学生看自己进度的「我的打卡」不受影响，本机未上传的进度照常显示。）
-  _clsCk(sid, di) {
+  // 本周入口（历史名字不动，所有老调用点照旧走这里）。
+  _clsCk(sid, di) { return this._clsCkWeek(sid, di, 0); },
+
+  _clsCkWeek(sid, di, weekOffset) {
     // v161：只读云端纯档（_mergeCloudCheckins 维护的 state.cloudCheckins），
     // 不再从混合的 state.checkins 里挑 fromCloud —— 那样会被"本机更优"的
     // 合并规则挡住：本机有一条旧残留，后台的真实记录反而进不来。
     const cloud = this.state.cloudCheckins || {};
-    return cloud[sid + this._weekTag() + '_d' + di] || null;
+    const w = this._weekIdx() + (weekOffset || 0);
+    const tag = w > 0 ? '_w' + w : '';
+    const suffix = tag + '_d' + di;
+    const direct = cloud[sid + suffix];
+    if (direct) return direct;
+    // v263：同一个孩子换手机会留下多个 s<时间戳> 编号；后台行已经按手机号 /
+    // 姓名认领到名单号，但游戏页 / 老师端拿到的 sid 可能是另一台设备的旧号。
+    // 按同一把认领规则把等价编号的卡取过来，谁更完整听谁的 —— 不能因为设备
+    // 号换了就把“已打卡”看成“没打卡”。
+    const me = (this.state.students || []).find(s => s.id === sid)
+      || (this.state.students || []).find(s => s.phone === this.state.phone);
+    const canon = this._rosterIdFor(sid, me && me.name, me && me.class, me && me.phone);
+    let best = null;
+    Object.keys(cloud).forEach(k => {
+      if (k.length <= suffix.length || k.slice(-suffix.length) !== suffix) return;
+      const r = cloud[k];
+      if (!r) return;
+      const rid = this._rosterIdFor(r.studentId, r.studentName, r.studentClass, r.studentPhone);
+      if (rid !== canon) return;
+      if (!best || this._ckRecBetter(r, best)) best = r;
+    });
+    return best;
   },
 
   // ===== v189：打卡表的"实时"三件套 =====================================
@@ -4036,10 +4084,12 @@ const App = {
   },
 
   // 每一天：几个人打了卡（done）、几个人正在做（partial）、一共几个人。
-  _ckDayCounts(roster, di) {
+  _ckDayCounts(roster, di) { return this._ckDayCountsWeek(roster, di, 0); },
+
+  _ckDayCountsWeek(roster, di, weekOffset) {
     let done = 0, part = 0, rated = 0, rateSum = 0;
     (roster || []).forEach(s => {
-      const ck = this._clsCk(s.id, di);
+      const ck = this._clsCkWeek(s.id, di, weekOffset);
       if (!ck) return;
       if (ck.done) done++;
       else part++;
@@ -4053,11 +4103,11 @@ const App = {
 
   // 表格最后一行：当天打卡 n/总人数。这一行就是家长要的那个"5"。
   // tail = 末尾那几列（老师端是「总完成 / 平均正确率」，学生端是「完成率」）。
-  _ckCountRow(roster, tail) {
+  _ckCountRow(roster, tail, weekOffset) {
     let html = '<tr class="ck-count-row"><td>当天打卡</td>';
     HOMEWORK_DATA.forEach((d, di) => {
-      const c = this._ckDayCounts(roster, di);
-      const future = this._ckDayPhase(di) === 'future';
+      const c = this._ckDayCountsWeek(roster, di, weekOffset);
+      const future = this._ckDayPhase(di, weekOffset) === 'future';
       const empty = !c.done && !c.part;
       html += '<td title="' + d.day_cn + '：已打卡 ' + c.done + ' 人'
         + (c.part ? '，进行中 ' + c.part + ' 人' : '') + '">'
@@ -6343,6 +6393,27 @@ const App = {
     }
   },
 
+  // v263：老师要能回头核对「上周五到底打没打」。以前打卡监控只显示当前周，
+  // 周一零点一过，上周的记录整屏消失，看着就像“打了卡还是没打卡”。
+  // 这里切周时现拉那一周的真实记录（只读，不改孩子端任何状态）。
+  async setCheckinWeek(offset, btn) {
+    const off = offset === -1 ? -1 : 0;
+    if (btn) { btn.disabled = true; }
+    this.state.ckWeekOffset = off;
+    try {
+      const week = this._weekIdx() + off;
+      const list = (this.state.classes || []).filter(Boolean);
+      if (!list.length && this.state.className) list.push(this.state.className);
+      for (let i = 0; i < list.length; i++) {
+        const rows = await Api.fetchCheckins({ klass: list[i], week: week });
+        if (Array.isArray(rows)) this._mergeCloudCheckins(rows);
+      }
+      this._ckPullAt = Date.now();
+    } catch (e) { /* 拉失败保留已经有的数据，绝不清空 */ }
+    if (btn) { btn.disabled = false; }
+    try { this.renderContent(); } catch (e) {}
+  },
+
   // 打卡监控里该出现的学生：**只认分过班的**，并且优先只取老师自己那个班。
   // 没配班级（极少数）时退回"所有分过班的学生"，绝不把未分配的测试号铺进表。
   _classRoster() {
@@ -7193,7 +7264,16 @@ const App = {
   },
 
   renderCheckin() {
+    const wo = this.state.ckWeekOffset === -1 ? -1 : 0;
     let html = '<h2 style="color:var(--primary-dark);margin-bottom:12px">📊 打卡监控</h2>';
+    // v263：本周 / 上周切换 —— 周一也能核对上周五那一格。
+    html += '<div class="mb-12" style="display:flex;gap:8px;align-items:center">'
+      + '<button class="btn ' + (wo === 0 ? 'btn-primary' : 'btn-outline') + ' btn-sm"'
+      + ' onclick="App.setCheckinWeek(0,this)">本周</button>'
+      + '<button class="btn ' + (wo === -1 ? 'btn-primary' : 'btn-outline') + ' btn-sm"'
+      + ' onclick="App.setCheckinWeek(-1,this)">上周</button>'
+      + '<span class="text-sub fs-12">' + (wo === 0 ? '看这周每天的打卡' : '看上周每天的打卡（含周五）') + '</span>'
+      + '</div>';
     html += this._checkinSyncStrip();
     html += this._ckLiveStrip();
     // v150：只显示**本班在册**的学生（老师 2026-10-23：「除了少儿英语A班的
@@ -7202,9 +7282,12 @@ const App = {
     // 五六十个测试号（小舟-Zoe 一堆）全铺在表里，真正的班级被淹掉。
     // v201：今天打过卡的同学连在一起排前面，没打卡的连在一起排后面，
     // 跟游戏页「今日打卡记录」同一口径，老师一眼就能数清谁打了谁没打。
+    // 统一读取口：_clsCk(s.id, di) 读本周；_clsCk(s.id, di, wo) 读指定周。
+    // 统计 / 表格 / 合计三处口径一致：_clsCk(s.id, di) 只认后台确认过的记录。
+    // v162 红线，v263 只加周号参数不改变口径。
     const todayIdx = this.getTodayWeekdayIdx();
     const roster = this._classRoster().slice().sort((a, b) => {
-      const ca = this._clsCk(a.id, todayIdx), cb = this._clsCk(b.id, todayIdx);
+      const ca = this._clsCkWeek(a.id, todayIdx, wo), cb = this._clsCkWeek(b.id, todayIdx, wo);
       const da = !!(ca && ca.done), db = !!(cb && cb.done);
       return da === db ? 0 : (da ? -1 : 1);
     });
@@ -7215,26 +7298,27 @@ const App = {
     roster.forEach(s => {
       HOMEWORK_DATA.forEach((d, di) => {
         // v161：只认后台确认过的记录（见 _clsCk 注释）
-        if (this._clsCk(s.id, di) && this._clsCk(s.id, di).done) totalDone++;
+        const ck = this._clsCkWeek(s.id, di, wo);
+        if (ck && ck.done) totalDone++;
         else totalUndone++;
       });
     });
     // v189：今天的打卡人数单独摆出来 —— 家长要的"周一有 5 个人打卡就显示 5"，
-    // 最常用的就是今天这一格。
-    const today = this._ckDayCounts(roster, this.getTodayWeekdayIdx());
+    // 最常用的就是今天这一格。v263：翻上周时这一格显示“周五打卡”。
+    const today = this._ckDayCountsWeek(roster, wo === -1 ? 4 : this.getTodayWeekdayIdx(), wo);
     html += '<div class="stat-box"><div class="num" style="color:var(--success)">' + totalDone + '</div><div class="label">已打卡</div></div>';
     html += '<div class="stat-box"><div class="num" style="color:var(--danger)">' + totalUndone + '</div><div class="label">未打卡</div></div>';
     html += '<div class="stat-box"><div class="num">' + Math.round(totalDone/(totalDone+totalUndone)*100) + '%</div><div class="label">完成率</div></div>';
-    html += '<div class="stat-box"><div class="num" style="color:var(--primary-dark)">' + today.done + '<span style="font-size:max(calc(12px*var(--fs-sm)),var(--fs-sm-min));color:var(--text-sub)">/' + today.total + '</span></div><div class="label">今天打卡</div></div>';
+    html += '<div class="stat-box"><div class="num" style="color:var(--primary-dark)">' + today.done + '<span style="font-size:max(calc(12px*var(--fs-sm)),var(--fs-sm-min));color:var(--text-sub)">/' + today.total + '</span></div><div class="label">' + (wo === -1 ? '上周五打卡' : '今天打卡') + '</div></div>';
     html += '</div>';
 
     // Table
     html += '<div class="card"><div class="checkin-table"><table class="data-table"><thead><tr><th>学生</th>';
     HOMEWORK_DATA.forEach((d, di) => {
-      const ph = this._ckDayPhase(di);
+      const ph = this._ckDayPhase(di, wo);
       html += '<th' + (ph === 'today' ? ' class="ck-th-today"' : '') + '>' + d.day_cn
         + (ph === 'today' ? '·今天' : '')
-        + '<br><span style="font-weight:400;font-size:max(calc(10px*var(--fs-sm)),var(--fs-sm-min));color:var(--text-sub,#888)">' + this.getDayDateLabel(di, 0) + '</span></th>';
+        + '<br><span style="font-weight:400;font-size:max(calc(10px*var(--fs-sm)),var(--fs-sm-min));color:var(--text-sub,#888)">' + this.getDayDateLabel(di, wo) + '</span></th>';
     });
     html += '<th>总完成</th><th>平均正确率</th></tr></thead><tbody>';
     roster.forEach(s => {
@@ -7242,18 +7326,21 @@ const App = {
       // v189：先算一遍再拼格子 —— 名字后面要标"本周还没上传过"，
       // 那正是家长看 Gary 那行一片叉时最需要的一句话。
       HOMEWORK_DATA.forEach((d, di) => {
-        const ck = this._clsCk(s.id, di);
+        const ck = this._clsCkWeek(s.id, di, wo);
         if (!ck) return;
         any = true;
         if (ck.done) doneCount++;
         if (ck.correctRate) { totalCorrect += ck.correctRate; correctCount++; }
       });
-      const _todayCk = this._clsCk(s.id, todayIdx);
+      const _todayCk = this._clsCkWeek(s.id, wo === -1 ? 4 : todayIdx, wo);
       html += '<tr><td>' + this._escHtml(s.name)
-        + (_todayCk && _todayCk.done ? ' <span class="ck-today-tag">今日已打卡</span>' : '')
-        + (any ? '' : ' <span class="ck-none-tag">本周未上传</span>') + '</td>';
+        + (_todayCk && _todayCk.done
+            ? (wo === -1 ? ' <span class="ck-today-tag">周五已打卡</span>'
+                        : ' <span class="ck-today-tag">今日已打卡</span>')
+            : '')
+        + (any ? '' : ' <span class="ck-none-tag">' + (wo === -1 ? '上周未上传' : '本周未上传') + '</span>') + '</td>';
       HOMEWORK_DATA.forEach((d, di) => {
-        html += '<td>' + this._ckCell(this._clsCk(s.id, di), di) + '</td>';
+        html += '<td>' + this._ckCell(this._clsCkWeek(s.id, di, wo), di, wo) + '</td>';
       });
       html += '<td>' + doneCount + '/' + HOMEWORK_DATA.length + '</td>';
       html += '<td>' + (correctCount > 0 ? Math.round(totalCorrect/correctCount) + '%' : '-') + '</td>';
@@ -7263,7 +7350,7 @@ const App = {
       (() => {
         let wk = 0;
         roster.forEach(s => HOMEWORK_DATA.forEach((d, di) => {
-          const ck = this._clsCk(s.id, di);
+          const ck = this._clsCkWeek(s.id, di, wo);
           if (ck && ck.done) wk++;
         }));
         return '<b class="ck-num">' + wk + '</b><span class="ck-of">人次</span>';
@@ -7271,12 +7358,12 @@ const App = {
       (() => {
         let sum = 0, cnt = 0;
         roster.forEach(s => HOMEWORK_DATA.forEach((d, di) => {
-          const ck = this._clsCk(s.id, di);
+          const ck = this._clsCkWeek(s.id, di, wo);
           if (ck && ck.correctRate) { sum += ck.correctRate; cnt++; }
         }));
         return cnt ? Math.round(sum / cnt) + '%' : '-';
       })(),
-    ]) + '</tfoot></table></div></div>';
+    ], wo) + '</tfoot></table></div></div>';
     html += '<p class="text-sub fs-12 mt-8">✓ 已完成　◐ 做了一部分　✗ 没有记录　· 还没到这一天。'
       + '最下面一行是每天实际打卡的人数（分母是本班在册人数），和谁登录、这个人自己打没打卡无关。</p>';
     return html;

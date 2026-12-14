@@ -2365,6 +2365,87 @@ const CHECKIN_COLS =
   'student_id, student_name, student_class, week_idx, day_idx, done, completed, ' +
   'answered, total, correct_rate, wrong_count, finish_time, updated_at, client_ver';
 
+// ===========================================================================
+// v263：打卡自愈 —— 后台拿“进度小账本”当第二只眼睛。
+//
+// 家长 2026-12-14：「打完卡总显示没打卡，上周五一样，昨天今天打卡了还是
+// 显示没打卡」。线上查到真身：孩子端的答题账本（/api/progress/report）已经
+// 收到 11/11 道答案，但 checkins 表里只留了 9/11 —— 最后两道题的打卡上报
+// 在弱网里丢了，而前面几条上报已经把这一天的卡写成 partial。孩子端再打开
+// App 也不一定会重报，老师端看到的就一直是“没打卡 / 做了一部分”。
+//
+// 铁律：只按**已经真实存在的答案**升级，绝不凭空造 done、不凑正确率。
+// 账本里 [模块,题号,对错,...] 按模块+题号去重，与客户端 buildCheckin 同口径。
+// 只在“账本比打卡记录更完整”时才 UPDATE，且只增不减（老快照压不回来）。
+// 读取时也跑一次，所以历史（上周五、昨天）不需要孩子重新打开 App 就能修好。
+// ===========================================================================
+async function reconcileCheckinFromProgress(db, row) {
+  try {
+    await ensureSupportTables(db);
+    const w = intOr(row.week_idx, 0), d = intOr(row.day_idx, -1);
+    if (d < 0 || d > 6) return row;
+    let p = null;
+    try {
+      p = await db.prepare(
+        'SELECT answers_json FROM student_progress WHERE student_id = ?1 AND week_idx = ?2 AND day_idx = ?3'
+      ).bind(String(row.student_id || ''), w, d).first();
+    } catch (e) {}
+    // 换手机 / 换浏览器会换编号，名字是稳定的第二把钥匙。
+    if (!p && row.student_name) {
+      try {
+        p = await db.prepare(
+          'SELECT answers_json FROM student_progress WHERE student_name = ?1 AND week_idx = ?2 AND day_idx = ?3 ORDER BY updated_at DESC'
+        ).bind(String(row.student_name), w, d).first();
+      } catch (e) {}
+    }
+    if (!p) return row;
+    const seen = {};
+    let total = 0, correct = 0;
+    try {
+      JSON.parse(p.answers_json || '[]').forEach(function (a) {
+        if (!Array.isArray(a) || a.length < 2) return;
+        const k = a[0] + ':' + a[1];
+        if (seen[k]) return;
+        seen[k] = true;
+        total++;
+        if (a[2]) correct++;
+      });
+    } catch (e) { return row; }
+    if (!total) return row;
+
+    const oldAnswered = intOr(row.answered, 0);
+    const oldDone = !!row.done;
+    const needTotal = intOr(row.total, 0);
+    const set = {};
+    const args = [];
+    if (total > oldAnswered) {
+      set.answered = 'answered = ?' + (args.length + 1); args.push(total);
+      set.correct_rate = 'correct_rate = ?' + (args.length + 1); args.push(Math.round(correct / total * 100));
+      set.wrong_count = 'wrong_count = ?' + (args.length + 1); args.push(total - correct);
+      row.answered = total;
+      row.correct_rate = Math.round(correct / total * 100);
+      row.wrong_count = total - correct;
+    }
+    // 题数未知时不能用“答满”推完成；题数已知才升 done（与 buildCheckin 同口径）。
+    if (!oldDone && needTotal > 0 && total >= needTotal) {
+      set.done = 'done = 1';
+      set.completed = "'full'";
+      row.done = true;
+      row.completed = 'full';
+    }
+    if (!Object.keys(set).length) return row;
+    args.push(String(row.student_id || ''), w, d);
+    await db.prepare(
+      'UPDATE checkins SET ' + Object.keys(set).map(k => set[k]).join(', ')
+      + ' WHERE student_id = ?' + (args.length - 2)
+      + ' AND week_idx = ?' + (args.length - 1) + ' AND day_idx = ?' + args.length
+    ).bind(...args).run();
+    return row;
+  } catch (e) {
+    return row;   // 自愈失败绝不影响打卡读取
+  }
+}
+
 function intOr(v, dflt) {
   const n = parseInt(v, 10);
   return Number.isFinite(n) && n >= 0 ? n : dflt;
@@ -2464,7 +2545,14 @@ async function checkinsApi(request, url, env) {
              WHERE student_class = ?1 AND week_idx = ?2
              ORDER BY student_name, day_idx`
           ).bind(cls, week).all();
-      const rows = ((r && r.results) || []).map(function (row) {
+      // v263：读出来的每一行都先跟进度账本对一次账（只升级不降级）。
+      // 这样上周五 / 昨天 / 今天丢过上报的卡，在老师一刷新时就自己好了，
+      // 不用再等孩子打开 App 重报。
+      const fresh = [];
+      for (const row of ((r && r.results) || [])) {
+        fresh.push(await reconcileCheckinFromProgress(db, row));
+      }
+      const rows = fresh.map(function (row) {
         return {
           student_id: row.student_id,
           student_name: row.student_name,
