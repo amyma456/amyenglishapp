@@ -1,0 +1,253 @@
+{
+  "day_cn": "周六",
+  "day_en": "Saturday",
+  "theme_cn": "敦煌数字保护 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 把敦煌搬上屏幕",
+  "spell_name": "今天学的词，敲一遍",
+  "speaking": [
+    {
+      "sentence": "Where are the Mogao Caves?",
+      "sentence_cn": "莫高窟在哪里？",
+      "options": [
+        "In Gansu",
+        "In Hainan",
+        "Near the sea",
+        "On a farm"
+      ],
+      "options_cn": [
+        "在甘肃",
+        "在海南",
+        "在海边",
+        "在农场"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "Mogao 按拼音读，Gansu 重音在 Gan",
+      "explanation_cn": "第一句 The Mogao Caves in Gansu，在甘肃，A 正确；其余都不对。",
+      "answer_cn_hint": "用 They are in… 说出位置。"
+    },
+    {
+      "sentence": "What are the caves famous for?",
+      "sentence_cn": "这些洞窟以什么闻名？",
+      "options": [
+        "Old wall paintings",
+        "Big factories",
+        "Snow mountains",
+        "Gold mines"
+      ],
+      "options_cn": [
+        "古老的壁画",
+        "大工厂",
+        "雪山",
+        "金矿"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "famous 里 fa 读 /ˈfeɪ/，paintings 重音在 paint",
+      "explanation_cn": "文中 famous for their old wall paintings，以古老壁画闻名，A 正确。",
+      "answer_cn_hint": "用 They are famous for… 说出闻名之处。"
+    },
+    {
+      "sentence": "What can hurt the murals?",
+      "sentence_cn": "什么会伤害壁画？",
+      "options": [
+        "Too many visitors",
+        "Digital copies",
+        "Big screens",
+        "Clean air"
+      ],
+      "options_cn": [
+        "太多游客",
+        "数字复制品",
+        "大屏幕",
+        "干净空气"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "visitors 重音在 vis，murals 里 mur 读 /ˈmjʊə/",
+      "explanation_cn": "第三句 too many visitors can hurt them，太多游客会伤害壁画，A 正确。",
+      "answer_cn_hint": "用 Too many… can hurt… 说出原因。"
+    },
+    {
+      "sentence": "How do workers keep the art safe?",
+      "sentence_cn": "工作人员怎样保护艺术？",
+      "options": [
+        "By making digital copies",
+        "By closing the caves forever",
+        "By painting over them",
+        "By taking them away"
+      ],
+      "options_cn": [
+        "通过制作数字复制品",
+        "永远关闭洞窟",
+        "在上面重画",
+        "把它们搬走"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "digital 重音在 di /ˈdɪdʒɪtl/，copies 里 co 读 /ˈkɒp/",
+      "explanation_cn": "工作人员用相机做数字复制品来保护艺术，A 正确；B 永远关闭、C 重画、D 搬走都不对。",
+      "answer_cn_hint": "用 By making… 说出保护办法。"
+    },
+    {
+      "sentence": "Where can we see the art on a screen?",
+      "sentence_cn": "我们能在哪里的屏幕上看到艺术？",
+      "options": [
+        "At home",
+        "Only inside a cave",
+        "On a ship",
+        "Under the sand"
+      ],
+      "options_cn": [
+        "在家里",
+        "只在洞窟里",
+        "在船上",
+        "在沙子下"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "screen 里 scr 连读 /skr/，at home 连读 /ət həʊm/",
+      "explanation_cn": "文中 on a screen at home，在家里的屏幕上就能看，A 正确。",
+      "answer_cn_hint": "用 We can see it at… 说出地点。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "cave",
+      "phonetic": "/keɪv/",
+      "meaning": "洞穴",
+      "emoji": "🕳️",
+      "example_en": "The old cave has colourful walls.",
+      "example_cn": "古老的洞穴里有彩色的墙。",
+      "hint_cn": "山里黑黑的、石头围成的地方",
+      "syllables": [
+        "cave"
+      ]
+    },
+    {
+      "word": "mural",
+      "phonetic": "/ˈmjʊərəl/",
+      "meaning": "壁画",
+      "emoji": "🎨",
+      "example_en": "The mural shows a flying dancer.",
+      "example_cn": "壁画上画着飞舞的仙女。",
+      "hint_cn": "画在墙上的大图画",
+      "syllables": [
+        "mu",
+        "ral"
+      ]
+    },
+    {
+      "word": "screen",
+      "phonetic": "/skriːn/",
+      "meaning": "屏幕",
+      "emoji": "📺",
+      "example_en": "We see the cave on a screen at home.",
+      "example_cn": "我们在家里的屏幕上看到洞窟。",
+      "hint_cn": "显示画面的那一面",
+      "syllables": [
+        "screen"
+      ]
+    },
+    {
+      "word": "copy",
+      "phonetic": "/ˈkɒpi/",
+      "meaning": "复制",
+      "emoji": "📄",
+      "example_en": "A digital copy keeps the art safe.",
+      "example_cn": "数字复制品让艺术安全地留下。",
+      "hint_cn": "照原样再做一份",
+      "syllables": [
+        "cop",
+        "y"
+      ]
+    },
+    {
+      "word": "brush",
+      "phonetic": "/brʌʃ/",
+      "meaning": "画笔",
+      "emoji": "🖌️",
+      "example_en": "She uses a fine brush to paint.",
+      "example_cn": "她用细细的画笔作画。",
+      "hint_cn": "蘸颜料画画的工具",
+      "syllables": [
+        "brush"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": "The Mogao Caves in Gansu are famous for their old wall paintings. These beautiful murals took many years to finish. But too many visitors can hurt them little by little. Workers now use cameras to make digital copies of every cave. People can see the art clearly on a screen at home. In this way, the old art will live for many more years.",
+    "passage_cn": "甘肃的莫高窟以古老的壁画闻名。这些美丽的壁画花了很多年才完成。但游客太多会一点点伤害它们。如今工作人员用相机为每个洞窟制作数字复制品。人们在家里就能在屏幕上清楚地看到这些艺术。这样，古老的艺术还能存续很多年。",
+    "questions": [
+      {
+        "question": "Where are the Mogao Caves?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "In Gansu",
+          "In Guangdong",
+          "Near the sea",
+          "In a town of Xinjiang"
+        ],
+        "answer": 0,
+        "explanation_cn": "第一句 in Gansu，在甘肃，选 A。方法：地点题找第一句地名。",
+        "explanation_en": "The Mogao Caves are in Gansu."
+      },
+      {
+        "question": "What can hurt the murals?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Too many visitors",
+          "Digital copies",
+          "Bright screens",
+          "Clean wind"
+        ],
+        "answer": 0,
+        "explanation_cn": "第三句 too many visitors can hurt them，太多游客会伤害壁画，选 A。",
+        "explanation_en": "Too many visitors can hurt the murals."
+      },
+      {
+        "question": "What do workers use to make copies?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Cameras",
+          "Paint brushes",
+          "Big knives",
+          "Paper boats"
+        ],
+        "answer": 0,
+        "explanation_cn": "第四句 use cameras to make digital copies，用相机做数字复制品，选 A。",
+        "explanation_en": "Workers use cameras to make digital copies."
+      },
+      {
+        "question": "Where can people see the art on a screen?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "At home",
+          "Only in a cave",
+          "On a ship",
+          "Under the sand"
+        ],
+        "answer": 0,
+        "explanation_cn": "第五句 on a screen at home，在家里的屏幕上，选 A。",
+        "explanation_en": "People can see the art on a screen at home."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "洞穴：c____ [填完整单词]",
+      "answer": "cave",
+      "explanation_cn": "cave 洞穴；a_e 读 /eɪ/。"
+    },
+    {
+      "question": "壁画：m____ [填完整单词]",
+      "answer": "mural",
+      "explanation_cn": "mu + ral；mur 读 /ˈmjʊə/。"
+    },
+    {
+      "question": "屏幕：s_____ [填完整单词]",
+      "answer": "screen",
+      "explanation_cn": "screen 屏幕；ee 读长音 /iː/。"
+    },
+    {
+      "question": "画笔：b____ [填完整单词]",
+      "answer": "brush",
+      "explanation_cn": "brush 画笔；sh 读 /ʃ/。"
+    }
+  ]
+}

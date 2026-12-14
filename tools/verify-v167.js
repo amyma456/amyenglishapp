@@ -82,11 +82,11 @@ section('4. 版本钉子 = 167');
 {
   const html = read('public/index.html');
   const sw = read('public/sw.js');
-  ok(/name="app-version" content="253"/.test(html), 'index.html app-version = 167');
-  ok((html.match(/\?v=253/g) || []).length === 11, 'index.html 11 处 ?v=253', (html.match(/\?v=253/g) || []).length);
+  ok(/name="app-version" content="262"/.test(html), 'index.html app-version = 167');
+  ok((html.match(/\?v=262/g) || []).length === 11, 'index.html 11 处 ?v=262', (html.match(/\?v=262/g) || []).length);
   ok(!/\?v=23[0-7]\b/.test(html), 'index.html 没有残留旧 ?v=');
-  ok(/var V = 253;/.test(sw), 'sw.js var V = 167');
-  ok(/amy-english-v253/.test(sw), 'sw.js CACHE_NAME = amy-english-v253');
+  ok(/var V = 262;/.test(sw), 'sw.js var V = 167');
+  ok(/amy-english-v262/.test(sw), 'sw.js CACHE_NAME = amy-english-v262');
   ok(!/amy-english-v23[0-7]\b/.test(sw), 'sw.js 没有残留旧缓存名');
 }
 

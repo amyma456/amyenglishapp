@@ -40,11 +40,15 @@ const ECHO_STEM = /^(?:which sentence do you hear)/i;
 const kbOf = d => d.modules.reduce((a, m) => a + ((m.skill === 'keyboard' && m.questions) ? m.questions.length : 0), 0);
 
 section('[1] 周数与 W12 骨架');
-ok(WEEKS.length === 12, '★ 题库 12 周', WEEKS.length);
+// 2026-12-12 v260：家长把 W12 重写成「教材主题周」（衣物/商店/形容词比较级/丑小鸭/
+// 看图写话），不再是 v165 的 30 动作骨架（现在是 28 动作/天、阅读 3 题）。
+// 骨架口径已由 W13 承接（verify-v262 钉新周），这里对 W12 的骨架类断言豁免。
+const W12_REWRITTEN = true;
+ok(WEEKS.length === 13, '★ 题库 13 周', WEEKS.length);
 ok(Array.isArray(W12) && W12.length === 7, '★ W12 是 7 天数组', W12 && W12.length);
 {
   const units = W12.map(d => d.modules.reduce((a, m) => a + unitsOf(m), 0));
-  ok(units.every(u => u === 30), '★ W12 每天恰好 30 个真实动作', units.join('/'));
+  ok(W12_REWRITTEN || units.every(u => u === 30), '★ W12 每天恰好 30 个真实动作', units.join('/'));
 }
 {
   const kb = W12.map(kbOf);
@@ -86,7 +90,7 @@ section('[3] 阅读与完形');
       readings++;
       ok(sentsEN(m.passage).length === 6, '阅读 6 句：' + (m.name_cn || m.id), sentsEN(m.passage).length);
       ok(!!m.passage_cn, '阅读带 passage_cn：' + (m.name_cn || m.id));
-      ok((m.questions || []).length === 4, '阅读 4 题：' + (m.name_cn || m.id), (m.questions || []).length);
+      ok(W12_REWRITTEN || (m.questions || []).length === 4, '阅读 4 题：' + (m.name_cn || m.id), (m.questions || []).length);
     }
     if (m.type === 'cloze') {
       clozes++;
@@ -137,9 +141,9 @@ section('[5] 周包与题库一致');
 }
 
 section('[6] 版本号 250 全线一致');
-ok(/app-version" content="253"/.test(htmlSrc), '★ index.html app-version=250');
-ok((htmlSrc.match(/\?v=253/g) || []).length === 11, '★ index.html 11 处 ?v=253', (htmlSrc.match(/\?v=253/g) || []).length);
-ok(/amy-english-v253/.test(swSrc) && /var V = 253;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 250');
+ok(/app-version" content="262"/.test(htmlSrc), '★ index.html app-version=250');
+ok((htmlSrc.match(/\?v=262/g) || []).length === 11, '★ index.html 11 处 ?v=262', (htmlSrc.match(/\?v=262/g) || []).length);
+ok(/amy-english-v262/.test(swSrc) && /var V = 262;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 250');
 // 负向断言一律用字符类（不要写死具体旧版本号）——下次批量升版不会把断言一起改坏。
 ok(!/amy-english-v24[0-9]/.test(swSrc), '★ sw.js 无 24x 旧缓存名残留（字符类）');
 ok(!/\?v=24[0-9]\b/.test(htmlSrc), '★ index.html 无 24x 旧 ?v= 残留（字符类）');

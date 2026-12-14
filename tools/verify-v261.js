@@ -35,12 +35,12 @@ function section(s) { console.log('\n' + s); }
 section('[1] 版本钉子 261 + 第 21 道门禁');
 const appVer = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(appVer === '261' && swV === '261', 'index.html / sw.js 都是 v261', appVer + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v261'/.test(sw), 'SW 缓存名 v261');
+ok(appVer === '262' && swV === '262', 'index.html / sw.js 都是 v261', appVer + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v262'/.test(sw), 'SW 缓存名 v261');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || []).map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '261'), '首页 11 处 ?v=261', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '262'), '首页 11 处 ?v=262', refs.length + ' 处');
 ok(/verify-v261\.js/.test(deploy) && /门禁 21\/21/.test(deploy), 'v261 接入发版门禁 21/21');
-ok(/二十一道发版门禁全部通过/.test(deploy), '部署脚本文案为二十一道');
+ok(/二十二道发版门禁全部通过/.test(deploy), '部署脚本文案为二十一道');
 ok(/verify-v260\.js/.test(deploy) && /门禁 20\/20/.test(deploy), '历史门禁 v260 (20/20) 保留');
 
 section('[2] _gatePass 持久标记三件套');

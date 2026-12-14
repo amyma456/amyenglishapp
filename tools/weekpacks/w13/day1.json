@@ -1,0 +1,203 @@
+{
+  "day_cn": "周二",
+  "day_en": "Tuesday",
+  "theme_cn": "海南自贸港 阅读 + 一般过去时（did/didn't）+ 自贸港听力 + 键盘拼写",
+  "reading_name": "阅读理解 · 海岛上自由贸易港",
+  "grammar_name": "语法 · 一般过去时：did / didn't",
+  "listening_name": "听力 · 自贸港的一天",
+  "spell_name": "阅读重点词，敲一遍",
+  "reading": {
+    "passage": "Hainan is a warm island in the south of China. It has blue sea and soft white sand. Now the whole island is a free trade port. Ships from many countries come and go every day. People can buy things from other lands more easily. Families also come here to enjoy the sun and the clean air.",
+    "passage_cn": "海南是中国南方一座温暖的岛。这里有蓝色的大海和柔软的白沙。如今全岛都是一个自由贸易港。来自许多国家的船只每天来来往往。人们可以更轻松地买到来自别国的东西。许多家庭也来这里享受阳光和干净的空气。",
+    "questions": [
+      {
+        "question": "What is Hainan?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "A warm island",
+          "A cold city",
+          "A high mountain",
+          "A big lake"
+        ],
+        "answer": 0,
+        "explanation_cn": "第一句 a warm island in the south of China，海南是温暖的岛，选 A。",
+        "explanation_en": "The first sentence says Hainan is a warm island."
+      },
+      {
+        "question": "What is Hainan now?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "A free trade port",
+          "A busy factory",
+          "A quiet village",
+          "A big farm"
+        ],
+        "answer": 0,
+        "explanation_cn": "第三句 the whole island is a free trade port，全岛是自贸港，选 A。",
+        "explanation_en": "Now the whole island is a free trade port."
+      },
+      {
+        "question": "What comes and goes every day?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Ships from many countries",
+          "Trains to the north",
+          "Snow and ice",
+          "Wild animals"
+        ],
+        "answer": 0,
+        "explanation_cn": "第四句 Ships from many countries come and go every day，选 A。",
+        "explanation_en": "Ships from many countries come and go every day."
+      },
+      {
+        "question": "Why do families come to Hainan?",
+        "qtype_cn": "推理判断",
+        "options": [
+          "To enjoy sun and clean air",
+          "To see snow",
+          "To work in mines",
+          "To study old caves"
+        ],
+        "answer": 0,
+        "explanation_cn": "最后一句 enjoy the sun and the clean air，家人来享受阳光和净空气，选 A。",
+        "explanation_en": "Families come to enjoy the sun and clean air, as the last sentence says."
+      }
+    ]
+  },
+  "grammar": [
+    {
+      "question": "— ___ you visit Hainan last year? — Yes, I did.",
+      "type": "choice",
+      "options": [
+        "Did",
+        "Do",
+        "Does",
+        "Were"
+      ],
+      "answer": 0,
+      "explanation_cn": "last year 是过去时，一般疑问句用 Did 开头；答句 Yes, I did 也提示用 Did。"
+    },
+    {
+      "question": "People ___ the free trade port many years ago.",
+      "type": "choice",
+      "options": [
+        "start",
+        "started",
+        "will start",
+        "are starting"
+      ],
+      "answer": 1,
+      "explanation_cn": "many years ago 是过去时间，动词用过去式 started。"
+    },
+    {
+      "question": "— What did you see on the island? — I ___ blue sea and white sand.",
+      "type": "choice",
+      "options": [
+        "see",
+        "saw",
+        "will see",
+        "am seeing"
+      ],
+      "answer": 1,
+      "explanation_cn": "问句 What did you see 是过去时，答句也用过去式 saw。"
+    },
+    {
+      "question": "Before the port opened, ships ___ (not / come) so often.",
+      "type": "fill",
+      "answer": "didn't come",
+      "explanation_cn": "过去时否定用 didn't + 动词原形 come。"
+    },
+    {
+      "question": "— ___ the workers finish the port in 2020? — Yes, they did.",
+      "type": "choice",
+      "options": [
+        "Did",
+        "Do",
+        "Does",
+        "Was"
+      ],
+      "answer": 0,
+      "explanation_cn": "in 2020 提示过去时，一般疑问句用 Did，后面 finish 用原形。"
+    },
+    {
+      "question": "— Did your family go to Hainan? — No, we ___.",
+      "type": "choice",
+      "options": [
+        "didn't",
+        "don't",
+        "doesn't",
+        "won't"
+      ],
+      "answer": 0,
+      "explanation_cn": "Did 开头的一般疑问句，否定回答用 No, we didn't。"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. How can people buy things from other lands now?",
+      "audio_text": "Boy: Mum, can we buy fruit from other countries now? Woman: Yes, dear. Hainan is a free trade port, so people can buy things from other lands more easily. Boy: Great! The ships come every day.",
+      "options": [
+        "More easily",
+        "Only on holidays",
+        "With great difficulty",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation_cn": "妈妈说 people can buy things from other lands more easily，现在买外国货更容易了。"
+    },
+    {
+      "question": "Listen to the dialogue. What does the girl see at the port?",
+      "audio_text": "Girl: Dad, look at all the big ships! Man: Yes, they come and go every day. Girl: I can see ships from many countries.",
+      "options": [
+        "Big ships",
+        "Snow mountains",
+        "Wild animals",
+        "Old caves"
+      ],
+      "answer": 0,
+      "explanation_cn": "女孩说 I can see ships from many countries，她看到许多大船。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "A big ship carries goods across the blue sea.",
+      "options": [
+        "🚢",
+        "🚗",
+        "🏔️",
+        "🌳"
+      ],
+      "picture_options": true,
+      "answer": 0,
+      "explanation_cn": "句子说大船载着货物驶过蓝海，所以选大船 🚢。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: Hainan has blue sea and soft white ___.",
+      "audio_text": "Hainan has blue sea and soft white sand.",
+      "answer": "sand",
+      "explanation_cn": "听到 soft white sand，空里填 sand。"
+    }
+  ],
+  "spell": [
+    {
+      "question": "港口：p____ [填完整单词]",
+      "answer": "port",
+      "explanation_cn": "port 港口；or 读 /ɔː/。"
+    },
+    {
+      "question": "轮船：s___ [填完整单词]",
+      "answer": "ship",
+      "explanation_cn": "ship 轮船；sh 读 /ʃ/。"
+    },
+    {
+      "question": "岛屿：i____ [填完整单词]",
+      "answer": "island",
+      "explanation_cn": "is + land；s 不发音。"
+    },
+    {
+      "question": "贸易：t____ [填完整单词]",
+      "answer": "trade",
+      "explanation_cn": "trade 贸易；a_e 读 /eɪ/。"
+    }
+  ]
+}

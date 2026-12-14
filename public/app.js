@@ -789,7 +789,7 @@ const App = {
     box.className = 'amy-stuck-relief';
     const why = {
       tts_no_sound: '没听见示范声音', mic_failed: '麦克风打不开',
-      transcribe_failed: '没听清你说的', read_stuck: '这道题老读不过',
+      transcribe_failed: '没听出来你说的', read_stuck: '这道题老读不过',
       gate_stuck: '这道题过不去', sync_failed: '同步出了点问题',
     }[type] || '卡住了';
     box.innerHTML = '<div class="asr-title">😣 遇到点麻烦：' + this._escHtml(why) + '</div>'
@@ -9739,7 +9739,12 @@ const App = {
     const raw = String(s).toLowerCase()
       .replace(/(\d+)/g, function(_, d) { return ' ' + self._spellNumber(d) + ' '; })
       .replace(/[^a-z'\s]/g, ' ')
-      .split(/\s+/).filter(Boolean);
+      .split(/\s+/).filter(Boolean)
+      // v262：引号上的撇号不算词的一部分 —— 'not / expensive' 的撇号只是引号，
+      // 得剥掉才和 _readTokens 的显示格子对得上（否则一格显示 not、整句却是
+      // 'not，逐词上色整体错位）。词中间的撇号（don't）不受影响。
+      .map(function(w) { return w.replace(/^'+|'+$/g, ''); })
+      .filter(Boolean);
     // 缩写摊平放在最后一步：_readTokens 也是逐词调这里，所以显示格子的
     // data-n 会自动跟着变成 2（"What's" 占两个词位），高亮与判分仍然对齐
     // —— tools/verify-read-tokens.js 守着这条一致性。

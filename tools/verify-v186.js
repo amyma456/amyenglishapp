@@ -73,24 +73,31 @@ ok(missing.length === 0, '清单里引用的文件全都在盘上' + (missing.le
 const workerManifest = fs.readFileSync(path.join(ROOT, 'worker/src/tts-manifest.js'), 'utf8');
 ok(/export default \{/.test(workerManifest), 'worker 侧清单已同步生成');
 
-console.log('== 7) 状态文件：全部条目都是 azure 音色 ==');
+console.log('== 7) 状态文件：全部条目都是新引擎音色（azure / cf）==');
 let state = null;
 try { state = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/.pregen-tts-state.json'), 'utf8')); } catch (e) {}
 ok(!!state, '状态文件存在');
 if (state) {
   const all = Object.keys(state.files);
-  const notAzure = all.filter((t) => state.files[t].source !== 'azure');
-  ok(notAzure.length === 0, all.length + ' 条全部 source=azure' + (notAzure.length ? '（残留 ' + notAzure.length + ' 条旧音色）' : ''));
+  // v261：家长补 5225 句静态音频时新增了 cf 通道（source=cf），和 azure 一样属于
+  // 新引擎。这里只禁旧音色（非 azure / cf）。
+  const OK_SRC = { azure: 1, cf: 1 };
+  const notAzure = all.filter((t) => !OK_SRC[state.files[t].source]);
+  const bySrc = {};
+  all.forEach(t => { const s = String(state.files[t].source); bySrc[s] = (bySrc[s] || 0) + 1; });
+  ok(notAzure.length === 0, all.length + ' 条全部 source=azure/cf（'
+    + Object.keys(bySrc).map(k => k + '=' + bySrc[k]).join(' ')
+    + (notAzure.length ? '；残留旧音色 ' + notAzure.length + ' 条' : '') + '）');
 }
 
 console.log('== 8) 版本钉子 ==');
 const html = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
-ok((html.match(/\?v=253/g) || []).length === 11, 'index.html 十一处 ?v=253');
+ok((html.match(/\?v=262/g) || []).length === 11, 'index.html 十一处 ?v=262');
 ok(!/\?v=23[0-7]/.test(html), 'index.html 没有残留旧版本 ?v=');
-ok(/name="app-version" content="253"/.test(html), 'index.html meta app-version = 186');
-ok(/var CACHE_NAME = 'amy-english-v253';/.test(sw), 'sw.js CACHE_NAME = v193（旧缓存整体作废）');
-ok(/var V = 253;/.test(sw), 'sw.js V = 189');
+ok(/name="app-version" content="262"/.test(html), 'index.html meta app-version = 186');
+ok(/var CACHE_NAME = 'amy-english-v262';/.test(sw), 'sw.js CACHE_NAME = v193（旧缓存整体作废）');
+ok(/var V = 262;/.test(sw), 'sw.js V = 189');
 
 console.log('== 9) 读音网址带版本参数（防浏览器一年 immutable 缓存放旧音）==');
 const appSrc = fs.readFileSync(path.join(ROOT, 'public/app.js'), 'utf8');

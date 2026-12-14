@@ -1,0 +1,253 @@
+{
+  "day_cn": "周一",
+  "day_en": "Monday",
+  "theme_cn": "光伏治沙 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 沙漠里的蓝色板子",
+  "spell_name": "今天学的词，敲一遍",
+  "speaking": [
+    {
+      "sentence": "What can you see in the Kubuqi Desert now?",
+      "sentence_cn": "现在在库布其沙漠里你能看到什么？",
+      "options": [
+        "Rows of blue solar panels",
+        "Big ships on the sea",
+        "Snow on high mountains",
+        "Old caves in the hills"
+      ],
+      "options_cn": [
+        "一排排蓝色的太阳能板",
+        "海上的大船",
+        "高山上的雪",
+        "山里的古老洞窟"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "solar 重音在首音节 /ˈsəʊlə/，panel 里 a 读短音 /æ/，desert 重音在 de",
+      "explanation_cn": "问沙漠里能看到什么。库布其沙漠如今立着一排排蓝色太阳能板，A 正确；B 船、C 雪、D 洞窟都不在沙漠里。",
+      "answer_cn_hint": "用 I can see… 说出成排的蓝色太阳能板。"
+    },
+    {
+      "sentence": "How do solar panels help the desert?",
+      "sentence_cn": "太阳能板怎样帮助沙漠？",
+      "options": [
+        "They make clean power and keep the sand",
+        "They make the soil dry",
+        "They cut down all the trees",
+        "They bring more sand"
+      ],
+      "options_cn": [
+        "它们发出清洁电力并挡住沙子",
+        "它们让土壤变干",
+        "它们砍掉所有树",
+        "它们带来更多沙子"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "keep the sand 里 keep 与 sand 连读，power 里 ow 读 /aʊ/",
+      "explanation_cn": "太阳能板发电、挡风固沙，A 说出了两个好处；B 变干、C 砍树、D 带沙都不对。",
+      "answer_cn_hint": "用 They make… and keep… 说出发电和固沙。"
+    },
+    {
+      "sentence": "Why do farmers grow plants under the panels?",
+      "sentence_cn": "农民为什么在板子下面种植物？",
+      "options": [
+        "For more shade and wetter soil",
+        "For building new houses",
+        "For making paper",
+        "For feeding the birds"
+      ],
+      "options_cn": [
+        "为了更多阴凉和更湿的土壤",
+        "为了盖新房",
+        "为了造纸",
+        "为了喂鸟"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "wetter 双写 t 读 /ˈwetə/，soil 与 oil 押韵 /ɔɪ/",
+      "explanation_cn": "板下种植物能增加阴凉、保持土壤湿润，A 正确；B 盖房、C 造纸、D 喂鸟都不合文意。",
+      "answer_cn_hint": "用 For more… and… 说出阴凉和湿土。"
+    },
+    {
+      "sentence": "Is solar power clean energy?",
+      "sentence_cn": "太阳能是清洁能源吗？",
+      "options": [
+        "Yes, it makes no dirty smoke",
+        "No, it burns coal",
+        "No, it makes much sand",
+        "Yes, but only at night"
+      ],
+      "options_cn": [
+        "是的，它不冒脏烟",
+        "不，它烧煤",
+        "不，它制造很多沙子",
+        "是的，但只在夜里"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "energy 重音在 en /ˈenədʒi/，clean 里 ea 读长音 /iː/",
+      "explanation_cn": "太阳能发电不烧煤、不冒烟，是清洁能源，A 正确；B 烧煤、C 造沙、D 只在夜里都不对。",
+      "answer_cn_hint": "用 Yes, it makes no… 说清洁的理由。"
+    },
+    {
+      "sentence": "What will the old desert look like in the future?",
+      "sentence_cn": "这片古老的沙漠将来会是什么样？",
+      "options": [
+        "Greener, with more plants",
+        "All white with snow",
+        "Full of tall buildings",
+        "Covered by the sea"
+      ],
+      "options_cn": [
+        "更绿，有更多植物",
+        "被雪覆盖一片白",
+        "满是高楼",
+        "被大海淹没"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "future 里 fu 读 /ˈfjuː/，greener 的 ee 读长音 /iː/",
+      "explanation_cn": "文中说绿色正慢慢回到沙漠，将来会更绿、有更多植物，A 正确；其余都不符。",
+      "answer_cn_hint": "用 It will be greener with… 描述未来。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "panel",
+      "phonetic": "/ˈpænl/",
+      "meaning": "面板",
+      "emoji": "🪟",
+      "example_en": "A solar panel turns sunshine into power.",
+      "example_cn": "一块面板把阳光变成电力。",
+      "hint_cn": "太阳能板上那一块块深色的方格",
+      "syllables": [
+        "pa",
+        "nel"
+      ]
+    },
+    {
+      "word": "solar",
+      "phonetic": "/ˈsəʊlə/",
+      "meaning": "太阳能的",
+      "emoji": "☀️",
+      "example_en": "Solar power is clean and never runs out.",
+      "example_cn": "太阳能是干净的，而且用不完。",
+      "hint_cn": "和太阳有关、能发电的",
+      "syllables": [
+        "so",
+        "lar"
+      ]
+    },
+    {
+      "word": "root",
+      "phonetic": "/ruːt/",
+      "meaning": "根部",
+      "emoji": "🌱",
+      "example_en": "The plant's root grows deep into the sand.",
+      "example_cn": "植物的根部深深扎进沙子里。",
+      "hint_cn": "植物埋在土里、吸收水分的部分",
+      "syllables": [
+        "root"
+      ]
+    },
+    {
+      "word": "shade",
+      "phonetic": "/ʃeɪd/",
+      "meaning": "阴凉",
+      "emoji": "⛱️",
+      "example_en": "Trees give shade to the plants below.",
+      "example_cn": "树给下面的植物带来阴凉。",
+      "hint_cn": "太阳晒不到、凉凉的地方",
+      "syllables": [
+        "shade"
+      ]
+    },
+    {
+      "word": "bright",
+      "phonetic": "/braɪt/",
+      "meaning": "明亮的",
+      "emoji": "💡",
+      "example_en": "The bright sun shines over the desert.",
+      "example_cn": "明亮的太阳照在沙漠上。",
+      "hint_cn": "光线很强、很亮的",
+      "syllables": [
+        "bright"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": "Kubuqi Desert in Inner Mongolia was once a place of moving sand. Now rows of blue solar panels stand across the land. The panels make clean power and also keep the wind from carrying sand away. Under the panels, farmers grow grass and small plants. More plants mean more shade and wetter soil. Green is slowly returning to the old desert.",
+    "passage_cn": "内蒙古的库布其沙漠曾经是流沙遍地的地方。如今一排排蓝色的太阳能板立在大地上。这些板子发出清洁的电力，也挡住风、不让沙子被吹走。板子下面，农民种上草和小植物。植物越多，阴凉越多，土壤也越湿。绿色正慢慢回到这片古老的沙漠。",
+    "questions": [
+      {
+        "question": "Where is the Kubuqi Desert?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "In Inner Mongolia",
+          "In Guangdong",
+          "In Sichuan",
+          "In Hainan"
+        ],
+        "answer": 0,
+        "explanation_cn": "第一句 in Inner Mongolia 直接给出位置，选 A。方法：地点题在第一句找地名。",
+        "explanation_en": "The first sentence says the desert is in Inner Mongolia."
+      },
+      {
+        "question": "What do the solar panels do?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Make clean power and keep the sand",
+          "Carry the sand away",
+          "Make the soil dry",
+          "Hide the green plants"
+        ],
+        "answer": 0,
+        "explanation_cn": "第三句 make clean power and also keep the wind from carrying sand away，发电又固沙，选 A。",
+        "explanation_en": "They make power and stop the wind from carrying sand away."
+      },
+      {
+        "question": "What grows under the panels?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Grass and small plants",
+          "Tall trees",
+          "Rice and wheat",
+          "Sea animals"
+        ],
+        "answer": 0,
+        "explanation_cn": "第四句 farmers grow grass and small plants，种的是草和小植物，选 A。",
+        "explanation_en": "Farmers grow grass and small plants under the panels."
+      },
+      {
+        "question": "In 'wetter soil', what does 'wetter' mean?",
+        "qtype_cn": "词义猜测",
+        "options": [
+          "More dry",
+          "More wet",
+          "More hot",
+          "More dark"
+        ],
+        "answer": 1,
+        "explanation_cn": "植物多了土壤更湿，wet 是「湿的」，wetter 是「更湿的」，选 B。方法：联系上句的 plants 猜比较级。",
+        "explanation_en": "More plants make the soil hold water, so it is wetter."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "面板：p_____ [填完整单词]",
+      "answer": "panel",
+      "explanation_cn": "pa + nel；a 读短音 /æ/。"
+    },
+    {
+      "question": "根部：r____ [填完整单词]",
+      "answer": "root",
+      "explanation_cn": "root 根部；oo 读长音 /uː/。"
+    },
+    {
+      "question": "阴凉：s____ [填完整单词]",
+      "answer": "shade",
+      "explanation_cn": "shade 阴凉；a_e 读长音 /eɪ/。"
+    },
+    {
+      "question": "明亮的：b_____ [填完整单词]",
+      "answer": "bright",
+      "explanation_cn": "bright 明亮的；igh 读 /aɪ/。"
+    }
+  ]
+}

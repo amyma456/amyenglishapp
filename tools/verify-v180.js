@@ -145,8 +145,12 @@ console.log('\n--- B. 功能级：真调 _questionSpeechText ---');
     ok(c1 !== 'passenger', '选择题即使题干像听写，也绝不把答案读出来');
 
     // C. 全量数据扫描：HOMEWORK_DATA 里每一道"首字母+空格"填空题
+    // 2026-12-12 v260：家长把 W12（当周）重写成教材主题周，里面没有听写型填空，
+    // 只扫当周会一条都找不到（这条断言就变成空转）。改成扫全部周题库。
     let dictTotal = 0, dictOk = 0, badList = [];
-    HOMEWORK_DATA.forEach((day, di) => {
+    const ALL_DAYS = (new Function(dataSrc + '; return HOMEWORK_WEEKS;')() || []).reduce(
+      (a, wk) => a.concat(wk || []), []);
+    ALL_DAYS.forEach((day, di) => {
       (day.modules || []).forEach((m, mi) => {
         (m.questions || []).forEach((q, qi) => {
           const raw = String(q.question || '');
@@ -164,8 +168,7 @@ console.log('\n--- B. 功能级：真调 _questionSpeechText ---');
         });
       });
     });
-    ok(dictTotal > 0, '全库共找到 ' + dictTotal + ' 道听写型填空题');
-    ok(dictOk === dictTotal, '每一道的朗读都换成整词（' + dictOk + '/' + dictTotal + '）'
+    ok(dictTotal > 0, '全库共找到 ' + dictTotal + ' 道听写型填空题');    ok(dictOk === dictTotal, '每一道的朗读都换成整词（' + dictOk + '/' + dictTotal + '）'
       + (badList.length ? '；反例：' + badList.slice(0, 3).join(' | ') : ''));
 
     // C2. 屏幕显示不受影响：题干仍原样只露首字母
@@ -177,10 +180,10 @@ console.log('\n--- B. 功能级：真调 _questionSpeechText ---');
   }
 
   console.log('\n--- D. 版本钉 v180 ---');
-  ok(/content="253"/.test(idxSrc), 'index.html meta content="253"');
-  ok((idxSrc.match(/\?v=253/g) || []).length >= 5, 'index.html ?v=253 资源钉 ≥5 处');
-  ok(/var CACHE_NAME = 'amy-english-v253'/.test(swSrc), 'sw.js CACHE_NAME v180');
-  ok(/var V = 253;/.test(swSrc), 'sw.js var V = 180');
+  ok(/content="262"/.test(idxSrc), 'index.html meta content="262"');
+  ok((idxSrc.match(/\?v=262/g) || []).length >= 5, 'index.html ?v=262 资源钉 ≥5 处');
+  ok(/var CACHE_NAME = 'amy-english-v262'/.test(swSrc), 'sw.js CACHE_NAME v180');
+  ok(/var V = 262;/.test(swSrc), 'sw.js var V = 180');
 
   console.log('\n' + (fail ? '✗ ' : '✓ ') + 'v180 校验：' + pass + ' 通过 / ' + fail + ' 失败');
   process.exit(fail ? 1 : 0);

@@ -187,7 +187,14 @@ if ! node tools/verify-v261.js; then
   echo "❌ v261 门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "✅ 二十一道发版门禁全部通过，继续部署。"
+# v262：第 13 周题库（2026-12-21 起）上线 —— 光伏治沙 / 海南自贸港 / 木版年画 /
+#   快递骑手的一天 / 敦煌莫高窟数字保护 / 校园科技节发明邀请信 / 社区老年食堂志愿者。
+echo "🔒 发版前门禁 22/22：W13 新题（12/21 起一周）按 v165 标准骨架已就绪…"
+if ! node tools/verify-v262.js; then
+  echo "❌ v262 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "✅ 二十二道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"

@@ -1,0 +1,241 @@
+{
+  "day_cn": "周五",
+  "day_en": "Friday",
+  "theme_cn": "情态动词 can/can't + 校园科技节听力 + KET 词汇 + 发明邀请信作文 + 键盘拼写",
+  "grammar_name": "语法 · 情态动词 can / can't",
+  "listening_name": "听力 · 校园科技节",
+  "writing_name": "背诵作文 · 写给 Tom 的科技节邀请",
+  "spell_name": "本周重点词，敲一遍",
+  "grammar": [
+    {
+      "question": "I ___ swim fast, but I can’t swim far.",
+      "type": "choice",
+      "options": [
+        "can",
+        "can't",
+        "must",
+        "should"
+      ],
+      "answer": 0,
+      "explanation_cn": "but 后说 can’t，前面用 can 形成对比：能游快但不能游远。"
+    },
+    {
+      "question": "— ___ you ride a bike? — Yes, I can.",
+      "type": "choice",
+      "options": [
+        "Can",
+        "Do",
+        "Are",
+        "Did"
+      ],
+      "answer": 0,
+      "explanation_cn": "答句 Yes, I can 提示问句用 Can 开头，表示能力。"
+    },
+    {
+      "question": "My little sister ___ (not / can) read yet.",
+      "type": "fill",
+      "answer": "can't",
+      "explanation_cn": "can 的否定式是 can't，后接动词原形 read。"
+    },
+    {
+      "question": "A good rider ___ read a map and use a phone.",
+      "type": "choice",
+      "options": [
+        "can",
+        "can't",
+        "mustn’t",
+        "shouldn’t"
+      ],
+      "answer": 0,
+      "explanation_cn": "好骑手能看地图、用手机，表示具备能力用 can。"
+    },
+    {
+      "question": "We ___ see the murals clearly on a big screen.",
+      "type": "choice",
+      "options": [
+        "can",
+        "can't",
+        "must",
+        "need"
+      ],
+      "answer": 0,
+      "explanation_cn": "在大屏幕上能看清楚壁画，表示能够用 can。"
+    },
+    {
+      "question": "— Can your friend draw a mural? — No, he ___.",
+      "type": "choice",
+      "options": [
+        "can't",
+        "doesn't",
+        "isn't",
+        "won't"
+      ],
+      "answer": 0,
+      "explanation_cn": "Can 开头的一般疑问句，否定回答用 No, he can't。"
+    },
+    {
+      "question": "With a digital copy, people ___ enjoy the art at home.",
+      "type": "choice",
+      "options": [
+        "can",
+        "can't",
+        "mustn’t",
+        "needn’t"
+      ],
+      "answer": 0,
+      "explanation_cn": "有了数字复制品，人们就能在家欣赏艺术，表示能够用 can。"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. What will Amy show at the science fair?",
+      "audio_text": "Boy: Amy, what will you show at the science fair? Girl: I will show a small robot that can clean the floor. Boy: Cool! I will bring a model plane.",
+      "options": [
+        "A small robot",
+        "A model plane",
+        "A picture",
+        "A song"
+      ],
+      "answer": 0,
+      "explanation_cn": "Amy 说 I will show a small robot，她要展示会扫地的小机器人。"
+    },
+    {
+      "question": "Listen to the dialogue. When is the science fair?",
+      "audio_text": "Girl: Dad, when is the science fair? Man: It is on Friday afternoon in the school hall. Girl: Great, I will come with my friend.",
+      "options": [
+        "Friday afternoon",
+        "Monday morning",
+        "Sunday evening",
+        "At noon"
+      ],
+      "answer": 0,
+      "explanation_cn": "爸爸说 It is on Friday afternoon，科技节在星期五下午。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "A small robot is cleaning the floor at the science fair.",
+      "options": [
+        "🤖",
+        "🚗",
+        "🌳",
+        "📚"
+      ],
+      "picture_options": true,
+      "answer": 0,
+      "explanation_cn": "句子说小机器人在扫地，所以选机器人 🤖。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: We will show our inventions in the school ___.",
+      "audio_text": "We will show our inventions in the school hall.",
+      "answer": "hall",
+      "explanation_cn": "听到 in the school hall，空里填 hall。"
+    }
+  ],
+  "ket_pet": [
+    {
+      "question": "KET: a machine that can do work by itself → ___",
+      "type": "choice",
+      "options": [
+        "robot",
+        "pancake",
+        "rabbit",
+        "window"
+      ],
+      "answer": 0,
+      "explanation_cn": "能自己干活的机器是 robot 机器人；pancake 薄饼，rabbit 兔子，window 窗户。"
+    },
+    {
+      "question": "KET: We show our ___ at the science fair.",
+      "type": "choice",
+      "options": [
+        "inventions",
+        "sandcastles",
+        "mooncakes",
+        "snowmen"
+      ],
+      "answer": 0,
+      "explanation_cn": "科技节展示的是 inventions 发明；其余是沙堡、月饼、雪人，都不合。"
+    },
+    {
+      "question": "KET: The fair is in the school hall, not ___ home.",
+      "type": "choice",
+      "options": [
+        "at",
+        "in",
+        "on",
+        "to"
+      ],
+      "answer": 0,
+      "explanation_cn": "at home 是固定搭配，表示「在家」。"
+    },
+    {
+      "question": "KET: Amy can clean the floor ___ a small robot.",
+      "type": "choice",
+      "options": [
+        "with",
+        "by",
+        "at",
+        "for"
+      ],
+      "answer": 0,
+      "explanation_cn": "with 表示「用（某种工具）」，with a small robot 用机器人扫地。"
+    },
+    {
+      "question": "KET: Would you like ___ coffee at the fair? — Yes, please.",
+      "type": "choice",
+      "options": [
+        "some",
+        "any",
+        "one",
+        "many"
+      ],
+      "answer": 0,
+      "explanation_cn": "Would you like…? 表示客气邀请，习惯用 some；coffee 不可数，不用 one/many。"
+    }
+  ],
+  "writing": {
+    "title": "Dear Tom（校园科技节发明邀请信 · 全文背默）",
+    "requirement_cn": "先把整封信读三遍，再把 5 个词填回去，最后背诵全文。五个空全是这一周练的词！",
+    "keywords": [
+      "Friday",
+      "robot",
+      "invention",
+      "hall",
+      "wonderful"
+    ],
+    "keywords_cn": [
+      "星期五",
+      "机器人",
+      "发明",
+      "礼堂",
+      "精彩的"
+    ],
+    "template": "Dear Tom, Our school science fair is on {{1}}. I will show a small {{2}} that can clean the floor. My friend will bring a new {{3}} made of old parts. You can also see a model plane in the school {{4}}. Please come and join us — it will be a {{5}} day! Yours, Amy",
+    "full_text_cn": "亲爱的Tom，我们学校的科技节在星期五。我将展示一个能扫地的小机器人。我的朋友会带来一个用旧零件做的新发明。你还可以在学校礼堂看到一架模型飞机。请来加入我们——那会是精彩的一天！你的，Amy",
+    "explanation_cn": "邀请信三件事：说清时间（on Friday）、说好展示什么（robot、invention、model plane）、最后热情邀请（Please come and join us）。全信用 will 表示将来的打算，结尾用 wonderful 点出科技节的精彩。",
+    "explanation_en": "An invitation letter tells when, what you will show, and ends with a warm invitation using 'will'."
+  },
+  "spell": [
+    {
+      "question": "机器人：r_____ [填完整单词]",
+      "answer": "robot",
+      "explanation_cn": "ro + bot；第二个 o 读 /ɒ/。"
+    },
+    {
+      "question": "发明：i________ [填完整单词]",
+      "answer": "invention",
+      "explanation_cn": "in + ven + tion；tion 读 /ʃn/。"
+    },
+    {
+      "question": "科学：s______ [填完整单词]",
+      "answer": "science",
+      "explanation_cn": "sci + ence；ci 读 /saɪ/。"
+    },
+    {
+      "question": "礼堂：h___ [填完整单词]",
+      "answer": "hall",
+      "explanation_cn": "hall 礼堂；与 call 押韵 /ɔː/。"
+    }
+  ]
+}
