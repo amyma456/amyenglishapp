@@ -32,14 +32,14 @@ async function main() {
   const deploy = read('tools/deploy-cf.sh');
 
   console.log('[1] 版本号 248');
-  ok(/app-version" content="263"/.test(html), 'index.html 已是 v248');
-  ok((html.match(/\?v=263/g) || []).length === 11, '首页 11 处脚本引用都是 ?v=263');
+  ok(/app-version" content="265"/.test(html), 'index.html 已是 v248');
+  ok((html.match(/\?v=265/g) || []).length === 11, '首页 11 处脚本引用都是 ?v=265');
   ok(!/\?v=247/.test(html), '没有残留 ?v=247');
-  ok(/var CACHE_NAME = 'amy-english-v263';/.test(sw) && /var V = 263;/.test(sw),
+  ok(/var CACHE_NAME = 'amy-english-v265';/.test(sw) && /var V = 265;/.test(sw),
     'sw.js 缓存名 / 版本号已升');
   ok(/门禁 9\/17/.test(deploy) && /node tools\/verify-v248\.js/.test(deploy),
     'v248 已接入发版门禁 9/17');
-  ok(/二十三道发版门禁全部通过/.test(deploy), '部署脚本文案同步为十八道');
+  ok(/二十五道发版门禁全部通过/.test(deploy), '部署脚本文案同步为十八道');
 
   console.log('[2] 服务端：留痕 / 体检 / 不再误删订阅');
   ok(/CREATE TABLE IF NOT EXISTS push_log/.test(worker), 'push_log 表已建');

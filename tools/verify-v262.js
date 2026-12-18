@@ -145,18 +145,18 @@ section('[5] 周包与题库一致');
 }
 
 section('[6] 版本号 262 全线一致');
-ok(/app-version" content="263"/.test(htmlSrc), '★ index.html app-version=262');
-ok((htmlSrc.match(/\?v=263/g) || []).length === 11, '★ index.html 11 处 ?v=263', (htmlSrc.match(/\?v=263/g) || []).length);
-ok(/amy-english-v263/.test(swSrc) && /var V = 263;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 262');
+ok(/app-version" content="265"/.test(htmlSrc), '★ index.html app-version=262');
+ok((htmlSrc.match(/\?v=265/g) || []).length === 11, '★ index.html 11 处 ?v=265', (htmlSrc.match(/\?v=265/g) || []).length);
+ok(/amy-english-v265/.test(swSrc) && /var V = 265;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 262');
 // 负向断言一律用字符类（不要写死具体旧版本号）——下次批量升版不会把断言一起改坏。
-ok(!/amy-english-v26[0-2]/.test(swSrc), '★ sw.js 无 26x 旧缓存名残留（字符类）');
+ok(!/amy-english-v26[0-3]/.test(swSrc), '★ sw.js 无 26x 旧缓存名残留（字符类）');
 ok(!/\?v=26[0-1]\b/.test(htmlSrc), '★ index.html 无 26x 旧 ?v= 残留（字符类）');
 ok(!/content="26[0-1]"/.test(htmlSrc), '★ index.html 无 26x 旧 meta 残留（字符类）');
 
 section('[7] 第 22 道发版门禁');
 ok(/verify-v262\.js/.test(deploySrc), 'deploy-cf.sh 接入 verify-v262.js');
 ok(/门禁 22\/22/.test(deploySrc), '门禁编号 22/22');
-ok(/二十三道发版门禁全部通过/.test(deploySrc), '部署脚本文案为二十二道');
+ok(/二十五道发版门禁全部通过/.test(deploySrc), '部署脚本文案为二十二道');
 ok(/verify-v261\.js/.test(deploySrc) && /门禁 21\/21/.test(deploySrc), '历史门禁 v261 (21/21) 保留');
 
 console.log('\n' + (fail === 0

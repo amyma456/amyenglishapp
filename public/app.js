@@ -712,6 +712,9 @@ const App = {
       // v256：系统判定真卡住 → 给学生一个「跳过这题继续」的自救出口。
       // 只在上报异常的这一刻出现，平时不显示，绝不碰正常门禁。
       try { this._showStuckRelief(type); } catch (e) {}
+      // v264：真卡住的题自己形成自愈 —— 不用老师点判过、也不用孩子点求救框，
+      // 一句最短提示直接到下一题（设备/网络类故障不在这里面，见 _autoHealStuck）。
+      try { this._autoHealStuck(type, { moduleIdx: mi, qIdx: qi, question: question }); } catch (e) {}
 
       const who = this._myWho();
       const dev = (typeof Api !== 'undefined' && Api && typeof Api.deviceInfo === 'function') ? Api.deviceInfo() : {};
@@ -868,6 +871,102 @@ const App = {
       const q = m && m.questions && m.questions[st.qi];
       return (q && (q.question || q.sentence || q.audio_text)) || '';
     } catch (e) { return ''; }
+  },
+
+  // ===== v264：老师判过即时生效 + 卡住的题自动自愈到下一题 ==================
+  // 家长 2026-12-15 原话：Matt 卡在「更瘦的：___ [填完整单词]」这类拼写题，
+  // 电脑端从异常打卡点了两次判过，学生那边还是卡着。
+  //
+  // 病根两条：
+  //   ① 判过只写云端 manual_passes 账本，学生端只在**登录 / 切回前台**时读一次；
+  //      而切回前台那次是 quiet=true（v246 为防"跳题"故意不重绘不跳），所以
+  //      老师在后台点完，孩子正在看的那一屏永远不变 —— 看着就像"后台不同步"。
+  //   ② 卡住求救框给了「跳过这题」出口，但要孩子自己点；点了老师还以为要再判。
+  //
+  // 修法（守 v138 不虚标、v225 不说"跳过/过"、v258 设备网络不误跳）：
+  //   · 只有"真过不去"的卡住（read_stuck/gate_stuck/mic_failed）才自动放行；
+  //     识别失败/没声音/同步失败是设备问题，绝不自动跳题。
+  //   · 老师判过在**新账本到达时**就地生效：不打断正在录音/朗读，等空闲那一轮
+  //     补亮按钮、推进位置；孩子不必重登、不必再点。
+  //   · 自愈提示只一句最短的话：'好了，下一题'。
+  _AUTO_HEAL_KINDS: { read_stuck: 1, gate_stuck: 1, mic_failed: 1 },
+  _autoHealDone: null,
+  _autoHealStuck(type, extra) {
+    if (!this._AUTO_HEAL_KINDS[type]) return;
+    if (this.isTeacher() || this.state.currentTab !== 'today') return;
+    // self_skip 是放行后的回执，绝不能再触发一次自愈。
+    if (type === 'self_skip') return;
+    const day = this.state.currentDay;
+    const steps = this._buildSteps(day) || [];
+    if (!steps.length) return;
+    const mi = extra && extra.moduleIdx, qi = extra && extra.qIdx;
+    const key = day + ':' + this.state.stepIdx + ':' + mi + ':' + qi;
+    this._autoHealDone = this._autoHealDone || {};
+    if (this._autoHealDone[key]) return;       // 同一道题只自愈一次，防连跳
+    this._autoHealDone[key] = 1;
+    // 已经过关的题不碰（正向证据：答案记了 or 已读落账）。
+    let solved = false;
+    try { solved = !!this._questionSolved(mi, qi, day); } catch (e) {}
+    if (solved) return;
+    // 静默放行：落账 + 记一笔给老师（self_skip 文案是"不用你处理"），不改门禁判据。
+    try { this._hideStuckRelief(); } catch (e) {}
+    if (mi !== undefined && mi !== null && qi !== undefined && qi !== null) {
+      try { this._markReadPass(day, mi, qi, 60); } catch (e) {}
+    }
+    try {
+      this._issue('self_skip',
+        '系统已自愈放行到下一题（' + type + '，不用等老师判过）',
+        { moduleIdx: mi, qIdx: qi, question: (extra && extra.question) || '', stepKind: '' });
+    } catch (e) {}
+    const nb = document.getElementById('stage-next-btn');
+    if (nb) { nb.disabled = false; nb.classList.add('nudge'); }
+    // 一句最短的话，不解释、不出现"跳过/过/不做"（守 v225）。
+    try { this.showToast('好了，下一题', 'info'); } catch (e) {}
+    const self = this;
+    setTimeout(function () {
+      try { self.nextStep(); } catch (e) {
+        if (self.state.stepIdx < (self._buildSteps(self.state.currentDay) || []).length) {
+          self.state.stepIdx++; self.renderContent();
+        }
+      }
+    }, 80);
+  },
+
+  // 老师判过落到云端后，把"当前这一题"就地放行。只补正向证据，不放宽判据。
+  // 正在朗读 / 录音时绝不打断（沿用 v246 的 audioBusy 口径），等下一轮同步再补。
+  _applyManualPassHere(p) {
+    if (!p || this.isTeacher() || this.state.currentTab !== 'today') return false;
+    const day = this.state.currentDay;
+    const week = this._weekIdx();
+    if (Number(p.week_idx) !== week || Number(p.day_idx) !== day) return false;
+    if (this._audioBusy() || (typeof Recorder !== 'undefined' && Recorder
+        && typeof Recorder.recording === 'function' && Recorder.recording())) return false;
+    const steps = this._buildSteps(day) || [];
+    const mi = Number(p.module_idx), qi = Number(p.q_idx);
+    let hit = false;
+    if (Number.isFinite(mi) && mi >= 0 && Number.isFinite(qi) && qi >= 0) {
+      this._markReadPass(day, mi, qi, Number(p.score) || 60);
+      if (typeof Api.adoptProgressAnswers === 'function') {
+        try { Api.adoptProgressAnswers(this._myStudentId(), day, [[mi, qi, 1, 'teacher']]); } catch (e) {}
+      }
+      for (let i = 0; i < steps.length; i++) {
+        if (steps[i].mi === mi && steps[i].qi === qi) {
+          const target = i + 1;
+          if (target > this.state.stepIdx && target <= steps.length) { this.state.stepIdx = target; hit = true; }
+          break;
+        }
+      }
+    }
+    const ps = Number(p.step_idx);
+    if (Number.isFinite(ps) && ps > this.state.stepIdx && ps < steps.length) {
+      this.state.stepIdx = ps; hit = true;
+    }
+    if (hit) {
+      this._savePos(day);
+      this.renderContent();
+      try { this.showToast('好了，下一题', 'info'); } catch (e) {}
+    }
+    return hit;
   },
 
   // v249：家长 2026-12-06 ——「别再画卡片了，把孩子卡住那一屏的真实图片
@@ -1099,7 +1198,15 @@ const App = {
       const store = this._posStore();
       const k = this._posKey(dayIdx);
       const rec = (store[k] && typeof store[k] === 'object') ? store[k] : {};
-      rec.stepIdx = this.state.stepIdx;
+      // v265：只准把坐标往大里写。这个函数据 v246 的"完成页自愈"调用，
+      // 一旦把 _todayDoneCount 误判成 ≤3（答题记录没认出来 / 换设备，
+      // 张梓苏"做了好多题又回到第一题"），就会把推进到几十题的坐标
+      // 强行写回第一题，且本机水位一起被拉低、再也回不来。
+      // 与 _savePos 同款单调闸：取历史最大值，绝不回写更小的位置。
+      const prev = this._getPos(dayIdx);
+      rec.stepIdx = (prev && typeof prev.stepIdx === 'number')
+        ? Math.max(prev.stepIdx, this.state.stepIdx)
+        : this.state.stepIdx;
       rec.at = Date.now();
       store[k] = rec;
       const raw = JSON.stringify(store);
@@ -1771,6 +1878,18 @@ const App = {
     // 坐标，绝不能低于手机号水位；越界时夹到最后一题，不送回第一题。
     const f = this._progressFloor(dayIdx);
     if (f > s) s = Math.min(f, Math.max(0, steps.length - 1));
+    // v265：再加一道闸 —— 张梓苏"做了好多题又回到第一题"：名单同步换 id /
+    // 换设备后 answers 认不出来，fromAnswers 推成第一题，_todayDoneCount 也假性
+    // 归零触发完成页自愈，把几十题的进度写回第 1 题。区分"真没做过"和"记录
+    // 丢了"靠水位：水位只增不减、按手机号锚定，f>3 说明确实做过很多，这时
+    // 本机存过的坐标(saved.stepIdx)同样是硬证据，取更靠后的、绝不后退。
+    // 水位低（真没做过的脏完成位）则保持原样，交给 v246 自愈按记录拉回。
+    if (saved && f > 3) {
+      const savedStep = Math.floor(saved.stepIdx);
+      if (isFinite(savedStep) && savedStep > s) {
+        s = Math.min(savedStep, Math.max(0, steps.length - 1));
+      }
+    }
     return s;
   },
 
@@ -5405,9 +5524,11 @@ const App = {
     // v201：老师端白名单 + 名单外登录通知走 worker 接口，不依赖 textdb
     // 同步是否成功 —— 云端那一路挂了，拦截通知也照样要送到老师手上。
     if (this.isTeacher()) { this._syncApprovedRoster(); this._pollLoginAttempts(); }
+    else { this._pollManualPass(); }   // v264：学生端每轮同步顺手查一次老师判过，就地放行
     this._syncInterval = setInterval(() => {
       this.syncFromCloud();
       if (this.isTeacher()) { this._syncApprovedRoster(); this._pollLoginAttempts(); }
+      else { this._pollManualPass(); }
     }, interval);
 
     // Also sync whenever the app comes back to the foreground
@@ -7216,6 +7337,31 @@ const App = {
       + '桌面图标未读数字、关着 App 也能弹的通知栏消息才需要「开启实时提醒」；'
       + 'iPhone 需 iOS 16.4+ 且把本页「添加到主屏幕」，微信里打开只有页面内提醒。</div>'
       + '</div>';
+  },
+
+  // v264：每轮云同步（15s）顺手拉一次「老师判过」。以前判过只在登录/切前台
+  // 那一趟 _restoreCloudProgress 里读，而且 quiet=true 不重绘不跳题；老师在
+  // 后台点完，孩子盯着的那屏纹丝不动，就成了「点了判过没用」。现在只要有新
+  // 账本就就地补亮放行（audioBusy 时跳过，下一轮再来），无需孩子重登。
+  _pollManualPassBusy: false,
+  _manualPassSeen: null,
+  async _pollManualPass() {
+    if (this.isTeacher() || !this.state.phone || this.state.currentTab !== 'today') return;
+    if (this._pollManualPassBusy) return;
+    this._pollManualPassBusy = true;
+    try {
+      const passes = await Api.fetchManualPasses(this.state.phone);
+      if (!passes || !passes.length) return;
+      const day = this.state.currentDay, week = this._weekIdx();
+      this._manualPassSeen = this._manualPassSeen || {};
+      // 只认「比当前题更靠后」的判过：旧账本不把孩子往回拽；同一条只落一次账。
+      for (let i = 0; i < passes.length; i++) {
+        const p = passes[i];
+        if (Number(p.week_idx) !== week || Number(p.day_idx) !== day) continue;
+        if (this._manualPassSeen[p.id]) continue;
+        if (this._applyManualPassHere(p)) this._manualPassSeen[p.id] = 1;
+      }
+    } catch (e) {} finally { this._pollManualPassBusy = false; }
   },
 
   async resolveIssue(id, action) {
@@ -17389,8 +17535,12 @@ const App = {
         return;
       }
       // 没通过：有错词 → 逐词原处重读（纠完走 _fillRepairDone）；
-      // 没有明确错词 → 整句重来。下一题保持锁住。
-      if (this._stepBelongsTo(mi, qi)) {
+      // 没有明确错词 → 整句重来。
+      // v265：填空题（写单词题）在 submitFill 写对时已经放行，跟读只是
+      // "练习加分"。这里绝不把下一题重新锁回去 —— 否则读不准的孩子又被
+      // 卡死在同一题（家长 2026-12-18 反复报的老问题）。只有选择题的跟读
+      // 才继续走"没读够不让过"的门禁。
+      if (this._stepBelongsTo(mi, qi) && this._lastPick && this._lastPick[mi + '-' + qi]) {
         const fNext3 = document.getElementById('stage-next-btn');
         if (fNext3) { fNext3.disabled = true; fNext3.classList.remove('nudge'); }
       }
@@ -17653,8 +17803,13 @@ const App = {
           }
           // 示范自动放过了，跟读门直接开（「先听一遍」按钮保留，随时可点）
           this._gateUnlock(this._gid('hrg', mi, qi));
-          // 注意：这里**不** _unlockStep —— 下一题等跟读结算（见
-          // _showHoldReadResult 的 _fillReadPending 分支）再开。
+          // v265：写对单词就直接放行下一题 —— 跟读只能当"练习加分"，
+          // 绝不能再当过题的硬门槛。Matt 卡在「更瘦的：______ 填完整单词」
+          // 就是这里：写了 thinner 明明对了，却要跟读识别≥60 才解锁，
+          // 识别不出/没声音就永远过不去（家长 2026-12-18：「写单词的时候
+          // 不过下一个，真的很烦人」）。口径与状态门一致：填空题写对即达标
+          // （_stepGateOpen 的 blanked 分支 + _stepDefinitelyDone 的 return solved）。
+          this._unlockStep();
         }
       } else if (this.isTeacher()) {
         ansEl.innerHTML = '✅ 正确！';

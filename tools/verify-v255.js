@@ -40,16 +40,16 @@ function method(src, sig) {
 section('[1] 版本钉子 261');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '263' && swV === '263', 'index.html / sw.js 都是 v261', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v263'/.test(sw), 'SW 缓存名 v261');
+ok(meta === '265' && swV === '265', 'index.html / sw.js 都是 v261', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v265'/.test(sw), 'SW 缓存名 v261');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '263'),
-  '首页 11 处脚本/预加载 ?v=263', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '265'),
+  '首页 11 处脚本/预加载 ?v=265', refs.length + ' 处');
 ok(!/\?v=254\b/.test(html) && !/\?v=25[0-3]\b/.test(html), '没有旧版本脚本引用');
 ok(/verify-v255\.js/.test(deploy) && /门禁 15\/17/.test(deploy),
   'v255 已接入发版门禁 15/17');
-ok(/二十三道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
+ok(/二十五道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
 
 section('[2] 服务端：手机号水位只增不减');
 ok(/max_step_idx  INTEGER NOT NULL DEFAULT 0/.test(worker), '★ 进度表新增水位列');

@@ -125,10 +125,10 @@ console.log('\n== 2. 成绩分析 / 错题本也只算本班 ==');
 
 console.log('\n== 3. 版本号 = 151 ==');
 {
-  ok(/app-version" content="263"/.test(htmlSrc), 'index.html meta = 151');
-  ok((htmlSrc.match(/\?v=263/g) || []).length >= 5, '脚本引用 ?v=263（' + (htmlSrc.match(/\?v=263/g) || []).length + ' 处）');
-  ok(/amy-english-v263/.test(swSrc) && /var V = 263;/.test(swSrc), 'sw.js 缓存名与 V = 151（旧缓存整体作废）');
-  ok(!/\.js\?v=(?!263)\d{2,3}/.test(htmlSrc) && !/amy-english-v(?!263)\d{3}/.test(swSrc), '没有旧版本残留（脚本引用与缓存名都只有 188）');
+  ok(/app-version" content="265"/.test(htmlSrc), 'index.html meta = 151');
+  ok((htmlSrc.match(/\?v=265/g) || []).length >= 5, '脚本引用 ?v=265（' + (htmlSrc.match(/\?v=265/g) || []).length + ' 处）');
+  ok(/amy-english-v265/.test(swSrc) && /var V = 265;/.test(swSrc), 'sw.js 缓存名与 V = 151（旧缓存整体作废）');
+  ok(!/\.js\?v=(?!265)\d{2,3}/.test(htmlSrc) && !/amy-english-v(?!265)\d{3}/.test(swSrc), '没有旧版本残留（脚本引用与缓存名都只有 188）');
 }
 
 console.log('');

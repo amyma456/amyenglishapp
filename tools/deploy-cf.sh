@@ -200,7 +200,19 @@ if ! node tools/verify-v263.js; then
   echo "❌ v263 门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "✅ 二十三道发版门禁全部通过，继续部署。"
+# v264：老师判过即时生效（15s 轮询就地放行）+ 真卡住的题自动自愈到下一题
+echo "🔒 发版前门禁 24/24：判过即时生效 / 卡住自动自愈 / 最短提示到下一题…"
+if ! node tools/verify-v264.js; then
+  echo "❌ v264 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+# v265：写单词写对即放行（跟读只当练习）+ 做多题不回退第一题
+echo "🔒 发版前门禁 25/25：写单词写对即放行 / 做多题不回退第一题…"
+if ! node tools/verify-v265.js; then
+  echo "❌ v265 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "✅ 二十五道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"

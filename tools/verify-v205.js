@@ -82,9 +82,9 @@ ok('6 天每天恰好 30 道练习动作，键盘拼写每天 3~6 道', () => {
   });
 });
 ok('版本钉子统一到 v205', () => {
-  assert(/name="app-version" content="263"/.test(html));
-  assert.strictEqual((html.match(/\?v=263/g) || []).length, 11);
-  assert(/var CACHE_NAME = 'amy-english-v263';/.test(swSrc) && /var V = 263;/.test(swSrc));
+  assert(/name="app-version" content="265"/.test(html));
+  assert.strictEqual((html.match(/\?v=265/g) || []).length, 11);
+  assert(/var CACHE_NAME = 'amy-english-v265';/.test(swSrc) && /var V = 265;/.test(swSrc));
 });
 
 // ------------------------------------------------------------------ 方位介词权重

@@ -37,15 +37,15 @@ function method(src, sig) {
 section('[1] 版本钉子 261');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '263' && swV === '263', 'index.html / sw.js 都是 v261', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v263'/.test(sw), 'SW 缓存名 v261');
+ok(meta === '265' && swV === '265', 'index.html / sw.js 都是 v261', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v265'/.test(sw), 'SW 缓存名 v261');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '263'),
-  '首页 11 处脚本/预加载 ?v=263', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '265'),
+  '首页 11 处脚本/预加载 ?v=265', refs.length + ' 处');
 ok(/verify-v256\.js/.test(deploy) && /门禁 18\/18/.test(deploy),
   'v256 已接入发版门禁 18/18');
-ok(/二十三道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
+ok(/二十五道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
 
 section('[2] 学生端：卡住才给求救框，平时无出口');
 const issue = method(app, '  _issue(type, detail, extra) {');

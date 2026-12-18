@@ -54,9 +54,9 @@ section('[3] 前端等待窗口放宽，弱网下不再静默');
 
 section('[4] 版本号 241 全线一致');
 {
-  ok(/app-version" content="263"/.test(html), 'index.html meta = 241');
-  ok((html.match(/\?v=263/g) || []).length === 11, 'index.html 11 处 ?v=263', (html.match(/\?v=263/g) || []).length);
-  ok(/var CACHE_NAME = 'amy-english-v263';/.test(sw) && /var V = 263;/.test(sw), 'sw.js CACHE_NAME / V = 241');
+  ok(/app-version" content="265"/.test(html), 'index.html meta = 241');
+  ok((html.match(/\?v=265/g) || []).length === 11, 'index.html 11 处 ?v=265', (html.match(/\?v=265/g) || []).length);
+  ok(/var CACHE_NAME = 'amy-english-v265';/.test(sw) && /var V = 265;/.test(sw), 'sw.js CACHE_NAME / V = 241');
 }
 
 console.log('\nv246 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');

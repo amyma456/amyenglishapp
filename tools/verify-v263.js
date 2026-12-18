@@ -141,10 +141,10 @@ function finish() {
   ok(/if \(reallyPlaying\)[\s\S]{0,200}finishTTS\(\)/.test(appSrc), '误报分支提前收工');
 
   section('[6] 版本与门禁');
-  ok(/app-version" content="263"/.test(htmlSrc), 'index.html app-version=263');
-  ok((htmlSrc.match(/\?v=263/g) || []).length === 11, '首页 11 处 ?v=263');
-  ok(/amy-english-v263/.test(swSrc) && /var V = 263;/.test(swSrc), 'sw.js 缓存名 / V = 263');
-  ok(!/amy-english-v26[0-2]/.test(swSrc), '无 26x 旧缓存名残留');
+  ok(/app-version" content="265"/.test(htmlSrc), 'index.html app-version=263');
+  ok((htmlSrc.match(/\?v=265/g) || []).length === 11, '首页 11 处 ?v=265');
+  ok(/amy-english-v265/.test(swSrc) && /var V = 265;/.test(swSrc), 'sw.js 缓存名 / V = 263');
+  ok(!/amy-english-v26[0-3]/.test(swSrc), '无 26x 旧缓存名残留');
   ok(/verify-v263\.js/.test(deploySrc) && /门禁 23\/23/.test(deploySrc), 'deploy-cf.sh 接入第 23 道门禁');
   ok(/verify-v262\.js/.test(deploySrc), 'v262 门禁保留');
 
