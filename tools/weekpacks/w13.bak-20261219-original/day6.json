@@ -1,0 +1,191 @@
+{
+  "day_cn": "周日",
+  "day_en": "Sunday",
+  "theme_cn": "高频词汇 + 完形填空（社区老年食堂） + 键盘拼写",
+  "cloze_name": "完形填空 · 社区食堂的温暖",
+  "spell_name": "今天学的词，敲一遍",
+  "vocab": [
+    {
+      "word": "canteen",
+      "phonetic": "/kænˈtiːn/",
+      "meaning": "食堂",
+      "emoji": "🍚",
+      "example_en": "Our community canteen serves hot food.",
+      "example_cn": "社区食堂提供热乎的饭菜。",
+      "hint_cn": "很多人一起吃饭的地方",
+      "syllables": [
+        "can",
+        "teen"
+      ]
+    },
+    {
+      "word": "meal",
+      "phonetic": "/miːl/",
+      "meaning": "一顿饭",
+      "emoji": "🍱",
+      "example_en": "We share a hot meal together.",
+      "example_cn": "大家一起吃一顿热饭。",
+      "hint_cn": "早上中午晚上吃的那顿饭",
+      "syllables": [
+        "meal"
+      ]
+    },
+    {
+      "word": "elder",
+      "phonetic": "/ˈeldə(r)/",
+      "meaning": "长辈",
+      "emoji": "👵",
+      "example_en": "We help the elder people sit down.",
+      "example_cn": "我们帮长辈坐下。",
+      "hint_cn": "年纪大的、值得尊敬的人",
+      "syllables": [
+        "el",
+        "der"
+      ]
+    },
+    {
+      "word": "serve",
+      "phonetic": "/sɜːv/",
+      "meaning": "服务",
+      "emoji": "🤝",
+      "example_en": "Volunteers serve food with big smiles.",
+      "example_cn": "志愿者微笑着服务、端饭。",
+      "hint_cn": "为大家做事、帮忙",
+      "syllables": [
+        "serve"
+      ]
+    },
+    {
+      "word": "kind",
+      "phonetic": "/kaɪnd/",
+      "meaning": "友善的",
+      "emoji": "😊",
+      "example_en": "A kind word makes people happy.",
+      "example_cn": "友善的话让人开心。",
+      "hint_cn": "对人友好、心肠好",
+      "syllables": [
+        "kind"
+      ]
+    }
+  ],
+  "cloze": {
+    "passage": "Last Sunday, our class visited a community canteen. Many old people nearby come here for a warm 1___ every day. Volunteers in red vests 2___ the food with big smiles. Some students helped to 3___ the tables before lunch. An 4___ man told us stories about his young days. We listened carefully and learned to be 5___ to everyone. Before we left, we promised to come back and 6___ again.",
+    "passage_cn": "上周日，我们班参观了一个社区食堂。附近许多老人每天来这里吃一顿热饭。穿红马甲的志愿者微笑着给大家端饭。午饭前，一些同学帮忙擦桌子。一位长辈给我们讲了他年轻时的故事。我们认真听着，学会了友善地对待每个人。离开前，我们答应会再来帮忙。",
+    "sentences_cn": [
+      "上周日，我们班参观了一个社区食堂。",
+      "附近许多老人每天来这里吃一顿热饭。",
+      "穿红马甲的志愿者微笑着给大家端饭。",
+      "午饭前，一些同学帮忙擦桌子。",
+      "一位长辈给我们讲了他年轻时的故事。",
+      "我们认真听着，学会了友善地对待每个人。",
+      "离开前，我们答应会再来帮忙。"
+    ],
+    "questions": [
+      {
+        "question": "1___",
+        "qtype_cn": "词义理解",
+        "options": [
+          "meal",
+          "game",
+          "book",
+          "coat"
+        ],
+        "answer": 0,
+        "explanation_cn": "老人每天来这里吃一顿热饭，a warm meal 符合，选 A。方法：看 come here for 的目的。",
+        "explanation_en": "Old people come for a warm meal every day."
+      },
+      {
+        "question": "2___",
+        "qtype_cn": "语义搭配",
+        "options": [
+          "serve",
+          "hide",
+          "sell",
+          "throw"
+        ],
+        "answer": 0,
+        "explanation_cn": "志愿者微笑着端饭，serve the food 是固定说法，选 A。",
+        "explanation_en": "Volunteers serve the food with big smiles."
+      },
+      {
+        "question": "3___",
+        "qtype_cn": "固定搭配",
+        "options": [
+          "clean",
+          "colour",
+          "cut",
+          "carry"
+        ],
+        "answer": 0,
+        "explanation_cn": "午饭前帮忙擦桌子，clean the tables，选 A。",
+        "explanation_en": "Students helped to clean the tables before lunch."
+      },
+      {
+        "question": "4___",
+        "qtype_cn": "上下文线索",
+        "options": [
+          "elder",
+          "baby",
+          "student",
+          "driver"
+        ],
+        "answer": 0,
+        "explanation_cn": "一位长辈讲年轻时的故事，an elder man 符合，选 A。",
+        "explanation_en": "An elder man told us stories about his young days."
+      },
+      {
+        "question": "5___",
+        "qtype_cn": "推理判断",
+        "options": [
+          "kind",
+          "rude",
+          "cold",
+          "lazy"
+        ],
+        "answer": 0,
+        "explanation_cn": "听了故事学会友善待人，be kind to everyone，选 A。",
+        "explanation_en": "We learned to be kind to everyone."
+      },
+      {
+        "question": "6___",
+        "qtype_cn": "推理判断",
+        "options": [
+          "help",
+          "leave",
+          "sleep",
+          "hide"
+        ],
+        "answer": 0,
+        "explanation_cn": "答应再来帮忙，come back and help again，选 A。",
+        "explanation_en": "We promised to come back and help again."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "食堂：c______ [填完整单词]",
+      "answer": "canteen",
+      "explanation_cn": "can + teen；ee 读长音 /iː/。"
+    },
+    {
+      "question": "一顿饭：m___ [填完整单词]",
+      "answer": "meal",
+      "explanation_cn": "meal 一顿饭；ea 读长音 /iː/。"
+    },
+    {
+      "question": "长辈：e____ [填完整单词]",
+      "answer": "elder",
+      "explanation_cn": "el + der；e 读短音 /e/。"
+    },
+    {
+      "question": "服务：s____ [填完整单词]",
+      "answer": "serve",
+      "explanation_cn": "serve 服务；er 读 /ɜː/。"
+    },
+    {
+      "question": "友善的：k___ [填完整单词]",
+      "answer": "kind",
+      "explanation_cn": "kind 友善的；i 读 /aɪ/。"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "day_cn": "周三",
+  "day_en": "Wednesday",
+  "theme_cn": "木版年画 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 刻在木板上的年画",
+  "spell_name": "今天学的词，敲一遍",
+  "speaking": [
+    {
+      "sentence": "What is a Woodblock New Year print?",
+      "sentence_cn": "什么是木版年画？",
+      "options": [
+        "A traditional Chinese picture art",
+        "A kind of sport",
+        "A modern building",
+        "A sea animal"
+      ],
+      "options_cn": [
+        "一种中国传统图画艺术",
+        "一种运动",
+        "一座现代建筑",
+        "一种海洋动物"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "traditional 重音在 tra /trəˈdɪʃənl/，art 里 ar 读 /ɑː/",
+      "explanation_cn": "木版年画是中国传统图画艺术，A 正确；B 运动、C 建筑、D 海动物都不对。",
+      "answer_cn_hint": "用 It is a traditional… 说出这是什么。"
+    },
+    {
+      "sentence": "What do artists do first?",
+      "sentence_cn": "艺人们先做什么？",
+      "options": [
+        "Draw a picture",
+        "Put colour on wood",
+        "Press the paper",
+        "Lift the paper"
+      ],
+      "options_cn": [
+        "画一幅图",
+        "在木头上涂色",
+        "压上纸",
+        "掀起纸"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "first 里 ir 读 /ɜː/，picture 重音在 pic",
+      "explanation_cn": "文中说 artists first draw a picture，先画图，A 正确；其余是后面的步骤。",
+      "answer_cn_hint": "用 They first… 说出第一步。"
+    },
+    {
+      "sentence": "What do they use to print the picture?",
+      "sentence_cn": "他们用什么来印画？",
+      "options": [
+        "A wooden board with colour",
+        "A camera",
+        "A computer screen",
+        "A ship"
+      ],
+      "options_cn": [
+        "一块涂了色的木板",
+        "一台相机",
+        "一个电脑屏幕",
+        "一艘船"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "wooden 里 oo 读 /ʊ/，board 与 door 押韵 /ɔː/",
+      "explanation_cn": "他们把颜色涂在木板上再压纸，用的是涂色木板，A 正确。",
+      "answer_cn_hint": "用 They use a wooden board… 说出工具。"
+    },
+    {
+      "sentence": "Where do many families put the prints?",
+      "sentence_cn": "很多家庭把年画贴在哪里？",
+      "options": [
+        "On their doors",
+        "On the floor",
+        "In the fridge",
+        "Under water"
+      ],
+      "options_cn": [
+        "贴在门上",
+        "贴在地板上",
+        "贴在冰箱里",
+        "放在水下"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "door 与 four 押韵 /ɔː/，families 重音在 fam",
+      "explanation_cn": "最后说 families put these prints on their doors，贴在门上，A 正确。",
+      "answer_cn_hint": "用 They put them on… 说出位置。"
+    },
+    {
+      "sentence": "What do the warm colours bring?",
+      "sentence_cn": "温暖的颜色带来什么？",
+      "options": [
+        "Good luck and joy",
+        "Cold and snow",
+        "Heavy rain",
+        "Bad luck"
+      ],
+      "options_cn": [
+        "好运和快乐",
+        "寒冷和雪",
+        "大雨",
+        "坏运气"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "colour 里 ou 读 /ʌ/，joy 与 boy 押韵 /ɔɪ/",
+      "explanation_cn": "文末说 warm colours bring good luck and joy，带来好运和快乐，A 正确。",
+      "answer_cn_hint": "用 They bring… 说出带来的东西。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "wood",
+      "phonetic": "/wʊd/",
+      "meaning": "木头",
+      "emoji": "🪵",
+      "example_en": "The print is cut into a piece of wood.",
+      "example_cn": "年画刻在一块木头上。",
+      "hint_cn": "做家具和纸张的硬材料",
+      "syllables": [
+        "wood"
+      ]
+    },
+    {
+      "word": "print",
+      "phonetic": "/prɪnt/",
+      "meaning": "印刷",
+      "emoji": "🖨️",
+      "example_en": "Workers print the picture on clean paper.",
+      "example_cn": "工人们把图案印刷在干净的纸上。",
+      "hint_cn": "把图印到纸上的手艺",
+      "syllables": [
+        "print"
+      ]
+    },
+    {
+      "word": "carve",
+      "phonetic": "/kɑːv/",
+      "meaning": "雕刻",
+      "emoji": "🔪",
+      "example_en": "He carves small flowers into the wood.",
+      "example_cn": "他在木头上雕刻小花。",
+      "hint_cn": "用刀在材料上刻出花纹",
+      "syllables": [
+        "carve"
+      ]
+    },
+    {
+      "word": "ink",
+      "phonetic": "/ɪŋk/",
+      "meaning": "墨水",
+      "emoji": "🖋️",
+      "example_en": "Red ink makes the picture bright.",
+      "example_cn": "红色的墨水让画很鲜艳。",
+      "hint_cn": "写字画画用的彩色液体",
+      "syllables": [
+        "ink"
+      ]
+    },
+    {
+      "word": "festival",
+      "phonetic": "/ˈfestɪvl/",
+      "meaning": "节日",
+      "emoji": "🎉",
+      "example_en": "Spring Festival is our favourite festival.",
+      "example_cn": "春节是我们最喜欢的节日。",
+      "hint_cn": "大家庆祝、很热闹的日子",
+      "syllables": [
+        "fes",
+        "ti",
+        "val"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": "Woodblock New Year prints are a traditional Chinese art. Artists first draw a picture and then cut it into a wooden board. They put colour on the board and press paper on top. A bright picture appears when they lift the paper up. Many families put these prints on their doors. The warm colours bring good luck and joy.",
+    "passage_cn": "木版年画是中国传统艺术。艺人们先画好图，再把它刻到木板上。他们在板上涂颜色，再把纸压上去。掀起纸来，一张鲜艳的画就出现了。很多家庭把这些年画贴在门上。温暖的颜色带来好运和快乐。",
+    "questions": [
+      {
+        "question": "What do artists cut into a wooden board?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "A picture",
+          "A piece of paper",
+          "A flower",
+          "A stone"
+        ],
+        "answer": 0,
+        "explanation_cn": "第二句 cut it into a wooden board，it 指画的图，选 A。方法：看清代词指代。",
+        "explanation_en": "Artists cut the picture into a wooden board."
+      },
+      {
+        "question": "What appears when they lift the paper?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "A bright picture",
+          "A black board",
+          "A clean door",
+          "A white cloud"
+        ],
+        "answer": 0,
+        "explanation_cn": "第四句 A bright picture appears，掀起纸出现鲜艳的画，选 A。",
+        "explanation_en": "A bright picture appears when they lift the paper."
+      },
+      {
+        "question": "Where do many families put the prints?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "On their doors",
+          "Under the bed",
+          "In the sea",
+          "On the roof"
+        ],
+        "answer": 0,
+        "explanation_cn": "第五句 put these prints on their doors，贴在门上，选 A。",
+        "explanation_en": "Many families put the prints on their doors."
+      },
+      {
+        "question": "What do the warm colours bring?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Good luck and joy",
+          "Cold wind",
+          "Heavy rain",
+          "Bad dreams"
+        ],
+        "answer": 0,
+        "explanation_cn": "最后一句 bring good luck and joy，带来好运和快乐，选 A。",
+        "explanation_en": "The warm colours bring good luck and joy."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "木头：w____ [填完整单词]",
+      "answer": "wood",
+      "explanation_cn": "wood 木头；oo 读短音 /ʊ/。"
+    },
+    {
+      "question": "印刷：p____ [填完整单词]",
+      "answer": "print",
+      "explanation_cn": "print 印刷；pr 连读 /pr/。"
+    },
+    {
+      "question": "雕刻：c____ [填完整单词]",
+      "answer": "carve",
+      "explanation_cn": "carve 雕刻；ar 读 /ɑː/。"
+    },
+    {
+      "question": "墨水：i___ [填完整单词]",
+      "answer": "ink",
+      "explanation_cn": "ink 墨水；与 think 押韵。"
+    }
+  ]
+}

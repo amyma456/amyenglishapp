@@ -34,16 +34,16 @@ function section(s) { console.log('\n' + s); }
 section('[1] 版本钉子 252');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '265' && swV === '265', 'index.html / sw.js 都是 v261', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v265'/.test(sw), 'SW 缓存名 v261');
+ok(meta === '266' && swV === '266', 'index.html / sw.js 都是 v261', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v266'/.test(sw), 'SW 缓存名 v261');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '265'),
-  '首页 11 处脚本/预加载 ?v=265', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '266'),
+  '首页 11 处脚本/预加载 ?v=266', refs.length + ' 处');
 ok(!/\?v=252\b/.test(html) && !/\?v=24[0-9]\b/.test(html), '没有旧版本脚本引用');
 ok(/门禁 12\/17/.test(deploy) && /node tools\/verify-v252\.js/.test(deploy),
   'v252 已接入发版门禁 12/17');
-ok(/二十五道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
+ok(/二十六道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
 
 section('[2] 自评通过 = 真通过（落账 + 点亮）');
 // 截取 _selfScore 函数体

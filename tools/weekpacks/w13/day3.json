@@ -1,197 +1,148 @@
 {
   "day_cn": "周四",
   "day_en": "Thursday",
-  "theme_cn": "快递骑手的一天 阅读 + 现在进行时 + 快递听力 + 键盘拼写",
-  "reading_name": "阅读理解 · 骑手的一天",
-  "grammar_name": "语法 · 现在进行时 be + V-ing",
-  "listening_name": "听力 · 忙碌的骑手",
-  "spell_name": "阅读重点词，敲一遍",
+  "theme_cn": "跑步博客阅读轮换 + 时间介词 at/in/on + 运动听力 + 键盘拼写",
+  "reading_name": "阅读理解 · 我的跑步博客",
+  "grammar_name": "语法 · 时间介词 at / in / on",
+  "listening_name": "听力 · 冬日运动",
+  "spell_name": "运动词，敲一遍",
   "reading": {
-    "passage": "A delivery rider starts work early every morning. He puts many parcels into a big bag on his bike. Then he rides through busy streets to send them to homes. At noon, he eats a quick meal and checks his phone for new orders. In the evening, he still brings a warm package to an old lady. He feels tired but happy when the day ends.",
-    "passage_cn": "快递骑手每天一大早就开始工作。他把许多包裹放进自行车上的大袋子。然后他穿过繁忙的街道，把包裹送到各家。中午，他匆匆吃顿饭，再看手机上的新订单。傍晚，他还把一个温暖的包裹送给一位老奶奶。一天结束时，他又累又开心。",
+    "passage": "I also write a blog about running. I began it because I liked writing posts about the things I do. Now lots of people follow my blog and give me great advice! Some even say they've started running after reading my blog. Not all my friends are interested in running, but they always want to know about my latest runs. I'd like to improve my running so I can enter more races, but I've never won anything.",
+    "passage_cn": "我还写了一个关于跑步的博客。我开始写它是因为我喜欢写关于我所做之事的帖子。现在很多人关注我的博客并给我很好的建议！有些人甚至说他们读了博客后开始跑步了。我并不是所有朋友都对跑步感兴趣，但他们总想知道我最近的跑步情况。我想提高跑步水平以便参加更多比赛，但我从没赢过。",
     "questions": [
       {
-        "question": "When does the rider start work?",
+        "question": "Why did Holly start a running blog?",
         "qtype_cn": "细节定位",
-        "options": [
-          "Early every morning",
-          "Late at night",
-          "At noon",
-          "In the evening"
-        ],
+        "options": ["She liked writing posts about her life", "She wanted to win a race", "Her teacher asked her to", "She had nothing else to do"],
         "answer": 0,
-        "explanation_cn": "第一句 starts work early every morning，一大早开始，选 A。",
-        "explanation_en": "The rider starts work early every morning."
+        "explanation_cn": "第二句 because I liked writing posts about the things I do，选 A。",
+        "explanation_en": "She liked writing posts about her life."
       },
       {
-        "question": "Where does he put the parcels?",
+        "question": "What do readers give Holly?",
         "qtype_cn": "细节定位",
-        "options": [
-          "In a big bag on his bike",
-          "In a drawer",
-          "In a box at home",
-          "Under a tree"
-        ],
+        "options": ["Great advice", "New running shoes", "Race tickets", "Blog pictures"],
         "answer": 0,
-        "explanation_cn": "第二句 into a big bag on his bike，放进车上的大袋子，选 A。",
-        "explanation_en": "He puts the parcels in a big bag on his bike."
+        "explanation_cn": "第三句 they give me great advice，读者给她好建议，选 A。",
+        "explanation_en": "They give her great advice."
       },
       {
-        "question": "What does he do at noon?",
-        "qtype_cn": "细节定位",
-        "options": [
-          "Eats a quick meal and checks his phone",
-          "Sleeps all day",
-          "Plays games",
-          "Visits a museum"
-        ],
+        "question": "What does 'improve' mean in the last part?",
+        "qtype_cn": "词义猜测",
+        "options": ["Make something better", "Make something worse", "Give something up", "Write something down"],
         "answer": 0,
-        "explanation_cn": "第四句 eats a quick meal and checks his phone，吃快饭看手机，选 A。",
-        "explanation_en": "At noon he eats a quick meal and checks his phone."
+        "explanation_cn": "I'd like to improve my running so I can enter more races，想让跑步更好以便参加更多比赛，improve = 改进、提高，选 A。",
+        "explanation_en": "Improve means make something better."
       },
       {
-        "question": "How does he feel when the day ends?",
+        "question": "Has Holly ever won a race?",
         "qtype_cn": "推理判断",
-        "options": [
-          "Tired but happy",
-          "Angry and sad",
-          "Cold and hungry",
-          "Lazy"
-        ],
+        "options": ["No, she never has", "Yes, many times", "Yes, a 25 km one", "The story doesn't say"],
         "answer": 0,
-        "explanation_cn": "最后一句 tired but happy，又累又开心，选 A。",
-        "explanation_en": "He feels tired but happy when the day ends."
+        "explanation_cn": "最后一句 I've never won anything，她从没赢过，选 A。never 表否定。",
+        "explanation_en": "She has never won anything."
       }
     ]
   },
   "grammar": [
     {
-      "question": "— What ___ the rider ___ now? — He is carrying parcels.",
+      "question": "We go to school ___ Monday morning.",
       "type": "choice",
-      "options": [
-        "is / doing",
-        "are / doing",
-        "do / do",
-        "did / do"
-      ],
-      "answer": 0,
-      "explanation_cn": "now 提示现在进行时，单数 the rider 用 is + V-ing，答句 is carrying 也印证。"
+      "options": ["in", "on", "at", "for"],
+      "answer": 1,
+      "explanation_cn": "具体某一天的上午用 on：on Monday morning。口诀：某天用 on。",
+      "qtype_cn": "时间介词"
     },
     {
-      "question": "Look! The rider ___ through the busy street.",
+      "question": "Holly goes running ___ the weekend.",
       "type": "choice",
-      "options": [
-        "ride",
-        "rides",
-        "is riding",
-        "rode"
-      ],
+      "options": ["on", "in", "at", "by"],
       "answer": 2,
-      "explanation_cn": "Look! 提示动作正在发生，用现在进行时 is riding。"
+      "explanation_cn": "at the weekend 是固定搭配「在周末」，用 at。",
+      "qtype_cn": "固定搭配"
     },
     {
-      "question": "We ___ (wait) for our food at the canteen.",
-      "type": "fill",
-      "answer": "are waiting",
-      "explanation_cn": "主语 we，现在进行时用 are + V-ing，填 are waiting。"
-    },
-    {
-      "question": "— Are you reading the story now? — Yes, I ___.",
+      "question": "Many people run ___ summer evenings.",
       "type": "choice",
-      "options": [
-        "am",
-        "is",
-        "are",
-        "do"
-      ],
-      "answer": 0,
-      "explanation_cn": "现在进行时一般疑问句的肯定回答：Yes, I am。"
-    },
-    {
-      "question": "The volunteers ___ (not / sleep); they are serving food.",
-      "type": "fill",
-      "answer": "aren't sleeping",
-      "explanation_cn": "现在进行时否定用 be not + V-ing，主语复数用 aren't sleeping。"
-    },
-    {
-      "question": "Listen! The girl ___ a song about the rider.",
-      "type": "choice",
-      "options": [
-        "sing",
-        "sings",
-        "is singing",
-        "sang"
-      ],
+      "options": ["at", "on", "in", "with"],
       "answer": 2,
-      "explanation_cn": "Listen! 提示正在发生，用现在进行时 is singing。"
+      "explanation_cn": "泛指某个季节的晚上用 in：in summer evenings。口诀：季节、月份用 in。",
+      "qtype_cn": "时间介词"
+    },
+    {
+      "question": "The race starts ___ 10:30 a.m.",
+      "type": "choice",
+      "options": ["at", "in", "on", "to"],
+      "answer": 0,
+      "explanation_cn": "具体时间点用 at：at 10:30 a.m.。口诀：钟点用 at。",
+      "qtype_cn": "时间介词"
+    },
+    {
+      "question": "I'm free ___ Friday afternoon. (改错: in Friday afternoon)",
+      "type": "fill",
+      "answer": "on",
+      "explanation_cn": "教材改错题：I'm free in Monday afternoon 是错的。星期五下午是具体某天的下午，要用 on，不能用 in。",
+      "qtype_cn": "改错"
+    },
+    {
+      "question": "We can meet ___ 5 o'clock. (改错: in 5 o'clock)",
+      "type": "fill",
+      "answer": "at",
+      "explanation_cn": "教材改错题：We can meet in 5 o'clock 是错的。5 点是具体时间点，要用 at。",
+      "qtype_cn": "改错"
     }
   ],
   "listening": [
     {
-      "question": "Listen to the dialogue. What does the rider carry in his big bag?",
-      "audio_text": "Girl: Dad, what does that man carry in his big bag? Man: He is a delivery rider. He carries many parcels to people’s homes. Girl: Wow, he works so hard!",
-      "options": [
-        "Parcels",
-        "Books",
-        "Flowers",
-        "Tools"
-      ],
+      "question": "Listen to the dialogue. Which activity did the boy like best on holiday?",
+      "audio_text": "Girl: How was your winter sports holiday? Boy: Great! I tried skiing and walking in the mountains. Girl: Which did you like best? Boy: Snowboarding — it was the most exciting!",
+      "options": ["Snowboarding", "Skiing", "Walking in the mountains", "Swimming"],
       "answer": 0,
-      "explanation_cn": "爸爸说 He carries many parcels，骑手的大袋子里装的是包裹。"
+      "explanation_cn": "男孩说 Snowboarding — it was the most exciting，最喜欢单板滑雪；对应教材听力第3题。"
     },
     {
-      "question": "Listen to the dialogue. What does the rider do at noon?",
-      "audio_text": "Boy: Grandma, does the rider rest at noon? Grandma: No, he eats a quick meal and checks his phone for new orders, my boy. Boy: He is really busy!",
-      "options": [
-        "Eats a quick meal",
-        "Sleeps all day",
-        "Plays games",
-        "Goes home"
-      ],
+      "question": "Listen to the dialogue. Where is the girl now?",
+      "audio_text": "Dad: Hello, where are you now? Girl: Hi Dad, I'm at the gym with my friend. Dad: Don't be too late. Girl: OK, see you soon!",
+      "options": ["At the gym", "At the pool", "At the park", "At school"],
       "answer": 0,
-      "explanation_cn": "奶奶说 he eats a quick meal and checks his phone，骑手中午吃快饭看手机。"
+      "explanation_cn": "女孩说 I'm at the gym，她在健身房；对应教材听力第4题。"
     },
     {
       "question": "Which picture matches the sentence you hear?",
-      "audio_text": "The rider carries a warm package to an old lady.",
-      "options": [
-        "🛵",
-        "🚂",
-        "✈️",
-        "🏔️"
-      ],
+      "audio_text": "The boy is snowboarding down the snowy mountain.",
+      "options": ["🏂", "🚴", "🏊", "⚽"],
       "picture_options": true,
       "answer": 0,
-      "explanation_cn": "句子说骑手把温暖包裹送给老奶奶，骑手用摩托车 🛵 表示。"
+      "explanation_cn": "句子说男孩在雪山上单板滑雪，选 🏂。"
     },
     {
       "type": "fill",
-      "question": "Listen and fill in the blank: He rides through busy streets to send ___ to homes.",
-      "audio_text": "He rides through busy streets to send parcels to homes.",
-      "answer": "parcels",
-      "explanation_cn": "听到 send parcels to homes，空里填 parcels。"
+      "question": "Listen and fill in the blank: The girl is at the ___ now.",
+      "audio_text": "The girl is at the gym now.",
+      "answer": "gym",
+      "explanation_cn": "听到 The girl is at the gym now，空里填 gym；at the gym 用介词 at。"
     }
   ],
   "spell": [
     {
-      "question": "包裹：p_____ [填完整单词]",
-      "answer": "parcel",
-      "explanation_cn": "par + cel；ar 读 /ɑː/。"
+      "question": "跑步：r___ [填完整单词]",
+      "answer": "run",
+      "explanation_cn": "run 跑步；u 读短音 /ʌ/。"
     },
     {
-      "question": "头盔：h_____ [填完整单词]",
-      "answer": "helmet",
-      "explanation_cn": "hel + met；e 读短音 /e/。"
+      "question": "游泳：sw___ [填完整单词]",
+      "answer": "swim",
+      "explanation_cn": "swim 游泳；sw 连读 /sw/。"
     },
     {
-      "question": "街道：s_____ [填完整单词]",
-      "answer": "street",
-      "explanation_cn": "street 街道；ee 读长音 /iː/。"
+      "question": "比赛：r___ [填完整单词]",
+      "answer": "race",
+      "explanation_cn": "race 比赛；a_e 读长音 /eɪ/。"
     },
     {
-      "question": "骑手：r____ [填完整单词]",
-      "answer": "rider",
-      "explanation_cn": "rid + er；i_e 结构读 /aɪ/。"
+      "question": "健身房：g___ [填完整单词]",
+      "answer": "gym",
+      "explanation_cn": "gym 健身房；g 读 /dʒ/。"
     }
   ]
 }

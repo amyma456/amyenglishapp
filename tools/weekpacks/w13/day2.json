@@ -1,253 +1,181 @@
 {
   "day_cn": "周三",
   "day_en": "Wednesday",
-  "theme_cn": "木版年画 · 高频词汇 + 阅读理解 + 键盘拼写",
-  "reading_name": "阅读理解 · 刻在木板上的年画",
-  "spell_name": "今天学的词，敲一遍",
+  "theme_cn": "丑小鸭（下）高频词 + 跑步博客阅读轮换 + 键盘拼写",
+  "reading_name": "阅读理解 · 我最喜欢的运动（跑步博客）",
+  "spell_name": "今天学的词，敲一遍（看音标写单词）",
   "speaking": [
     {
-      "sentence": "What is a Woodblock New Year print?",
-      "sentence_cn": "什么是木版年画？",
+      "sentence": "Do you like running with a friend?",
+      "sentence_cn": "你喜欢和朋友一起跑步吗？",
       "options": [
-        "A traditional Chinese picture art",
-        "A kind of sport",
-        "A modern building",
-        "A sea animal"
+        "Yes, it is more fun with a friend",
+        "No, I never run",
+        "I only run at night",
+        "I like swimming better than running"
       ],
       "options_cn": [
-        "一种中国传统图画艺术",
-        "一种运动",
-        "一座现代建筑",
-        "一种海洋动物"
+        "喜欢，和朋友一起更有趣",
+        "不，我从不跑步",
+        "我只在晚上跑步",
+        "比起跑步我更喜欢游泳"
       ],
       "answer": 0,
-      "pronunciation_tips": "traditional 重音在 tra /trəˈdɪʃənl/，art 里 ar 读 /ɑː/",
-      "explanation_cn": "木版年画是中国传统图画艺术，A 正确；B 运动、C 建筑、D 海动物都不对。",
-      "answer_cn_hint": "用 It is a traditional… 说出这是什么。"
+      "pronunciation_tips": "friend 里 fr 连读 /frend/；more fun 里 more 的 ore 读 /ɔː/",
+      "explanation_cn": "问是否喜欢和朋友跑步，A 用 more fun（比较级）说得最自然；B/C/D 答非所问或不合常理。",
+      "answer_cn_hint": "用 Yes, it is more… with a friend 说出理由。"
     },
     {
-      "sentence": "What do artists do first?",
-      "sentence_cn": "艺人们先做什么？",
-      "options": [
-        "Draw a picture",
-        "Put colour on wood",
-        "Press the paper",
-        "Lift the paper"
-      ],
-      "options_cn": [
-        "画一幅图",
-        "在木头上涂色",
-        "压上纸",
-        "掀起纸"
-      ],
+      "sentence": "Who is Holly's running partner?",
+      "sentence_cn": "Holly 的跑步搭档是谁？",
+      "options": ["Her cousin Mandy", "Her brother", "Her father", "Her teacher"],
+      "options_cn": ["她的表姐 Mandy", "她哥哥", "她爸爸", "她老师"],
       "answer": 0,
-      "pronunciation_tips": "first 里 ir 读 /ɜː/，picture 重音在 pic",
-      "explanation_cn": "文中说 artists first draw a picture，先画图，A 正确；其余是后面的步骤。",
-      "answer_cn_hint": "用 They first… 说出第一步。"
+      "pronunciation_tips": "cousin 重音在 cou /ˈkʌzn/，词尾 son 读 /zn/；partner 重音在 part",
+      "explanation_cn": "原文 my best running partner these days is my cousin Mandy，选 A。",
+      "answer_cn_hint": "用 Her running partner is… 说出是谁。"
     },
     {
-      "sentence": "What do they use to print the picture?",
-      "sentence_cn": "他们用什么来印画？",
-      "options": [
-        "A wooden board with colour",
-        "A camera",
-        "A computer screen",
-        "A ship"
-      ],
-      "options_cn": [
-        "一块涂了色的木板",
-        "一台相机",
-        "一个电脑屏幕",
-        "一艘船"
-      ],
+      "sentence": "Why doesn't Holly run with her brother often?",
+      "sentence_cn": "为什么 Holly 不常和哥哥一起跑？",
+      "options": ["He is much faster than her", "He is too young", "He lives far away", "He does not like sports"],
+      "options_cn": ["他比她快得多", "他太小了", "他住得很远", "他不喜欢运动"],
       "answer": 0,
-      "pronunciation_tips": "wooden 里 oo 读 /ʊ/，board 与 door 押韵 /ɔː/",
-      "explanation_cn": "他们把颜色涂在木板上再压纸，用的是涂色木板，A 正确。",
-      "answer_cn_hint": "用 They use a wooden board… 说出工具。"
+      "pronunciation_tips": "faster 里 a 读 /ɑː/，than 弱读 /ðən/；much 修饰比较级表示「……得多」",
+      "explanation_cn": "原文 he's much faster than me，哥哥快得多，所以不常一起跑，选 A。much 用来加强比较级。",
+      "answer_cn_hint": "用 He is much faster than… 说出原因。"
     },
     {
-      "sentence": "Where do many families put the prints?",
-      "sentence_cn": "很多家庭把年画贴在哪里？",
-      "options": [
-        "On their doors",
-        "On the floor",
-        "In the fridge",
-        "Under water"
-      ],
-      "options_cn": [
-        "贴在门上",
-        "贴在地板上",
-        "贴在冰箱里",
-        "放在水下"
-      ],
+      "sentence": "What does Holly do when it rains?",
+      "sentence_cn": "下雨时 Holly 做什么？",
+      "options": ["She goes to the gym or swims", "She stays in bed", "She runs in the rain", "She watches TV all day"],
+      "options_cn": ["她去健身房或游泳", "她躺在床上", "她在雨里跑", "她看一整天电视"],
       "answer": 0,
-      "pronunciation_tips": "door 与 four 押韵 /ɔː/，families 重音在 fam",
-      "explanation_cn": "最后说 families put these prints on their doors，贴在门上，A 正确。",
-      "answer_cn_hint": "用 They put them on… 说出位置。"
+      "pronunciation_tips": "gym 读 /dʒɪm/，g 发 /dʒ/；swims 里 sw 连读 /swɪmz/",
+      "explanation_cn": "原文 So I go to the gym, or I play badminton… I sometimes swim，选 A。",
+      "answer_cn_hint": "用 She goes to… or… 说出她做的事。"
     },
     {
-      "sentence": "What do the warm colours bring?",
-      "sentence_cn": "温暖的颜色带来什么？",
-      "options": [
-        "Good luck and joy",
-        "Cold and snow",
-        "Heavy rain",
-        "Bad luck"
-      ],
-      "options_cn": [
-        "好运和快乐",
-        "寒冷和雪",
-        "大雨",
-        "坏运气"
-      ],
+      "sentence": "What does Holly want to try soon?",
+      "sentence_cn": "Holly 想很快尝试什么？",
+      "options": ["A 25 km race", "A new school", "A long holiday", "A swimming pool"],
+      "options_cn": ["一场 25 公里比赛", "一所新学校", "一个长假", "一个游泳池"],
       "answer": 0,
-      "pronunciation_tips": "colour 里 ou 读 /ʌ/，joy 与 boy 押韵 /ɔɪ/",
-      "explanation_cn": "文末说 warm colours bring good luck and joy，带来好运和快乐，A 正确。",
-      "answer_cn_hint": "用 They bring… 说出带来的东西。"
+      "pronunciation_tips": "race 读 /reɪs/，a_e 读长音 /eɪ/；soon 里 oo 读长音 /uː/",
+      "explanation_cn": "原文 I'd really like to try a 25 km race soon，选 A。",
+      "answer_cn_hint": "用 She wants to try… 说出她的目标。"
     }
   ],
   "vocab": [
     {
-      "word": "wood",
-      "phonetic": "/wʊd/",
-      "meaning": "木头",
-      "emoji": "🪵",
-      "example_en": "The print is cut into a piece of wood.",
-      "example_cn": "年画刻在一块木头上。",
-      "hint_cn": "做家具和纸张的硬材料",
-      "syllables": [
-        "wood"
-      ]
+      "word": "swan",
+      "phonetic": "/swɒn/",
+      "meaning": "天鹅",
+      "emoji": "🦢",
+      "example_en": "Three white swans are swimming on the lake.",
+      "example_cn": "三只白天鹅正在湖上游水。",
+      "hint_cn": "脖子长长、会游泳的大白鸟",
+      "syllables": ["swan"]
     },
     {
-      "word": "print",
-      "phonetic": "/prɪnt/",
-      "meaning": "印刷",
-      "emoji": "🖨️",
-      "example_en": "Workers print the picture on clean paper.",
-      "example_cn": "工人们把图案印刷在干净的纸上。",
-      "hint_cn": "把图印到纸上的手艺",
-      "syllables": [
-        "print"
-      ]
+      "word": "that",
+      "phonetic": "/ðæt/",
+      "meaning": "那；那个（引出从句）",
+      "emoji": "☝️",
+      "example_en": "I know that running is good for me.",
+      "example_cn": "我知道跑步对我有好处。",
+      "hint_cn": "指远处的东西，也常用来引出一句话",
+      "syllables": ["that"]
     },
     {
-      "word": "carve",
-      "phonetic": "/kɑːv/",
-      "meaning": "雕刻",
-      "emoji": "🔪",
-      "example_en": "He carves small flowers into the wood.",
-      "example_cn": "他在木头上雕刻小花。",
-      "hint_cn": "用刀在材料上刻出花纹",
-      "syllables": [
-        "carve"
-      ]
+      "word": "they",
+      "phonetic": "/ðeɪ/",
+      "meaning": "他们；她们；它们",
+      "emoji": "👥",
+      "example_en": "They give me great advice.",
+      "example_cn": "他们给我很好的建议。",
+      "hint_cn": "指代好几个人或东西",
+      "syllables": ["they"]
     },
     {
-      "word": "ink",
-      "phonetic": "/ɪŋk/",
-      "meaning": "墨水",
-      "emoji": "🖋️",
-      "example_en": "Red ink makes the picture bright.",
-      "example_cn": "红色的墨水让画很鲜艳。",
-      "hint_cn": "写字画画用的彩色液体",
-      "syllables": [
-        "ink"
-      ]
+      "word": "water",
+      "phonetic": "/ˈwɔːtə(r)/",
+      "meaning": "水；水面",
+      "emoji": "💧",
+      "example_en": "The swans moved on the water.",
+      "example_cn": "天鹅在水面上游动。",
+      "hint_cn": "喝的、游泳用的透明液体",
+      "syllables": ["wa", "ter"]
     },
     {
-      "word": "festival",
-      "phonetic": "/ˈfestɪvl/",
-      "meaning": "节日",
-      "emoji": "🎉",
-      "example_en": "Spring Festival is our favourite festival.",
-      "example_cn": "春节是我们最喜欢的节日。",
-      "hint_cn": "大家庆祝、很热闹的日子",
-      "syllables": [
-        "fes",
-        "ti",
-        "val"
-      ]
+      "word": "you",
+      "phonetic": "/juː/",
+      "meaning": "你；你们",
+      "emoji": "🫵",
+      "example_en": "Do you like running?",
+      "example_cn": "爱跑步吗？",
+      "hint_cn": "说话时对着的那个人",
+      "syllables": ["you"]
     }
   ],
   "reading": {
-    "passage": "Woodblock New Year prints are a traditional Chinese art. Artists first draw a picture and then cut it into a wooden board. They put colour on the board and press paper on top. A bright picture appears when they lift the paper up. Many families put these prints on their doors. The warm colours bring good luck and joy.",
-    "passage_cn": "木版年画是中国传统艺术。艺人们先画好图，再把它刻到木板上。他们在板上涂颜色，再把纸压上去。掀起纸来，一张鲜艳的画就出现了。很多家庭把这些年画贴在门上。温暖的颜色带来好运和快乐。",
+    "passage": "Everyone in my family enjoys running, including me! But it's hard to find someone to run with. My brother is much faster than me, and my dad is too busy. So my best running partner is my cousin Mandy. When it rains, I still want to keep fit. So I go to the gym, or I play badminton with Mum, and I sometimes swim in the local pool — that's what I like the most!",
+    "passage_cn": "我们家每个人都喜欢跑步，包括我！但很难找到一起跑的人。我哥哥比我快得多，我爸爸又太忙。所以我最好的跑步搭档是表姐 Mandy。下雨时我仍然想保持健康。所以我去健身房，或者和妈妈打羽毛球，有时还在当地泳池游泳——那是我最喜欢的！",
     "questions": [
       {
-        "question": "What do artists cut into a wooden board?",
+        "question": "Who is much faster than Holly?",
         "qtype_cn": "细节定位",
-        "options": [
-          "A picture",
-          "A piece of paper",
-          "A flower",
-          "A stone"
-        ],
+        "options": ["Her brother", "Her cousin", "Her mum", "Her friend"],
         "answer": 0,
-        "explanation_cn": "第二句 cut it into a wooden board，it 指画的图，选 A。方法：看清代词指代。",
-        "explanation_en": "Artists cut the picture into a wooden board."
+        "explanation_cn": "第三句 My brother is much faster than me，哥哥比她快得多，选 A。",
+        "explanation_en": "Her brother is much faster than her."
       },
       {
-        "question": "What appears when they lift the paper?",
-        "qtype_cn": "细节定位",
-        "options": [
-          "A bright picture",
-          "A black board",
-          "A clean door",
-          "A white cloud"
-        ],
+        "question": "Why is Mandy the best running partner?",
+        "qtype_cn": "推理判断",
+        "options": ["Because others are busy or too fast", "Because she is a teacher", "Because she lives nearby", "Because she has a car"],
         "answer": 0,
-        "explanation_cn": "第四句 A bright picture appears，掀起纸出现鲜艳的画，选 A。",
-        "explanation_en": "A bright picture appears when they lift the paper."
+        "explanation_cn": "哥哥太快、爸爸太忙，所以表姐成了最佳搭档，选 A。方法：联系前两句推断。",
+        "explanation_en": "Because her brother is too fast and her dad is too busy."
       },
       {
-        "question": "Where do many families put the prints?",
+        "question": "What does Holly like the most when it rains?",
         "qtype_cn": "细节定位",
-        "options": [
-          "On their doors",
-          "Under the bed",
-          "In the sea",
-          "On the roof"
-        ],
+        "options": ["Swimming in the local pool", "Playing badminton", "Going to the gym", "Running at home"],
         "answer": 0,
-        "explanation_cn": "第五句 put these prints on their doors，贴在门上，选 A。",
-        "explanation_en": "Many families put the prints on their doors."
+        "explanation_cn": "最后 I sometimes swim in the local pool. That's what I like the most，选 A。",
+        "explanation_en": "She likes swimming in the local pool the most."
       },
       {
-        "question": "What do the warm colours bring?",
-        "qtype_cn": "细节定位",
-        "options": [
-          "Good luck and joy",
-          "Cold wind",
-          "Heavy rain",
-          "Bad dreams"
-        ],
+        "question": "In 'keep fit', what does 'fit' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["Healthy and strong", "Tired", "Busy", "Happy"],
         "answer": 0,
-        "explanation_cn": "最后一句 bring good luck and joy，带来好运和快乐，选 A。",
-        "explanation_en": "The warm colours bring good luck and joy."
+        "explanation_cn": "keep fit 是固定搭配「保持健康」，fit 指身体健康强壮，选 A。",
+        "explanation_en": "Keep fit means stay healthy and strong."
       }
     ]
   },
   "spell": [
     {
-      "question": "木头：w____ [填完整单词]",
-      "answer": "wood",
-      "explanation_cn": "wood 木头；oo 读短音 /ʊ/。"
+      "question": "/nɒt/ 不 [填完整单词]",
+      "answer": "not",
+      "explanation_cn": "音标 /nɒt/ → not；o 读短音 /ɒ/。"
     },
     {
-      "question": "印刷：p____ [填完整单词]",
-      "answer": "print",
-      "explanation_cn": "print 印刷；pr 连读 /pr/。"
+      "question": "/ðæt/ 那；那个 [填完整单词]",
+      "answer": "that",
+      "explanation_cn": "音标 /ðæt/ → that；th 读浊音 /ð/。"
     },
     {
-      "question": "雕刻：c____ [填完整单词]",
-      "answer": "carve",
-      "explanation_cn": "carve 雕刻；ar 读 /ɑː/。"
+      "question": "/ðeɪ/ 他们 [填完整单词]",
+      "answer": "they",
+      "explanation_cn": "音标 /ðeɪ/ → they；ey 读长音 /eɪ/。"
     },
     {
-      "question": "墨水：i___ [填完整单词]",
-      "answer": "ink",
-      "explanation_cn": "ink 墨水；与 think 押韵。"
+      "question": "/ˈwɔːtə(r)/ 水 [填完整单词]",
+      "answer": "water",
+      "explanation_cn": "音标 /ˈwɔːtə(r)/ → water；wa 读 /wɔː/。"
     }
   ]
 }

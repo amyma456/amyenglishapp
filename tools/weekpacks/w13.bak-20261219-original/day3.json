@@ -1,0 +1,197 @@
+{
+  "day_cn": "周四",
+  "day_en": "Thursday",
+  "theme_cn": "快递骑手的一天 阅读 + 现在进行时 + 快递听力 + 键盘拼写",
+  "reading_name": "阅读理解 · 骑手的一天",
+  "grammar_name": "语法 · 现在进行时 be + V-ing",
+  "listening_name": "听力 · 忙碌的骑手",
+  "spell_name": "阅读重点词，敲一遍",
+  "reading": {
+    "passage": "A delivery rider starts work early every morning. He puts many parcels into a big bag on his bike. Then he rides through busy streets to send them to homes. At noon, he eats a quick meal and checks his phone for new orders. In the evening, he still brings a warm package to an old lady. He feels tired but happy when the day ends.",
+    "passage_cn": "快递骑手每天一大早就开始工作。他把许多包裹放进自行车上的大袋子。然后他穿过繁忙的街道，把包裹送到各家。中午，他匆匆吃顿饭，再看手机上的新订单。傍晚，他还把一个温暖的包裹送给一位老奶奶。一天结束时，他又累又开心。",
+    "questions": [
+      {
+        "question": "When does the rider start work?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Early every morning",
+          "Late at night",
+          "At noon",
+          "In the evening"
+        ],
+        "answer": 0,
+        "explanation_cn": "第一句 starts work early every morning，一大早开始，选 A。",
+        "explanation_en": "The rider starts work early every morning."
+      },
+      {
+        "question": "Where does he put the parcels?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "In a big bag on his bike",
+          "In a drawer",
+          "In a box at home",
+          "Under a tree"
+        ],
+        "answer": 0,
+        "explanation_cn": "第二句 into a big bag on his bike，放进车上的大袋子，选 A。",
+        "explanation_en": "He puts the parcels in a big bag on his bike."
+      },
+      {
+        "question": "What does he do at noon?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Eats a quick meal and checks his phone",
+          "Sleeps all day",
+          "Plays games",
+          "Visits a museum"
+        ],
+        "answer": 0,
+        "explanation_cn": "第四句 eats a quick meal and checks his phone，吃快饭看手机，选 A。",
+        "explanation_en": "At noon he eats a quick meal and checks his phone."
+      },
+      {
+        "question": "How does he feel when the day ends?",
+        "qtype_cn": "推理判断",
+        "options": [
+          "Tired but happy",
+          "Angry and sad",
+          "Cold and hungry",
+          "Lazy"
+        ],
+        "answer": 0,
+        "explanation_cn": "最后一句 tired but happy，又累又开心，选 A。",
+        "explanation_en": "He feels tired but happy when the day ends."
+      }
+    ]
+  },
+  "grammar": [
+    {
+      "question": "— What ___ the rider ___ now? — He is carrying parcels.",
+      "type": "choice",
+      "options": [
+        "is / doing",
+        "are / doing",
+        "do / do",
+        "did / do"
+      ],
+      "answer": 0,
+      "explanation_cn": "now 提示现在进行时，单数 the rider 用 is + V-ing，答句 is carrying 也印证。"
+    },
+    {
+      "question": "Look! The rider ___ through the busy street.",
+      "type": "choice",
+      "options": [
+        "ride",
+        "rides",
+        "is riding",
+        "rode"
+      ],
+      "answer": 2,
+      "explanation_cn": "Look! 提示动作正在发生，用现在进行时 is riding。"
+    },
+    {
+      "question": "We ___ (wait) for our food at the canteen.",
+      "type": "fill",
+      "answer": "are waiting",
+      "explanation_cn": "主语 we，现在进行时用 are + V-ing，填 are waiting。"
+    },
+    {
+      "question": "— Are you reading the story now? — Yes, I ___.",
+      "type": "choice",
+      "options": [
+        "am",
+        "is",
+        "are",
+        "do"
+      ],
+      "answer": 0,
+      "explanation_cn": "现在进行时一般疑问句的肯定回答：Yes, I am。"
+    },
+    {
+      "question": "The volunteers ___ (not / sleep); they are serving food.",
+      "type": "fill",
+      "answer": "aren't sleeping",
+      "explanation_cn": "现在进行时否定用 be not + V-ing，主语复数用 aren't sleeping。"
+    },
+    {
+      "question": "Listen! The girl ___ a song about the rider.",
+      "type": "choice",
+      "options": [
+        "sing",
+        "sings",
+        "is singing",
+        "sang"
+      ],
+      "answer": 2,
+      "explanation_cn": "Listen! 提示正在发生，用现在进行时 is singing。"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. What does the rider carry in his big bag?",
+      "audio_text": "Girl: Dad, what does that man carry in his big bag? Man: He is a delivery rider. He carries many parcels to people’s homes. Girl: Wow, he works so hard!",
+      "options": [
+        "Parcels",
+        "Books",
+        "Flowers",
+        "Tools"
+      ],
+      "answer": 0,
+      "explanation_cn": "爸爸说 He carries many parcels，骑手的大袋子里装的是包裹。"
+    },
+    {
+      "question": "Listen to the dialogue. What does the rider do at noon?",
+      "audio_text": "Boy: Grandma, does the rider rest at noon? Grandma: No, he eats a quick meal and checks his phone for new orders, my boy. Boy: He is really busy!",
+      "options": [
+        "Eats a quick meal",
+        "Sleeps all day",
+        "Plays games",
+        "Goes home"
+      ],
+      "answer": 0,
+      "explanation_cn": "奶奶说 he eats a quick meal and checks his phone，骑手中午吃快饭看手机。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "The rider carries a warm package to an old lady.",
+      "options": [
+        "🛵",
+        "🚂",
+        "✈️",
+        "🏔️"
+      ],
+      "picture_options": true,
+      "answer": 0,
+      "explanation_cn": "句子说骑手把温暖包裹送给老奶奶，骑手用摩托车 🛵 表示。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: He rides through busy streets to send ___ to homes.",
+      "audio_text": "He rides through busy streets to send parcels to homes.",
+      "answer": "parcels",
+      "explanation_cn": "听到 send parcels to homes，空里填 parcels。"
+    }
+  ],
+  "spell": [
+    {
+      "question": "包裹：p_____ [填完整单词]",
+      "answer": "parcel",
+      "explanation_cn": "par + cel；ar 读 /ɑː/。"
+    },
+    {
+      "question": "头盔：h_____ [填完整单词]",
+      "answer": "helmet",
+      "explanation_cn": "hel + met；e 读短音 /e/。"
+    },
+    {
+      "question": "街道：s_____ [填完整单词]",
+      "answer": "street",
+      "explanation_cn": "street 街道；ee 读长音 /iː/。"
+    },
+    {
+      "question": "骑手：r____ [填完整单词]",
+      "answer": "rider",
+      "explanation_cn": "rid + er；i_e 结构读 /aɪ/。"
+    }
+  ]
+}

@@ -64,12 +64,12 @@ function dayUnits(d) {
 section('[1] 版本钉子 261 + 第 20 道门禁');
 const appVer = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(appVer === '265' && swV === '265', 'index.html / sw.js 都是 v261', appVer + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v265'/.test(sw), 'SW 缓存名 v261（孩子端能拿到新题）');
+ok(appVer === '266' && swV === '266', 'index.html / sw.js 都是 v261', appVer + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v266'/.test(sw), 'SW 缓存名 v261（孩子端能拿到新题）');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || []).map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '265'), '首页 11 处 ?v=265', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '266'), '首页 11 处 ?v=266', refs.length + ' 处');
 ok(/verify-v260\.js/.test(deploy) && /门禁 20\/20/.test(deploy), '历史门禁 v260 (20/20) 保留');
-ok(/二十五道发版门禁全部通过/.test(deploy), '部署脚本文案为二十一道');
+ok(/二十六道发版门禁全部通过/.test(deploy), '部署脚本文案为二十一道');
 ok(/verify-v259\.js/.test(deploy) && /门禁 19\/19/.test(deploy), '历史门禁 v259 (19/19) 保留');
 
 section('[2] W12 骨架 + 每天 30 动作');

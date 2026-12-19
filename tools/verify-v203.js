@@ -68,9 +68,9 @@ ok('老师端与学生端共用同一个渲染函数，旧打卡卡仍委托给�
   assert(/function checkinCardHtml\(\)[\s\S]{0,120}return boardHtml\(\);/.test(gameSrc));
 });
 ok('版本钉子统一到 v203', () => {
-  assert(/name="app-version" content="265"/.test(html));
-  assert.strictEqual((html.match(/\?v=265/g) || []).length, 11, '首页 11 处脚本引用');
-  assert(/var CACHE_NAME = 'amy-english-v265';/.test(swSrc) && /var V = 265;/.test(swSrc));
+  assert(/name="app-version" content="266"/.test(html));
+  assert.strictEqual((html.match(/\?v=266/g) || []).length, 11, '首页 11 处脚本引用');
+  assert(/var CACHE_NAME = 'amy-english-v266';/.test(swSrc) && /var V = 266;/.test(swSrc));
 });
 
 // ------------------------------------------------------------- 加载 game.js

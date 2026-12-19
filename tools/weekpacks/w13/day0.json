@@ -1,253 +1,221 @@
 {
   "day_cn": "周一",
   "day_en": "Monday",
-  "theme_cn": "光伏治沙 · 高频词汇 + 阅读理解 + 键盘拼写",
-  "reading_name": "阅读理解 · 沙漠里的蓝色板子",
-  "spell_name": "今天学的词，敲一遍",
+  "theme_cn": "丑小鸭（下）Day 4 · 高频词汇 + 阅读轮换 + 键盘拼写",
+  "reading_name": "阅读理解 · 丑小鸭遇见猫和母鸡",
+  "spell_name": "今天学的词，敲一遍（看音标写单词）",
   "speaking": [
     {
-      "sentence": "What can you see in the Kubuqi Desert now?",
-      "sentence_cn": "现在在库布其沙漠里你能看到什么？",
+      "sentence": "Why did the cat and the hen dislike the duckling?",
+      "sentence_cn": "猫和母鸡为什么不喜欢小鸭？",
       "options": [
-        "Rows of blue solar panels",
-        "Big ships on the sea",
-        "Snow on high mountains",
-        "Old caves in the hills"
+        "He could not purr or lay eggs",
+        "He was too big and loud",
+        "He ran away from the lake",
+        "He ate all their food"
       ],
       "options_cn": [
-        "一排排蓝色的太阳能板",
-        "海上的大船",
-        "高山上的雪",
-        "山里的古老洞窟"
+        "他不会打呼噜，也不会下蛋",
+        "他太大又吵闹",
+        "他从湖边跑走了",
+        "他吃光了它们的食物"
       ],
       "answer": 0,
-      "pronunciation_tips": "solar 重音在首音节 /ˈsəʊlə/，panel 里 a 读短音 /æ/，desert 重音在 de",
-      "explanation_cn": "问沙漠里能看到什么。库布其沙漠如今立着一排排蓝色太阳能板，A 正确；B 船、C 雪、D 洞窟都不在沙漠里。",
-      "answer_cn_hint": "用 I can see… 说出成排的蓝色太阳能板。"
+      "pronunciation_tips": "dislike 里 dis 读 /dɪs/，重音在 like；purr 读 /pɜː/，尾音轻轻带过",
+      "explanation_cn": "原文 They disliked him because he could not purr or lay eggs，选 A；B/C/D 文中没说。",
+      "answer_cn_hint": "用 He could not… or… 说出两件不会做的事。"
     },
     {
-      "sentence": "How do solar panels help the desert?",
-      "sentence_cn": "太阳能板怎样帮助沙漠？",
+      "sentence": "What did the duckling see at the lake?",
+      "sentence_cn": "小鸭在湖边看到了什么？",
       "options": [
-        "They make clean power and keep the sand",
-        "They make the soil dry",
-        "They cut down all the trees",
-        "They bring more sand"
+        "Three beautiful white swans",
+        "Three little boats",
+        "Three white eggs",
+        "Three green frogs"
       ],
       "options_cn": [
-        "它们发出清洁电力并挡住沙子",
-        "它们让土壤变干",
-        "它们砍掉所有树",
-        "它们带来更多沙子"
+        "三只美丽的白天鹅",
+        "三只小船",
+        "三只白色的蛋",
+        "三只绿青蛙"
       ],
       "answer": 0,
-      "pronunciation_tips": "keep the sand 里 keep 与 sand 连读，power 里 ow 读 /aʊ/",
-      "explanation_cn": "太阳能板发电、挡风固沙，A 说出了两个好处；B 变干、C 砍树、D 带沙都不对。",
-      "answer_cn_hint": "用 They make… and keep… 说出发电和固沙。"
+      "pronunciation_tips": "swans 读 /swɒnz/，w 不发音；beautiful 重音在 beau /ˈbjuː/",
+      "explanation_cn": "原文 saw three beautiful white swans，选 A；B 船、C 蛋、D 青蛙都不是。",
+      "answer_cn_hint": "用 He saw… 说出他看到的三只白天鹅。"
     },
     {
-      "sentence": "Why do farmers grow plants under the panels?",
-      "sentence_cn": "农民为什么在板子下面种植物？",
+      "sentence": "How did the swans move on the water?",
+      "sentence_cn": "天鹅在水面上怎样移动？",
       "options": [
-        "For more shade and wetter soil",
-        "For building new houses",
-        "For making paper",
-        "For feeding the birds"
+        "So gracefully",
+        "So quickly and noisily",
+        "So slowly and heavily",
+        "So badly"
       ],
       "options_cn": [
-        "为了更多阴凉和更湿的土壤",
-        "为了盖新房",
-        "为了造纸",
-        "为了喂鸟"
+        "非常优雅地",
+        "又快又吵地",
+        "又慢又笨重地",
+        "很难看地"
       ],
       "answer": 0,
-      "pronunciation_tips": "wetter 双写 t 读 /ˈwetə/，soil 与 oil 押韵 /ɔɪ/",
-      "explanation_cn": "板下种植物能增加阴凉、保持土壤湿润，A 正确；B 盖房、C 造纸、D 喂鸟都不合文意。",
-      "answer_cn_hint": "用 For more… and… 说出阴凉和湿土。"
+      "pronunciation_tips": "gracefully 重音在 grace /ˈɡreɪs/，fully 轻读；water 里 wa 读 /wɔː/",
+      "explanation_cn": "原文 They moved so gracefully on the water，选 A；gracefully 是「优雅地」。",
+      "answer_cn_hint": "用 They moved so… 说出天鹅移动的样子。"
     },
     {
-      "sentence": "Is solar power clean energy?",
-      "sentence_cn": "太阳能是清洁能源吗？",
+      "sentence": "What did the duckling become at last?",
+      "sentence_cn": "小鸭最后变成了什么？",
       "options": [
-        "Yes, it makes no dirty smoke",
-        "No, it burns coal",
-        "No, it makes much sand",
-        "Yes, but only at night"
+        "A beautiful white swan",
+        "A big grey cat",
+        "A little brown hen",
+        "A wild duck"
       ],
       "options_cn": [
-        "是的，它不冒脏烟",
-        "不，它烧煤",
-        "不，它制造很多沙子",
-        "是的，但只在夜里"
+        "一只美丽的白天鹅",
+        "一只灰色大猫",
+        "一只棕色小母鸡",
+        "一只野鸭"
       ],
       "answer": 0,
-      "pronunciation_tips": "energy 重音在 en /ˈenədʒi/，clean 里 ea 读长音 /iː/",
-      "explanation_cn": "太阳能发电不烧煤、不冒烟，是清洁能源，A 正确；B 烧煤、C 造沙、D 只在夜里都不对。",
-      "answer_cn_hint": "用 Yes, it makes no… 说清洁的理由。"
+      "pronunciation_tips": "become 里 be 弱读 /bɪˈkʌm/；swan 读 /swɒn/",
+      "explanation_cn": "原文 he himself had grown into a beautiful white swan，选 A。",
+      "answer_cn_hint": "用 He became… 说出他最后变成了白天鹅。"
     },
     {
-      "sentence": "What will the old desert look like in the future?",
-      "sentence_cn": "这片古老的沙漠将来会是什么样？",
+      "sentence": "How did the duckling feel at the end of the story?",
+      "sentence_cn": "故事结尾小鸭感觉怎样？",
       "options": [
-        "Greener, with more plants",
-        "All white with snow",
-        "Full of tall buildings",
-        "Covered by the sea"
+        "So happy that he could fly high",
+        "Sad and alone",
+        "Angry with the swans",
+        "Too tired to move"
       ],
       "options_cn": [
-        "更绿，有更多植物",
-        "被雪覆盖一片白",
-        "满是高楼",
-        "被大海淹没"
+        "非常开心，能飞得很高",
+        "又难过又孤单",
+        "生天鹅的气",
+        "累得动不了"
       ],
       "answer": 0,
-      "pronunciation_tips": "future 里 fu 读 /ˈfjuː/，greener 的 ee 读长音 /iː/",
-      "explanation_cn": "文中说绿色正慢慢回到沙漠，将来会更绿、有更多植物，A 正确；其余都不符。",
-      "answer_cn_hint": "用 It will be greener with… 描述未来。"
+      "pronunciation_tips": "happy 里 pp 读一个 /p/，重音在 hap /ˈhæpi/；high 读 /haɪ/",
+      "explanation_cn": "原文 He was so happy that he could now fly high，选 A。so…that… 表示「如此……以至于」。",
+      "answer_cn_hint": "用 He was so happy that… 说出开心到能飞高。"
     }
   ],
   "vocab": [
     {
-      "word": "panel",
-      "phonetic": "/ˈpænl/",
-      "meaning": "面板",
-      "emoji": "🪟",
-      "example_en": "A solar panel turns sunshine into power.",
-      "example_cn": "一块面板把阳光变成电力。",
-      "hint_cn": "太阳能板上那一块块深色的方格",
-      "syllables": [
-        "pa",
-        "nel"
-      ]
+      "word": "happy",
+      "phonetic": "/ˈhæpi/",
+      "meaning": "快乐的",
+      "emoji": "😊",
+      "example_en": "The swan was so happy and flew high.",
+      "example_cn": "天鹅非常开心，飞得很高。",
+      "hint_cn": "心里很高兴、爱笑的",
+      "syllables": ["hap", "py"]
     },
     {
-      "word": "solar",
-      "phonetic": "/ˈsəʊlə/",
-      "meaning": "太阳能的",
-      "emoji": "☀️",
-      "example_en": "Solar power is clean and never runs out.",
-      "example_cn": "太阳能是干净的，而且用不完。",
-      "hint_cn": "和太阳有关、能发电的",
-      "syllables": [
-        "so",
-        "lar"
-      ]
+      "word": "let",
+      "phonetic": "/let/",
+      "meaning": "让；允许",
+      "emoji": "✋",
+      "example_en": "They refused to let him stay.",
+      "example_cn": "它们不肯答应他留下来。",
+      "hint_cn": "同意别人去做某件事",
+      "syllables": ["let"]
     },
     {
-      "word": "root",
-      "phonetic": "/ruːt/",
-      "meaning": "根部",
-      "emoji": "🌱",
-      "example_en": "The plant's root grows deep into the sand.",
-      "example_cn": "植物的根部深深扎进沙子里。",
-      "hint_cn": "植物埋在土里、吸收水分的部分",
-      "syllables": [
-        "root"
-      ]
+      "word": "see",
+      "phonetic": "/siː/",
+      "meaning": "看见",
+      "emoji": "👀",
+      "example_en": "He saw three beautiful white swans.",
+      "example_cn": "他看见三只美丽的白天鹅。",
+      "hint_cn": "用眼睛看到东西",
+      "syllables": ["see"]
     },
     {
-      "word": "shade",
-      "phonetic": "/ʃeɪd/",
-      "meaning": "阴凉",
-      "emoji": "⛱️",
-      "example_en": "Trees give shade to the plants below.",
-      "example_cn": "树给下面的植物带来阴凉。",
-      "hint_cn": "太阳晒不到、凉凉的地方",
-      "syllables": [
-        "shade"
-      ]
+      "word": "stay",
+      "phonetic": "/steɪ/",
+      "meaning": "停留",
+      "emoji": "🧍",
+      "example_en": "The cat would not let him stay.",
+      "example_cn": "猫不让他停留。",
+      "hint_cn": "待在一个地方不走",
+      "syllables": ["stay"]
     },
     {
-      "word": "bright",
-      "phonetic": "/braɪt/",
-      "meaning": "明亮的",
-      "emoji": "💡",
-      "example_en": "The bright sun shines over the desert.",
-      "example_cn": "明亮的太阳照在沙漠上。",
-      "hint_cn": "光线很强、很亮的",
-      "syllables": [
-        "bright"
-      ]
+      "word": "white",
+      "phonetic": "/waɪt/",
+      "meaning": "白色的",
+      "emoji": "⬜",
+      "example_en": "The swans were white and beautiful.",
+      "example_cn": "天鹅是白色的，很美。",
+      "hint_cn": "像雪一样的颜色",
+      "syllables": ["white"]
     }
   ],
   "reading": {
-    "passage": "Kubuqi Desert in Inner Mongolia was once a place of moving sand. Now rows of blue solar panels stand across the land. The panels make clean power and also keep the wind from carrying sand away. Under the panels, farmers grow grass and small plants. More plants mean more shade and wetter soil. Green is slowly returning to the old desert.",
-    "passage_cn": "内蒙古的库布其沙漠曾经是流沙遍地的地方。如今一排排蓝色的太阳能板立在大地上。这些板子发出清洁的电力，也挡住风、不让沙子被吹走。板子下面，农民种上草和小植物。植物越多，阴凉越多，土壤也越湿。绿色正慢慢回到这片古老的沙漠。",
+    "passage": "Later, the ugly duckling met a cat and a hen. They refused to let him stay because they disliked him. He could not purr or lay eggs, so they told him to leave. One day, he arrived at a lake and saw three beautiful white swans. The swans moved so gracefully on the water. The duckling wished he could be as lovely as them.",
+    "passage_cn": "后来，丑小鸭遇见了一只猫和一只母鸡。它们不喜欢他，拒绝让他留下。他不会打呼噜，也不会下蛋，所以它们叫他离开。有一天，他来到湖边，看见三只美丽的白天鹅。天鹅在水面上游得非常优雅。小鸭希望自己能像它们一样可爱。",
     "questions": [
       {
-        "question": "Where is the Kubuqi Desert?",
+        "question": "Who did the duckling meet first?",
         "qtype_cn": "细节定位",
-        "options": [
-          "In Inner Mongolia",
-          "In Guangdong",
-          "In Sichuan",
-          "In Hainan"
-        ],
+        "options": ["A cat and a hen", "Three swans", "A farmer", "His mother"],
         "answer": 0,
-        "explanation_cn": "第一句 in Inner Mongolia 直接给出位置，选 A。方法：地点题在第一句找地名。",
-        "explanation_en": "The first sentence says the desert is in Inner Mongolia."
+        "explanation_cn": "第一句 met a cat and a hen，先遇到猫和母鸡，选 A。",
+        "explanation_en": "First he met a cat and a hen."
       },
       {
-        "question": "What do the solar panels do?",
+        "question": "Why could the duckling not stay with them?",
         "qtype_cn": "细节定位",
-        "options": [
-          "Make clean power and keep the sand",
-          "Carry the sand away",
-          "Make the soil dry",
-          "Hide the green plants"
-        ],
+        "options": ["He could not purr or lay eggs", "He was too small", "He made too much noise", "He did not like water"],
         "answer": 0,
-        "explanation_cn": "第三句 make clean power and also keep the wind from carrying sand away，发电又固沙，选 A。",
-        "explanation_en": "They make power and stop the wind from carrying sand away."
+        "explanation_cn": "第三句 could not purr or lay eggs，他不会打呼噜也不会下蛋，选 A。",
+        "explanation_en": "He could not purr or lay eggs."
       },
       {
-        "question": "What grows under the panels?",
-        "qtype_cn": "细节定位",
-        "options": [
-          "Grass and small plants",
-          "Tall trees",
-          "Rice and wheat",
-          "Sea animals"
-        ],
-        "answer": 0,
-        "explanation_cn": "第四句 farmers grow grass and small plants，种的是草和小植物，选 A。",
-        "explanation_en": "Farmers grow grass and small plants under the panels."
-      },
-      {
-        "question": "In 'wetter soil', what does 'wetter' mean?",
+        "question": "In 'moved so gracefully', what does 'gracefully' mean?",
         "qtype_cn": "词义猜测",
-        "options": [
-          "More dry",
-          "More wet",
-          "More hot",
-          "More dark"
-        ],
-        "answer": 1,
-        "explanation_cn": "植物多了土壤更湿，wet 是「湿的」，wetter 是「更湿的」，选 B。方法：联系上句的 plants 猜比较级。",
-        "explanation_en": "More plants make the soil hold water, so it is wetter."
+        "options": ["In a beautiful, smooth way", "In a noisy way", "In a fast way", "In an angry way"],
+        "answer": 0,
+        "explanation_cn": "天鹅游水又快又美、姿态好看，gracefully 是「优雅地」，选 A。方法：联系 swans 和 beautiful 猜词义。",
+        "explanation_en": "It means moving in a beautiful, smooth way."
+      },
+      {
+        "question": "What did the duckling wish?",
+        "qtype_cn": "推理判断",
+        "options": ["To be as lovely as the swans", "To fly away at once", "To find more food", "To become a cat"],
+        "answer": 0,
+        "explanation_cn": "最后一句 wished he could be as lovely as them，希望像天鹅一样可爱，选 A。as…as 是「和……一样」。",
+        "explanation_en": "He wished to be as lovely as the swans."
       }
     ]
   },
   "spell": [
     {
-      "question": "面板：p_____ [填完整单词]",
-      "answer": "panel",
-      "explanation_cn": "pa + nel；a 读短音 /æ/。"
+      "question": "/let/ 让；允许 [填完整单词]",
+      "answer": "let",
+      "explanation_cn": "音标 /let/ → let；e 读短音 /e/。"
     },
     {
-      "question": "根部：r____ [填完整单词]",
-      "answer": "root",
-      "explanation_cn": "root 根部；oo 读长音 /uː/。"
+      "question": "/steɪ/ 停留 [填完整单词]",
+      "answer": "stay",
+      "explanation_cn": "音标 /steɪ/ → stay；ay 读长音 /eɪ/。"
     },
     {
-      "question": "阴凉：s____ [填完整单词]",
-      "answer": "shade",
-      "explanation_cn": "shade 阴凉；a_e 读长音 /eɪ/。"
+      "question": "/siː/ 看见 [填完整单词]",
+      "answer": "see",
+      "explanation_cn": "音标 /siː/ → see；ee 读长音 /iː/。"
     },
     {
-      "question": "明亮的：b_____ [填完整单词]",
-      "answer": "bright",
-      "explanation_cn": "bright 明亮的；igh 读 /aɪ/。"
+      "question": "/waɪt/ 白色的 [填完整单词]",
+      "answer": "white",
+      "explanation_cn": "音标 /waɪt/ → white；i_e 读 /aɪ/，h 不发音。"
     }
   ]
 }

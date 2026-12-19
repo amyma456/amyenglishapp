@@ -1,253 +1,171 @@
 {
   "day_cn": "周六",
   "day_en": "Saturday",
-  "theme_cn": "敦煌数字保护 · 高频词汇 + 阅读理解 + 键盘拼写",
-  "reading_name": "阅读理解 · 把敦煌搬上屏幕",
-  "spell_name": "今天学的词，敲一遍",
+  "theme_cn": "丑小鸭（下）中频词 + 故事阅读轮换 + 键盘拼写",
+  "reading_name": "阅读理解 · 丑小鸭的愿望",
+  "spell_name": "今天学的词，敲一遍（看音标写单词）",
   "speaking": [
     {
-      "sentence": "Where are the Mogao Caves?",
-      "sentence_cn": "莫高窟在哪里？",
-      "options": [
-        "In Gansu",
-        "In Hainan",
-        "Near the sea",
-        "On a farm"
-      ],
-      "options_cn": [
-        "在甘肃",
-        "在海南",
-        "在海边",
-        "在农场"
-      ],
+      "sentence": "What did the duckling wish at the lake?",
+      "sentence_cn": "小鸭在湖边许了什么愿？",
+      "options": ["To be as lovely as the swans", "To be a big cat", "To fly to the moon", "To find some eggs"],
+      "options_cn": ["像天鹅一样可爱", "变成一只大猫", "飞到月亮上", "找到一些蛋"],
       "answer": 0,
-      "pronunciation_tips": "Mogao 按拼音读，Gansu 重音在 Gan",
-      "explanation_cn": "第一句 The Mogao Caves in Gansu，在甘肃，A 正确；其余都不对。",
-      "answer_cn_hint": "用 They are in… 说出位置。"
+      "pronunciation_tips": "wish 里 sh 读 /ʃ/；lovely 里 ve 弱读，重音在 love /ˈlʌvli/",
+      "explanation_cn": "原文 He wished he could be as lovely as them，选 A。as…as 表示「和……一样」。",
+      "answer_cn_hint": "用 He wished to be as… as… 说出他的愿望。"
     },
     {
-      "sentence": "What are the caves famous for?",
-      "sentence_cn": "这些洞窟以什么闻名？",
-      "options": [
-        "Old wall paintings",
-        "Big factories",
-        "Snow mountains",
-        "Gold mines"
-      ],
-      "options_cn": [
-        "古老的壁画",
-        "大工厂",
-        "雪山",
-        "金矿"
-      ],
+      "sentence": "Can the duckling lay eggs?",
+      "sentence_cn": "小鸭会下蛋吗？",
+      "options": ["No, he can't", "Yes, he can", "Yes, many eggs", "Only in summer"],
+      "options_cn": ["不，他不会", "是的，他会", "会，下很多蛋", "只在夏天会"],
       "answer": 0,
-      "pronunciation_tips": "famous 里 fa 读 /ˈfeɪ/，paintings 重音在 paint",
-      "explanation_cn": "文中 famous for their old wall paintings，以古老壁画闻名，A 正确。",
-      "answer_cn_hint": "用 They are famous for… 说出闻名之处。"
+      "pronunciation_tips": "lay 读 /leɪ/，与 day 押韵；can't 里 a 读 /ɑː/，t 不发出",
+      "explanation_cn": "原文 he could not purr or lay eggs，小鸭不会下蛋，选 A。could 是 can 的过去式。",
+      "answer_cn_hint": "用 No, he can't. He could not… 回答。"
     },
     {
-      "sentence": "What can hurt the murals?",
-      "sentence_cn": "什么会伤害壁画？",
-      "options": [
-        "Too many visitors",
-        "Digital copies",
-        "Big screens",
-        "Clean air"
-      ],
-      "options_cn": [
-        "太多游客",
-        "数字复制品",
-        "大屏幕",
-        "干净空气"
-      ],
+      "sentence": "Where did he see the beautiful swans?",
+      "sentence_cn": "他在哪里看见美丽的天鹅？",
+      "options": ["At a lake", "In a shop", "On a mountain", "At home"],
+      "options_cn": ["在一个湖边", "在商店里", "在山上", "在家里"],
       "answer": 0,
-      "pronunciation_tips": "visitors 重音在 vis，murals 里 mur 读 /ˈmjʊə/",
-      "explanation_cn": "第三句 too many visitors can hurt them，太多游客会伤害壁画，A 正确。",
-      "answer_cn_hint": "用 Too many… can hurt… 说出原因。"
+      "pronunciation_tips": "lake 读 /leɪk/，a_e 读长音 /eɪ/；swans 里 w 不发音 /swɒnz/",
+      "explanation_cn": "原文 arrived at a lake and saw three beautiful white swans，选 A。",
+      "answer_cn_hint": "用 He saw them at a… 说出地点。"
     },
     {
-      "sentence": "How do workers keep the art safe?",
-      "sentence_cn": "工作人员怎样保护艺术？",
-      "options": [
-        "By making digital copies",
-        "By closing the caves forever",
-        "By painting over them",
-        "By taking them away"
-      ],
-      "options_cn": [
-        "通过制作数字复制品",
-        "永远关闭洞窟",
-        "在上面重画",
-        "把它们搬走"
-      ],
+      "sentence": "Was the duckling happy at the end?",
+      "sentence_cn": "故事结尾小鸭开心吗？",
+      "options": ["Yes, very happy", "No, very sad", "No, he was angry", "He was sleepy"],
+      "options_cn": ["是的，非常开心", "不，很难过", "不，他很生气", "他困了"],
       "answer": 0,
-      "pronunciation_tips": "digital 重音在 di /ˈdɪdʒɪtl/，copies 里 co 读 /ˈkɒp/",
-      "explanation_cn": "工作人员用相机做数字复制品来保护艺术，A 正确；B 永远关闭、C 重画、D 搬走都不对。",
-      "answer_cn_hint": "用 By making… 说出保护办法。"
+      "pronunciation_tips": "happy 里 pp 只读一个 /p/；end 里 e 读 /e/",
+      "explanation_cn": "原文 He was so happy that he could now fly high，选 A。",
+      "answer_cn_hint": "用 Yes, he was very happy 回答。"
     },
     {
-      "sentence": "Where can we see the art on a screen?",
-      "sentence_cn": "我们能在哪里的屏幕上看到艺术？",
-      "options": [
-        "At home",
-        "Only inside a cave",
-        "On a ship",
-        "Under the sand"
-      ],
-      "options_cn": [
-        "在家里",
-        "只在洞窟里",
-        "在船上",
-        "在沙子下"
-      ],
+      "sentence": "What can the swan do now?",
+      "sentence_cn": "现在天鹅能做什么？",
+      "options": ["Fly high", "Lay big eggs", "Pur like a cat", "Swim under the sand"],
+      "options_cn": ["飞得很高", "下很大的蛋", "像猫一样打呼噜", "在沙子下游泳"],
       "answer": 0,
-      "pronunciation_tips": "screen 里 scr 连读 /skr/，at home 连读 /ət həʊm/",
-      "explanation_cn": "文中 on a screen at home，在家里的屏幕上就能看，A 正确。",
-      "answer_cn_hint": "用 We can see it at… 说出地点。"
+      "pronunciation_tips": "fly 里 fl 连读 /flaɪ/；high 与 fly 押韵 /haɪ/",
+      "explanation_cn": "原文 he could now fly high，选 A。fly high 是「飞得高」。",
+      "answer_cn_hint": "用 It can fly high 回答。"
     }
   ],
   "vocab": [
     {
-      "word": "cave",
-      "phonetic": "/keɪv/",
-      "meaning": "洞穴",
-      "emoji": "🕳️",
-      "example_en": "The old cave has colourful walls.",
-      "example_cn": "古老的洞穴里有彩色的墙。",
-      "hint_cn": "山里黑黑的、石头围成的地方",
-      "syllables": [
-        "cave"
-      ]
+      "word": "cat",
+      "phonetic": "/kæt/",
+      "meaning": "猫",
+      "emoji": "🐱",
+      "example_en": "The cat refused to let him stay.",
+      "example_cn": "它拒绝让他留下。",
+      "hint_cn": "会打呼噜、喵喵叫的小动物",
+      "syllables": ["cat"]
     },
     {
-      "word": "mural",
-      "phonetic": "/ˈmjʊərəl/",
-      "meaning": "壁画",
-      "emoji": "🎨",
-      "example_en": "The mural shows a flying dancer.",
-      "example_cn": "壁画上画着飞舞的仙女。",
-      "hint_cn": "画在墙上的大图画",
-      "syllables": [
-        "mu",
-        "ral"
-      ]
+      "word": "egg",
+      "phonetic": "/eɡ/",
+      "meaning": "蛋；鸡蛋",
+      "emoji": "🥚",
+      "example_en": "The hen can lay an egg.",
+      "example_cn": "母鸡每天下一个。",
+      "hint_cn": "母鸡生下来的、圆圆的东西",
+      "syllables": ["egg"]
     },
     {
-      "word": "screen",
-      "phonetic": "/skriːn/",
-      "meaning": "屏幕",
-      "emoji": "📺",
-      "example_en": "We see the cave on a screen at home.",
-      "example_cn": "我们在家里的屏幕上看到洞窟。",
-      "hint_cn": "显示画面的那一面",
-      "syllables": [
-        "screen"
-      ]
+      "word": "fly",
+      "phonetic": "/flaɪ/",
+      "meaning": "飞行",
+      "emoji": "🕊️",
+      "example_en": "The swan can fly high.",
+      "example_cn": "天鹅能飞得很高。",
+      "hint_cn": "像鸟一样在天上滑翔",
+      "syllables": ["fly"]
     },
     {
-      "word": "copy",
-      "phonetic": "/ˈkɒpi/",
-      "meaning": "复制",
-      "emoji": "📄",
-      "example_en": "A digital copy keeps the art safe.",
-      "example_cn": "数字复制品让艺术安全地留下。",
-      "hint_cn": "照原样再做一份",
-      "syllables": [
-        "cop",
-        "y"
-      ]
+      "word": "lake",
+      "phonetic": "/leɪk/",
+      "meaning": "湖泊",
+      "emoji": "🏞️",
+      "example_en": "Three swans swim on the lake.",
+      "example_cn": "三只天鹅在湖上游泳。",
+      "hint_cn": "一大片被陆地围住的水",
+      "syllables": ["lake"]
     },
     {
-      "word": "brush",
-      "phonetic": "/brʌʃ/",
-      "meaning": "画笔",
-      "emoji": "🖌️",
-      "example_en": "She uses a fine brush to paint.",
-      "example_cn": "她用细细的画笔作画。",
-      "hint_cn": "蘸颜料画画的工具",
-      "syllables": [
-        "brush"
-      ]
+      "word": "lay",
+      "phonetic": "/leɪ/",
+      "meaning": "下（蛋）；放置",
+      "emoji": "🐔",
+      "example_en": "The hen can lay eggs.",
+      "example_cn": "母鸡会下蛋。",
+      "hint_cn": "母鸡生出蛋来；或把东西轻轻放下",
+      "syllables": ["lay"]
     }
   ],
   "reading": {
-    "passage": "The Mogao Caves in Gansu are famous for their old wall paintings. These beautiful murals took many years to finish. But too many visitors can hurt them little by little. Workers now use cameras to make digital copies of every cave. People can see the art clearly on a screen at home. In this way, the old art will live for many more years.",
-    "passage_cn": "甘肃的莫高窟以古老的壁画闻名。这些美丽的壁画花了很多年才完成。但游客太多会一点点伤害它们。如今工作人员用相机为每个洞窟制作数字复制品。人们在家里就能在屏幕上清楚地看到这些艺术。这样，古老的艺术还能存续很多年。",
+    "passage": "The ugly duckling was very sad. The cat and the hen did not want him and said, 'You don't belong here.' He could not purr like a cat or lay eggs like a hen. One day, he saw three lovely white swans on the lake and wished he could be like them. But he did not know he was already a young swan. He looked into the water and saw a beautiful white swan looking back at him.",
+    "passage_cn": "丑小鸭非常伤心。猫和母鸡不想要他，还说：「你不属于这里。」他不会像猫那样打呼噜，也不会像母鸡那样下蛋。有一天，他在湖上看见三只可爱的白天鹅，希望自己也能像它们一样。但他不知道自己已经是一只小天鹅了。他往水里一看，看见一只美丽的白天鹅正望着他。",
     "questions": [
       {
-        "question": "Where are the Mogao Caves?",
-        "qtype_cn": "细节定位",
-        "options": [
-          "In Gansu",
-          "In Guangdong",
-          "Near the sea",
-          "In a town of Xinjiang"
-        ],
+        "question": "Why was the duckling sad at first?",
+        "qtype_cn": "推理判断",
+        "options": ["The cat and hen did not want him", "He lost his home", "He was hungry", "He could not swim"],
         "answer": 0,
-        "explanation_cn": "第一句 in Gansu，在甘肃，选 A。方法：地点题找第一句地名。",
-        "explanation_en": "The Mogao Caves are in Gansu."
+        "explanation_cn": "开头说猫和母鸡不想要他、说他不属这里，所以他伤心，选 A。",
+        "explanation_en": "The cat and the hen did not want him."
       },
       {
-        "question": "What can hurt the murals?",
+        "question": "What could he not do?",
         "qtype_cn": "细节定位",
-        "options": [
-          "Too many visitors",
-          "Digital copies",
-          "Bright screens",
-          "Clean wind"
-        ],
+        "options": ["Purr or lay eggs", "Swim or fly", "Run or jump", "Sing or dance"],
         "answer": 0,
-        "explanation_cn": "第三句 too many visitors can hurt them，太多游客会伤害壁画，选 A。",
-        "explanation_en": "Too many visitors can hurt the murals."
+        "explanation_cn": "原文 He could not purr like a cat or lay eggs like a hen，选 A。",
+        "explanation_en": "He could not purr or lay eggs."
       },
       {
-        "question": "What do workers use to make copies?",
-        "qtype_cn": "细节定位",
-        "options": [
-          "Cameras",
-          "Paint brushes",
-          "Big knives",
-          "Paper boats"
-        ],
+        "question": "In 'belong here', what does 'belong' mean?",
+        "qtype_cn": "词义猜测",
+        "options": ["Be accepted in this place", "Leave this place", "Buy things here", "Sleep here"],
         "answer": 0,
-        "explanation_cn": "第四句 use cameras to make digital copies，用相机做数字复制品，选 A。",
-        "explanation_en": "Workers use cameras to make digital copies."
+        "explanation_cn": "猫和母鸡说 You don't belong here，意思是「你不属于这里、这里不接纳你」，选 A。",
+        "explanation_en": "Belong means be accepted in a place."
       },
       {
-        "question": "Where can people see the art on a screen?",
+        "question": "What did he see in the water at last?",
         "qtype_cn": "细节定位",
-        "options": [
-          "At home",
-          "Only in a cave",
-          "On a ship",
-          "Under the sand"
-        ],
+        "options": ["A beautiful white swan", "An ugly duckling", "A big fish", "His old friend"],
         "answer": 0,
-        "explanation_cn": "第五句 on a screen at home，在家里的屏幕上，选 A。",
-        "explanation_en": "People can see the art on a screen at home."
+        "explanation_cn": "最后一句 saw a beautiful white swan looking back at him，他看见一只白天鹅回望着他——其实就是他自己，选 A。",
+        "explanation_en": "He saw a beautiful white swan in the water."
       }
     ]
   },
   "spell": [
     {
-      "question": "洞穴：c____ [填完整单词]",
-      "answer": "cave",
-      "explanation_cn": "cave 洞穴；a_e 读 /eɪ/。"
+      "question": "/kæt/ 猫 [填完整单词]",
+      "answer": "cat",
+      "explanation_cn": "音标 /kæt/ → cat；a 读短音 /æ/。"
     },
     {
-      "question": "壁画：m____ [填完整单词]",
-      "answer": "mural",
-      "explanation_cn": "mu + ral；mur 读 /ˈmjʊə/。"
+      "question": "/eɡ/ 蛋 [填完整单词]",
+      "answer": "egg",
+      "explanation_cn": "音标 /eɡ/ → egg；e 读短音 /e/。"
     },
     {
-      "question": "屏幕：s_____ [填完整单词]",
-      "answer": "screen",
-      "explanation_cn": "screen 屏幕；ee 读长音 /iː/。"
+      "question": "/flaɪ/ 飞 [填完整单词]",
+      "answer": "fly",
+      "explanation_cn": "音标 /flaɪ/ → fly；y 读 /aɪ/。"
     },
     {
-      "question": "画笔：b____ [填完整单词]",
-      "answer": "brush",
-      "explanation_cn": "brush 画笔；sh 读 /ʃ/。"
+      "question": "/leɪk/ 湖泊 [填完整单词]",
+      "answer": "lake",
+      "explanation_cn": "音标 /leɪk/ → lake；a_e 读长音 /eɪ/。"
     }
   ]
 }

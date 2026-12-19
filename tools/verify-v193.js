@@ -102,10 +102,10 @@ if (w7) {
 }
 
 // 7) 版本钉子 190
-ok((html.match(/\?v=265/g) || []).length === 11, 'index.html 十一处 ?v=265');
-ok(html.includes('app-version" content="265"'), 'index.html app-version=189');
-ok(/var CACHE_NAME = 'amy-english-v265';/.test(sw), 'sw.js CACHE_NAME v193');
-ok(/var V = 265;/.test(sw), 'sw.js V = 189');
+ok((html.match(/\?v=266/g) || []).length === 11, 'index.html 十一处 ?v=266');
+ok(html.includes('app-version" content="266"'), 'index.html app-version=189');
+ok(/var CACHE_NAME = 'amy-english-v266';/.test(sw), 'sw.js CACHE_NAME v193');
+ok(/var V = 266;/.test(sw), 'sw.js V = 189');
 
 // =========================================================================
 // 8) v193：打卡表"每天几个人打卡" + 永远显示后台当下那份

@@ -212,7 +212,14 @@ if ! node tools/verify-v265.js; then
   echo "❌ v265 门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "✅ 二十五道发版门禁全部通过，继续部署。"
+# v266：下周（12/21~12/27）练习题换成教材题组（丑小鸭下 + 比较级最高级 + 时间介词 +
+# 跑步博客 + 运动听力）；完形与阅读从同一批教材文本轮换出，知识点反复练到扎实。
+echo "🔒 发版前门禁 26/26：下周教材题组（丑小鸭+比较级最高级+时间介词+同文本轮换阅读/完形）已就绪…"
+if ! node tools/verify-v266.js; then
+  echo "❌ v266 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "✅ 二十六道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"

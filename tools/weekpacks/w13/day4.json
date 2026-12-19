@@ -1,241 +1,164 @@
 {
   "day_cn": "周五",
   "day_en": "Friday",
-  "theme_cn": "情态动词 can/can't + 校园科技节听力 + KET 词汇 + 发明邀请信作文 + 键盘拼写",
-  "grammar_name": "语法 · 情态动词 can / can't",
-  "listening_name": "听力 · 校园科技节",
-  "writing_name": "背诵作文 · 写给 Tom 的科技节邀请",
-  "spell_name": "本周重点词，敲一遍",
+  "theme_cn": "最高级 + 同义句改写 + 运动听力 + KET 词汇 + 运动邀请信作文 + 键盘拼写",
+  "grammar_name": "语法 · 最高级变法与同义句改写",
+  "listening_name": "听力 · 曲棍球比赛",
+  "writing_name": "背诵作文 · 写给 Tom 的运动日邀请信",
+  "spell_name": "最高级词，敲一遍",
   "grammar": [
     {
-      "question": "I ___ swim fast, but I can’t swim far.",
+      "question": "This room is ___ than that one. (big)",
       "type": "choice",
-      "options": [
-        "can",
-        "can't",
-        "must",
-        "should"
-      ],
-      "answer": 0,
-      "explanation_cn": "but 后说 can’t，前面用 can 形成对比：能游快但不能游远。"
+      "options": ["big", "bigger", "biggest", "more big"],
+      "answer": 1,
+      "explanation_cn": "big 是重读闭音节、末尾一个辅音 g，双写 g 加 -er → bigger。口诀：重读闭音节，双写末尾字母。",
+      "qtype_cn": "比较级变法"
     },
     {
-      "question": "— ___ you ride a bike? — Yes, I can.",
+      "question": "My sister is much ___ than me. (thin)",
       "type": "choice",
-      "options": [
-        "Can",
-        "Do",
-        "Are",
-        "Did"
-      ],
-      "answer": 0,
-      "explanation_cn": "答句 Yes, I can 提示问句用 Can 开头，表示能力。"
+      "options": ["thin", "thinner", "thinnest", "more thin"],
+      "answer": 1,
+      "explanation_cn": "thin 双写 n 加 -er → thinner；much 修饰比较级，表示「……得多」。",
+      "qtype_cn": "比较级变法"
     },
     {
-      "question": "My little sister ___ (not / can) read yet.",
+      "question": "This is ___ book I have ever read. (bad)",
+      "type": "choice",
+      "options": ["bad", "worse", "worst", "the worst"],
+      "answer": 3,
+      "explanation_cn": "I have ever read 是三者以上范围，用最高级；bad 的最高级是不规则 the worst，前面要有 the。",
+      "qtype_cn": "不规则最高级"
+    },
+    {
+      "question": "The more you practice, the ___ you will be. (good)",
+      "type": "choice",
+      "options": ["good", "better", "best", "well"],
+      "answer": 1,
+      "explanation_cn": "the + 比较级, the + 比较级 表示「越……越……」；good 的比较级是不规则 better。",
+      "qtype_cn": "越…越…"
+    },
+    {
+      "question": "This river is longer than that one. → That river isn't ___ ___ ___ this one.",
       "type": "fill",
-      "answer": "can't",
-      "explanation_cn": "can 的否定式是 can't，后接动词原形 read。"
+      "answer": "so long as",
+      "explanation_cn": "同义句改写：A longer than B = B isn't as/so long as A。原级比较用 as + 原级 + as，否定用 not so/as…as。",
+      "qtype_cn": "同义句改写"
     },
     {
-      "question": "A good rider ___ read a map and use a phone.",
-      "type": "choice",
-      "options": [
-        "can",
-        "can't",
-        "mustn’t",
-        "shouldn’t"
-      ],
-      "answer": 0,
-      "explanation_cn": "好骑手能看地图、用手机，表示具备能力用 can。"
+      "question": "No other student in my class is taller than Tom. → Tom is ___ ___ student in our class.",
+      "type": "fill",
+      "answer": "the tallest",
+      "explanation_cn": "同义句改写：没人比 Tom 更高 = Tom 是最高的。用 the + 最高级 the tallest。",
+      "qtype_cn": "同义句改写"
     },
     {
-      "question": "We ___ see the murals clearly on a big screen.",
-      "type": "choice",
-      "options": [
-        "can",
-        "can't",
-        "must",
-        "need"
-      ],
-      "answer": 0,
-      "explanation_cn": "在大屏幕上能看清楚壁画，表示能够用 can。"
-    },
-    {
-      "question": "— Can your friend draw a mural? — No, he ___.",
-      "type": "choice",
-      "options": [
-        "can't",
-        "doesn't",
-        "isn't",
-        "won't"
-      ],
-      "answer": 0,
-      "explanation_cn": "Can 开头的一般疑问句，否定回答用 No, he can't。"
-    },
-    {
-      "question": "With a digital copy, people ___ enjoy the art at home.",
-      "type": "choice",
-      "options": [
-        "can",
-        "can't",
-        "mustn’t",
-        "needn’t"
-      ],
-      "answer": 0,
-      "explanation_cn": "有了数字复制品，人们就能在家欣赏艺术，表示能够用 can。"
+      "question": "This is the most interesting book I have. → This book is ___ ___ than any other one I have.",
+      "type": "fill",
+      "answer": "more interesting",
+      "explanation_cn": "同义句改写：最高级 the most interesting = 比较级 more interesting than any other（比其他任何一本都更有趣）。",
+      "qtype_cn": "同义句改写"
     }
   ],
   "listening": [
     {
-      "question": "Listen to the dialogue. What will Amy show at the science fair?",
-      "audio_text": "Boy: Amy, what will you show at the science fair? Girl: I will show a small robot that can clean the floor. Boy: Cool! I will bring a model plane.",
-      "options": [
-        "A small robot",
-        "A model plane",
-        "A picture",
-        "A song"
-      ],
+      "question": "Listen to the dialogue. Why do they think their team may win the match?",
+      "audio_text": "Boy: Our hockey match is this afternoon. Girl: Will we win? Boy: I think so — we've done lots of practice! Girl: Great, let's play our best.",
+      "options": ["They have done lots of practice", "They have new shirts", "They are taller", "The other team is absent"],
       "answer": 0,
-      "explanation_cn": "Amy 说 I will show a small robot，她要展示会扫地的小机器人。"
+      "explanation_cn": "男孩说 we've done lots of practice，因为练得多所以可能赢；对应教材听力第5题。"
     },
     {
-      "question": "Listen to the dialogue. When is the science fair?",
-      "audio_text": "Girl: Dad, when is the science fair? Man: It is on Friday afternoon in the school hall. Girl: Great, I will come with my friend.",
-      "options": [
-        "Friday afternoon",
-        "Monday morning",
-        "Sunday evening",
-        "At noon"
-      ],
+      "question": "Listen to the dialogue. What will the girl bring to the sports day?",
+      "audio_text": "Boy: What will you bring to the sports day? Girl: I'll bring my new tennis racket. Boy: Cool! I'll bring a ball.",
+      "options": ["A tennis racket", "A football", "A cake", "A book"],
       "answer": 0,
-      "explanation_cn": "爸爸说 It is on Friday afternoon，科技节在星期五下午。"
+      "explanation_cn": "女孩说 I'll bring my new tennis racket，她带网球拍。"
     },
     {
       "question": "Which picture matches the sentence you hear?",
-      "audio_text": "A small robot is cleaning the floor at the science fair.",
-      "options": [
-        "🤖",
-        "🚗",
-        "🌳",
-        "📚"
-      ],
+      "audio_text": "The children are playing hockey on the field after school.",
+      "options": ["🏑", "🎾", "🏀", "⚽"],
       "picture_options": true,
       "answer": 0,
-      "explanation_cn": "句子说小机器人在扫地，所以选机器人 🤖。"
+      "explanation_cn": "句子说孩子们在球场打曲棍球，选曲棍球 🏑。"
     },
     {
       "type": "fill",
-      "question": "Listen and fill in the blank: We will show our inventions in the school ___.",
-      "audio_text": "We will show our inventions in the school hall.",
-      "answer": "hall",
-      "explanation_cn": "听到 in the school hall，空里填 hall。"
+      "question": "Listen and fill in the blank: We've done lots of ___ for the match.",
+      "audio_text": "We've done lots of practice for the match.",
+      "answer": "practice",
+      "explanation_cn": "听到 we've done lots of practice，空里填 practice；practice 是不可数名词。"
     }
   ],
   "ket_pet": [
     {
-      "question": "KET: a machine that can do work by itself → ___",
+      "question": "KET: You do this to keep your body strong and healthy. → ___",
       "type": "choice",
-      "options": [
-        "robot",
-        "pancake",
-        "rabbit",
-        "window"
-      ],
+      "options": ["exercise", "homework", "breakfast", "holiday"],
       "answer": 0,
-      "explanation_cn": "能自己干活的机器是 robot 机器人；pancake 薄饼，rabbit 兔子，window 窗户。"
+      "explanation_cn": "让身体强壮健康做的事是 exercise 锻炼；homework 作业、breakfast 早餐、holiday 假期都不合。"
     },
     {
-      "question": "KET: We show our ___ at the science fair.",
+      "question": "KET: A game that two or more people play to win. → ___",
       "type": "choice",
-      "options": [
-        "inventions",
-        "sandcastles",
-        "mooncakes",
-        "snowmen"
-      ],
+      "options": ["sport", "book", "song", "picture"],
       "answer": 0,
-      "explanation_cn": "科技节展示的是 inventions 发明；其余是沙堡、月饼、雪人，都不合。"
+      "explanation_cn": "人们为了赢而进行的活动是 sport 运动；其余是书、歌、画。"
     },
     {
-      "question": "KET: The fair is in the school hall, not ___ home.",
+      "question": "KET: My brother runs much ___ than me. (fast)",
       "type": "choice",
-      "options": [
-        "at",
-        "in",
-        "on",
-        "to"
-      ],
-      "answer": 0,
-      "explanation_cn": "at home 是固定搭配，表示「在家」。"
+      "options": ["fast", "faster", "fastest", "more fast"],
+      "answer": 1,
+      "explanation_cn": "than 前用比较级，fast 直接加 er → faster；much 加强比较级。"
     },
     {
-      "question": "KET: Amy can clean the floor ___ a small robot.",
+      "question": "KET: She is the ___ runner in our school. (good)",
       "type": "choice",
-      "options": [
-        "with",
-        "by",
-        "at",
-        "for"
-      ],
-      "answer": 0,
-      "explanation_cn": "with 表示「用（某种工具）」，with a small robot 用机器人扫地。"
+      "options": ["good", "better", "best", "the best"],
+      "answer": 3,
+      "explanation_cn": "the…in our school 是三者以上范围，用最高级；good 的最高级是 the best，别漏 the。"
     },
     {
-      "question": "KET: Would you like ___ coffee at the fair? — Yes, please.",
+      "question": "KET: We go running ___ the morning.",
       "type": "choice",
-      "options": [
-        "some",
-        "any",
-        "one",
-        "many"
-      ],
-      "answer": 0,
-      "explanation_cn": "Would you like…? 表示客气邀请，习惯用 some；coffee 不可数，不用 one/many。"
+      "options": ["at", "in", "on", "by"],
+      "answer": 1,
+      "explanation_cn": "泛指上午用 in the morning；具体某天上午才用 on。口诀：上下午晚上用 in。"
     }
   ],
   "writing": {
-    "title": "Dear Tom（校园科技节发明邀请信 · 全文背默）",
-    "requirement_cn": "先把整封信读三遍，再把 5 个词填回去，最后背诵全文。五个空全是这一周练的词！",
-    "keywords": [
-      "Friday",
-      "robot",
-      "invention",
-      "hall",
-      "wonderful"
-    ],
-    "keywords_cn": [
-      "星期五",
-      "机器人",
-      "发明",
-      "礼堂",
-      "精彩的"
-    ],
-    "template": "Dear Tom, Our school science fair is on {{1}}. I will show a small {{2}} that can clean the floor. My friend will bring a new {{3}} made of old parts. You can also see a model plane in the school {{4}}. Please come and join us — it will be a {{5}} day! Yours, Amy",
-    "full_text_cn": "亲爱的Tom，我们学校的科技节在星期五。我将展示一个能扫地的小机器人。我的朋友会带来一个用旧零件做的新发明。你还可以在学校礼堂看到一架模型飞机。请来加入我们——那会是精彩的一天！你的，Amy",
-    "explanation_cn": "邀请信三件事：说清时间（on Friday）、说好展示什么（robot、invention、model plane）、最后热情邀请（Please come and join us）。全信用 will 表示将来的打算，结尾用 wonderful 点出科技节的精彩。",
-    "explanation_en": "An invitation letter tells when, what you will show, and ends with a warm invitation using 'will'."
+    "title": "Dear Tom（运动日邀请信 · 全文背默）",
+    "requirement_cn": "先把整封信读三遍，再把 5 个词填回去，最后背诵全文。五个空全用比较级和最高级！",
+    "keywords": ["Friday", "more fun", "faster", "swim", "best"],
+    "keywords_cn": ["星期五", "更有趣", "更快", "游泳", "最好的"],
+    "template": "Dear Tom, our sports day is on {{1}}. Running is much {{2}} with a friend. I can run {{3}} than before. We will also {{4}} in the local pool. Please come — it will be the {{5}} day! Yours, Amy",
+    "full_text_cn": "亲爱的Tom，我们的运动日在星期五。和朋友一起跑步有趣得多。我能比以前跑得更快。我们还会在当地的泳池游泳。请来吧——那会是最好的一天！你的，Amy",
+    "explanation_cn": "邀请信三件事：说清时间（on Friday，具体某天用 on）、用比较级说好处（more fun、faster than before）、最后热情邀请（Please come… the best day）。比较级 faster 和最高级 the best 都要带标志词 than / the。",
+    "explanation_en": "An invitation letter tells when (on Friday), uses comparatives (more fun, faster than), and ends warmly with the superlative 'the best day'."
   },
   "spell": [
     {
-      "question": "机器人：r_____ [填完整单词]",
-      "answer": "robot",
-      "explanation_cn": "ro + bot；第二个 o 读 /ɒ/。"
+      "question": "更大的：______ [填完整单词]",
+      "answer": "bigger",
+      "explanation_cn": "big 双写 g 加 er → bigger。"
     },
     {
-      "question": "发明：i________ [填完整单词]",
-      "answer": "invention",
-      "explanation_cn": "in + ven + tion；tion 读 /ʃn/。"
+      "question": "更瘦的：______ [填完整单词]",
+      "answer": "thinner",
+      "explanation_cn": "thin 双写 n 加 er → thinner。"
     },
     {
-      "question": "科学：s______ [填完整单词]",
-      "answer": "science",
-      "explanation_cn": "sci + ence；ci 读 /saɪ/。"
+      "question": "最好的：______ [填完整单词]",
+      "answer": "best",
+      "explanation_cn": "good 的最高级是不规则变化 best。"
     },
     {
-      "question": "礼堂：h___ [填完整单词]",
-      "answer": "hall",
-      "explanation_cn": "hall 礼堂；与 call 押韵 /ɔː/。"
+      "question": "最坏的：______ [填完整单词]",
+      "answer": "worst",
+      "explanation_cn": "bad 的最高级是不规则变化 worst。"
     }
   ]
 }
