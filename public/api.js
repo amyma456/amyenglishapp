@@ -4044,10 +4044,13 @@ const Api = {
   },
 
   // v255：每天「最高到过哪一题」的水位表。手机号是锚，名单 id 换了也认得。
+  // v267：带上当前周号 —— 每周题库整套更换，上周高水位不能顶到本周新题。
+  // 服务端认 week_idx 只算本周；没更新的老服务端忽略这个参数，行为不变。
   async fetchProgressFloors(phone) {
     try {
       if (!phone) return {};
-      const res = await fetch(this._classUrl('/api/progress/floor?phone=' + encodeURIComponent(phone)));
+      const w = (typeof HOMEWORK_WEEK_IDX === 'number') ? HOMEWORK_WEEK_IDX : 0;
+      const res = await fetch(this._classUrl('/api/progress/floor?phone=' + encodeURIComponent(phone) + '&week_idx=' + w));
       if (!res.ok) return {};
       const data = await res.json();
       return (data && data.floors && typeof data.floors === 'object') ? data.floors : {};

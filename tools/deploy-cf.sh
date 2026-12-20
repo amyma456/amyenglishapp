@@ -219,7 +219,14 @@ if ! node tools/verify-v266.js; then
   echo "❌ v266 门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "✅ 二十六道发版门禁全部通过，继续部署。"
+# v267：跨周进度水位隔离（SEAN「读到写到卡住 + 一进来就答完」根治）
+#   水位/位置都按周分段，跨周遗留坐标不再套到本周全新题目上。
+echo "🔒 发版前门禁 27/27：跨周进度水位隔离（不卡题 / 不误判答完）…"
+if ! node tools/verify-v267.js; then
+  echo "❌ v267 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+echo "✅ 二十七道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"

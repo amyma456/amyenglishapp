@@ -135,9 +135,9 @@ section('[3] 真跑接口：抠 classApi 出来，用 D1 mock 验证');
 
 function finish() {
   section('[4] 版本号 236');
-  ok(/app-version" content="266"/.test(htmlSrc), 'index.html app-version=236');
-  ok((htmlSrc.match(/\?v=266/g) || []).length >= 1, '静态资源 ?v=266 已刷');
-  ok(/amy-english-v266/.test(swSrc) && /var V = 266;/.test(swSrc), 'sw.js 缓存版本 v236');
+  ok(/app-version" content="267"/.test(htmlSrc), 'index.html app-version=236');
+  ok((htmlSrc.match(/\?v=267/g) || []).length >= 1, '静态资源 ?v=267 已刷');
+  ok(/amy-english-v267/.test(swSrc) && /var V = 267;/.test(swSrc), 'sw.js 缓存版本 v236');
   ok(!/app-version" content="23[0-7]"/.test(htmlSrc), '无残留 235');
   console.log('\n========================================');
   console.log('v236 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');

@@ -3772,7 +3772,14 @@ async function progressApi(request, url, env) {
     const hi = await db.prepare(
       'SELECT MAX(step_idx) AS s, MAX(max_step_idx) AS m FROM student_progress WHERE phone = ?1 AND day_idx = ?2'
     ).bind(phone, day).first();
-    const floor = Math.max(intOr(hi && hi.s, 0), intOr(hi && hi.m, 0),
+    // v267：水位只在「同一周」内有效。每周题库整套更换，上周做到第 29 题
+    // 不该把本周的孩子顶到最后一题 / 完成页（SEAN「卡住 + 一进来就答完」）。
+    // 跨周的 hi 仅留作兼容查询，真正参与恢复的 floor 取本周账本 ——
+    // student_progress 主键本就含 week_idx，同周换 id / 换设备仍受保护。
+    const hiWeek = await db.prepare(
+      'SELECT MAX(step_idx) AS s, MAX(max_step_idx) AS m FROM student_progress WHERE phone = ?1 AND week_idx = ?2 AND day_idx = ?3'
+    ).bind(phone, week, day).first();
+    let floor = Math.max(intOr(hiWeek && hiWeek.s, 0), intOr(hiWeek && hiWeek.m, 0),
       intOr(prev && prev.max_step_idx, 0));
     const answers = mergeLedger(prev && prev.answers_json, b.answers, 200);
     const reads = mergeLedger(prev && prev.reads_json, b.reads, 200);
@@ -3806,10 +3813,19 @@ async function progressApi(request, url, env) {
   if (url.pathname === '/api/progress/floor' && request.method === 'GET') {
     const phone = clean(url.searchParams.get('phone'), 30);
     if (!phone) return json({ error: 'missing_phone' }, 400);
-    const rows = await db.prepare(
-      `SELECT day_idx, MAX(step_idx) AS s, MAX(max_step_idx) AS m
-         FROM student_progress WHERE phone = ?1 GROUP BY day_idx`
-    ).bind(phone).all();
+    // v267：水位按周隔离。传了 week_idx 就只算本周（新学生端），没传则
+    // 退回跨周旧行为（兼容还没更新的老客户端）。
+    const weekParam = url.searchParams.get('week_idx');
+    const week = (weekParam === null || weekParam === '') ? null : intOr(weekParam, 0);
+    const rows = week === null
+      ? await db.prepare(
+          `SELECT day_idx, MAX(step_idx) AS s, MAX(max_step_idx) AS m
+             FROM student_progress WHERE phone = ?1 GROUP BY day_idx`
+        ).bind(phone).all()
+      : await db.prepare(
+          `SELECT day_idx, MAX(step_idx) AS s, MAX(max_step_idx) AS m
+             FROM student_progress WHERE phone = ?1 AND week_idx = ?2 GROUP BY day_idx`
+        ).bind(phone, week).all();
     const floors = {};
     (((rows && rows.results) || [])).forEach(function (r) {
       floors[String(r.day_idx)] = Math.max(intOr(r.s, 0), intOr(r.m, 0));
@@ -3831,10 +3847,17 @@ async function progressApi(request, url, env) {
       rows = await db.prepare('SELECT * FROM student_progress WHERE phone = ?1').bind(phone).all();
     }
     // 同一张水位表也随列表带回，老学生端忽略新字段，新学生端能直接用。
-    const hiRows = await db.prepare(
-      `SELECT day_idx, MAX(step_idx) AS s, MAX(max_step_idx) AS m
-         FROM student_progress WHERE phone = ?1 GROUP BY day_idx`
-    ).bind(phone).all();
+    // v267：按周隔离，避免上周高水位顶到本周新题（不传 week 仍走跨周旧行为）。
+    const hiWeekRows = (weekParam === null || weekParam === '') ? null : intOr(weekParam, 0);
+    const hiRows = hiWeekRows === null
+      ? await db.prepare(
+          `SELECT day_idx, MAX(step_idx) AS s, MAX(max_step_idx) AS m
+             FROM student_progress WHERE phone = ?1 GROUP BY day_idx`
+        ).bind(phone).all()
+      : await db.prepare(
+          `SELECT day_idx, MAX(step_idx) AS s, MAX(max_step_idx) AS m
+             FROM student_progress WHERE phone = ?1 AND week_idx = ?2 GROUP BY day_idx`
+        ).bind(phone, hiWeekRows).all();
     const floors = {};
     (((hiRows && hiRows.results) || [])).forEach(function (r) {
       floors[String(r.day_idx)] = Math.max(intOr(r.s, 0), intOr(r.m, 0));

@@ -58,9 +58,9 @@ section('[4] 四道门禁接入部署');
 
 section('[5] 版本号 241 全线一致');
 {
-  ok(/app-version" content="266"/.test(html), 'index.html meta = 241');
-  ok((html.match(/\?v=266/g) || []).length === 11, 'index.html 11 处 ?v=266', (html.match(/\?v=266/g) || []).length);
-  ok(/var CACHE_NAME = 'amy-english-v266';/.test(sw) && /var V = 266;/.test(sw), 'sw.js = 241');
+  ok(/app-version" content="267"/.test(html), 'index.html meta = 241');
+  ok((html.match(/\?v=267/g) || []).length === 11, 'index.html 11 处 ?v=267', (html.match(/\?v=267/g) || []).length);
+  ok(/var CACHE_NAME = 'amy-english-v267';/.test(sw) && /var V = 267;/.test(sw), 'sw.js = 241');
 }
 
 console.log('\nv246 校验结果：' + pass + ' 通过 / ' + fail + ' 失败');

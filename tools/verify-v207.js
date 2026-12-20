@@ -170,10 +170,10 @@ ok(wr && rebuilt.toLowerCase() === String(wr.full_text).toLowerCase(), '写作�
 ok(wr && String(wr.full_text).match(/[^.!?]+[.!?]+["']?(?=\s|$)/g).length === 5, '写作全文 5 句（10 动作口径）');
 
 // ---- 版本钉子 ----
-ok(/name="app-version" content="266"/.test(html), 'index.html app-version = 207');
-ok((html.match(/\?v=266/g) || []).length === 11, 'index.html 11 处 ?v=266', (html.match(/\?v=266/g) || []).length);
-ok(/var CACHE_NAME = 'amy-english-v266';/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v266');
-ok(/var V = 266;/.test(swSrc), 'sw.js var V = 207');
+ok(/name="app-version" content="267"/.test(html), 'index.html app-version = 207');
+ok((html.match(/\?v=267/g) || []).length === 11, 'index.html 11 处 ?v=267', (html.match(/\?v=267/g) || []).length);
+ok(/var CACHE_NAME = 'amy-english-v267';/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v267');
+ok(/var V = 267;/.test(swSrc), 'sw.js var V = 207');
 // 负向断言用字符类写「v2xx 里的旧版本」，避免下次批量升版把它一起改掉
 ok(!/\.js\?v=23[0-7](?![0-9])/.test(html), '没有残留旧 ?v=（字符类 v200~v206）');
 ok(!/amy-english-v23[0-7](?![0-9])/.test(swSrc), '没有残留旧缓存名（字符类 v200~v206）');

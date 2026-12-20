@@ -625,6 +625,15 @@ const App = {
     return false;
   },
 
+  // v267：判断一条位置记录是不是「上周题库遗留」。每周整套换题，上周
+  // 做到第 29 题的坐标套到本周全新题目上，就会把孩子顶到最后一题（没做过
+  // → 门禁全锁 → 卡住）或完成页（「今天题已答完」）。只有明确带 week 标记、
+  // 且不等于本周的记录才算陈旧；老数据没这个字段，一律按可信处理（兼容
+  // v241 名单同步 / 清缓存后仍能恢复深位置的保险）。
+  _posIsStale(rec) {
+    return !!(rec && typeof rec.week === 'number' && rec.week !== this._weekIdx());
+  },
+
   // ===== v241 朗读通过记录（持久化）=======================================
   // 家长 2026-11-30：「好几个题没有读，或者只是进行了选择、没有读，
   // 下一题的选项也是开的」。根因是选择题"答对过就直接放行"，且跟读通过
@@ -1207,6 +1216,9 @@ const App = {
       rec.stepIdx = (prev && typeof prev.stepIdx === 'number')
         ? Math.max(prev.stepIdx, this.state.stepIdx)
         : this.state.stepIdx;
+      // v267：打上本周题库标记。跨周遗留的坐标不能再当"历史最大值"保护 ——
+      // 完成页自愈要能把被顶高的位置拉回本周真实进度，而不是被单调闸锁死。
+      rec.week = this._weekIdx();
       rec.at = Date.now();
       store[k] = rec;
       const raw = JSON.stringify(store);
@@ -1297,12 +1309,19 @@ const App = {
   // 家长 2026-12-08：Gina / York / Harvey 做到几十题后又被送回第 1/6 题。
   // 根因是名单同步换了 student_id、周一又换了周号，云端旧账本被学生端当成
   // 「不是我的」丢掉，本机按答题记录反推时就退回模块第一屏。
-  // 水位只认手机号 + 第几天，且只增不减：任何设备、任何 id、任何周都拉不回去。
-  _progFloorKey() { return 'amyProgressFloorV1_' + (this.state.phone || ''); },
+  // 水位只认手机号 + 第几天，且同周内只增不减：任何设备、任何 id 都拉不回去。
+  // v267：追加周号 —— 每周题库整套更换，上周水位不能套到本周新题上（否则
+  // 一进来就被顶到末题 / 完成页）。换周是一份全新的水位，从当天真实进度起。
+  _progFloorKey() { return 'amyProgressFloorV1_' + (this.state.phone || '') + '_w' + this._weekIdx(); },
   _progressFloors() {
     try {
-      if (!this._progFloorsCache || this._progFloorsPhone !== this.state.phone) {
+      // v267：周号也进缓存键判断 —— 换周后必须重新读本周水位文件，
+      // 不能拿上周那张缓存继续顶新题。
+      const wk = this._weekIdx();
+      if (!this._progFloorsCache || this._progFloorsPhone !== this.state.phone
+          || this._progFloorsWeek !== wk) {
         this._progFloorsPhone = this.state.phone;
+        this._progFloorsWeek = wk;
         this._progFloorsCache = JSON.parse(localStorage.getItem(this._progFloorKey()) || '{}') || {};
       }
       return this._progFloorsCache;
@@ -1363,7 +1382,13 @@ const App = {
         const cs = Number(r.step_idx);
         // v255：越界值不再整条丢弃 —— 夹到这一屏的最后一题。以前 cs 等于
         // 步骤总数时直接不认，孩子就停在按旧 id 反推出的第 1/6 题。
-        if (!audioBusy && Number.isFinite(cs) && cs > 0) {
+        // v267：服务端这条已按 week 查，是本周账本；但老服务端可能仍回跨周
+        // 坐标，若当天本机/云端都没留下痕迹就别把它顶上去（正是"一进来就
+        // 答完 / 卡在没做过的末题"）。有痕迹时照旧只前进不后退。
+        const hasTrace = this._todayDoneCount(day) > 0
+          || (Array.isArray(r.answers) && r.answers.length > 0)
+          || (Array.isArray(r.reads) && r.reads.length > 0);
+        if (!audioBusy && Number.isFinite(cs) && cs > 0 && hasTrace) {
           const target = Math.min(cs, Math.max(0, steps.length - 1));
           if (target > this.state.stepIdx) {
             this.state.stepIdx = target;
@@ -1372,9 +1397,13 @@ const App = {
         }
       });
 
-      // 服务端按手机号跨周算出的最高水位：本机再怎么反推也不许低于它。
+      // 服务端按手机号 + 本周算出的最高水位：本机再怎么反推也不许低于它。
+      // v267：fetchProgressFloors 已带 week_idx，服务端按周返回；老服务端
+      // 没认 week 时可能仍回上周高水位，用"当天有没有痕迹"兜底，绝不空手
+      // 把孩子顶到最后一题 / 完成页。
       const dayFloor = Number(floors[String(day)] || 0);
-      if (!audioBusy && Number.isFinite(dayFloor) && dayFloor > 0) {
+      if (!audioBusy && Number.isFinite(dayFloor) && dayFloor > 0
+          && this._todayDoneCount(day) > 0) {
         this._progressFloorSave(day, dayFloor);
         const target = Math.min(dayFloor, Math.max(0, steps.length - 1));
         if (target > this.state.stepIdx) {
@@ -1792,6 +1821,10 @@ const App = {
       const rec = store[k];
       if (!rec || typeof rec !== 'object') return;
       if (typeof rec.stepIdx !== 'number' || !isFinite(rec.stepIdx) || rec.stepIdx < 0) return;
+      // v267：跨周遗留的坐标跳过。每周题库整套更换，上周第 29 题的位置
+      // 套到本周新题上就是把孩子顶到最后一题 / 完成页的元凶。本周 rec 带
+      // week 标记且不等于当前周的一律不认；没标记的老数据照旧可信。
+      if (this._posIsStale(rec)) return;
       // v246：完成位记录只在「当天真的打过卡」时才认。v244 曾把做完的位置
       // 写进云端又同步回本机，做完两三题的孩子一刷新就被判全部做完；
       // 这类脏记录一律跳过，让 _resumeStepIdx 从答题记录重新推导。
@@ -1822,11 +1855,14 @@ const App = {
     const rec = (store[k] && typeof store[k] === 'object') ? store[k] : {};
     // 取历史最大值（含旧键形式），禁止回写更小的位置
     const prev = this._getPos(dayIdx);
-    if (prev && typeof prev.stepIdx === 'number') {
+    // v267：跨周的旧坐标不是"历史最大值"，是别的题的位置，绝不能拿来顶
+    // 本周；本周坐标自己单调即可。同周（含名单同步换 id / 换设备）照旧保护。
+    if (prev && typeof prev.stepIdx === 'number' && !this._posIsStale(prev)) {
       rec.stepIdx = Math.max(prev.stepIdx, this.state.stepIdx);
     } else {
       rec.stepIdx = this.state.stepIdx;
     }
+    rec.week = this._weekIdx();
     // v255：位置只要落盘，水位跟着涨；以后任何一次重推都拉不回前面。
     this._progressFloorSave(dayIdx, rec.stepIdx);
     rec.vocab = {
@@ -1886,7 +1922,10 @@ const App = {
     // 水位低（真没做过的脏完成位）则保持原样，交给 v246 自愈按记录拉回。
     if (saved && f > 3) {
       const savedStep = Math.floor(saved.stepIdx);
-      if (isFinite(savedStep) && savedStep > s) {
+      // v267：越界脏坐标（stepIdx=9999）不是"做过几十题"的证据，不能拿它
+      // 把已经夹到完成页的位置又拽回最后一题；只有合法范围内的深位置才兜底。
+      if (isFinite(savedStep) && savedStep >= 0 && savedStep <= steps.length
+          && savedStep > s) {
         s = Math.min(savedStep, Math.max(0, steps.length - 1));
       }
     }
