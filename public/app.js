@@ -898,7 +898,10 @@ const App = {
   //   · 老师判过在**新账本到达时**就地生效：不打断正在录音/朗读，等空闲那一轮
   //     补亮按钮、推进位置；孩子不必重登、不必再点。
   //   · 自愈提示只一句最短的话：'好了，下一题'。
-  _AUTO_HEAL_KINDS: { read_stuck: 1, gate_stuck: 1, mic_failed: 1 },
+  // v270：识别接口超时/无返回（transcribe_failed）也会把孩子死死卡在一题，
+  // 12-24 SEAN、12-25 Matt 都栽在这里。守 v258 红线：单次识别抖动绝不跳题，
+  // 同一题连续两次失败才静默放行（_issue 自带 60 秒节流，天然拉开间隔）。
+  _AUTO_HEAL_KINDS: { read_stuck: 1, gate_stuck: 1, mic_failed: 1, transcribe_failed: 1 },
   _autoHealDone: null,
   _autoHealStuck(type, extra) {
     if (!this._AUTO_HEAL_KINDS[type]) return;
@@ -910,6 +913,15 @@ const App = {
     if (!steps.length) return;
     const mi = extra && extra.moduleIdx, qi = extra && extra.qIdx;
     const key = day + ':' + this.state.stepIdx + ':' + mi + ':' + qi;
+    // v270：设备/网络类失败（识别超时）要连着两次才放行，单次只记账。
+    // 20 秒内的重复上报算同一次抖动，不累计，绝不出现"打着打着就跳"。
+    if (type === 'transcribe_failed') {
+      this._tfFail = this._tfFail || {};
+      const t = Date.now(), last = this._tfFail[key] || { n: 0, at: 0 };
+      this._tfFail[key] = (t - last.at >= 20000) ? { n: last.n + 1, at: t } : last;
+      if (this._tfFail[key].n < 2) return;
+      delete this._tfFail[key];
+    }
     this._autoHealDone = this._autoHealDone || {};
     if (this._autoHealDone[key]) return;       // 同一道题只自愈一次，防连跳
     this._autoHealDone[key] = 1;
@@ -1778,11 +1790,14 @@ const App = {
     if (this.isTeacher()) {
       const list = (this.state.classes || []).filter(Boolean);
       if (!list.length && this.state.className) list.push(this.state.className);
-      for (let i = 0; i < list.length; i++) {
-        const rows = await Api.fetchCheckins({ klass: list[i] });
+      // v268：多班并行拉，不再一个班等完才拉下一个（合并只增不减，顺序无关）。
+      const lists = await Promise.all(list.map(function (klass) {
+        return Api.fetchCheckins({ klass: klass });
+      }));
+      lists.forEach(function (rows) {
         // null = 这次没读到（后台/网络问题），不能当"没打卡"用
-        if (Array.isArray(rows)) { ok = true; n += this._mergeCloudCheckins(rows); }
-      }
+        if (Array.isArray(rows)) { ok = true; n += self._mergeCloudCheckins(rows); }
+      });
     } else {
       // v190：班级名还没同步下来时（孩子刚注册、老师还没分配），klass 是空串。
       // 拿空串去查后台只会拿到 400，一个孩子都不显示 —— 那台手机上看到的就是

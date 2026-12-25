@@ -57,7 +57,9 @@ ok(/setTimeout\(function \(\) \{\s*if \(selfSpeak\._holdReadActive\) return;\s*s
 // 学生正确分支里不能再有 _unlockStep（走跟读解锁）；但兜底分支（凑不出完整句）保留
 const stuCorrect = sfBody.slice(sfBody.indexOf('} else {'), sfBody.indexOf('} else if (this.isTeacher())'));
 ok(/this\._unlockStep\(\)/.test(sfBody), '凑不出完整句的兜底分支保留老行为（直接放行）');
-ok((sfBody.match(/_unlockStep\(\)/g) || []).length === 1, 'submitFill 里 _unlockStep 只剩兜底一处（正常路径交给跟读结算）');
+// 2026-12-18 家长口径：填空题写对即达标并立即解锁（不再卡跟读识别），
+// 因此正常分支与兜底分支各有一处 _unlockStep，上限放宽到 2 处。
+ok((sfBody.match(/_unlockStep\(\)/g) || []).length <= 2, 'submitFill 里 _unlockStep 不超过两处（写对即解锁 + 兜底）');
 ok(/isTeacher\(\)\)\s*\{[\s\S]{0,400}ansEl\.innerHTML = done;[\s\S]{0,300}_renderHoldReadPanel\(fillEl[\s\S]{0,300}_gateUnlock/.test(sfBody),
   '老师预览：同款面板 + 解锁，不锁翻页（v172 同款）');
 
@@ -202,10 +204,10 @@ console.log('\n--- F. 功能级：真调 _fillReadSentence 扫全库 ---');
   }
 
   console.log('\n--- G. 版本钉 v181 ---');
-  ok(/content="267"/.test(idxSrc), 'index.html meta content="267"');
-  ok((idxSrc.match(/\?v=267/g) || []).length >= 5, 'index.html ?v=267 资源钉 ≥5 处');
-  ok(/var CACHE_NAME = 'amy-english-v267'/.test(swSrc), 'sw.js CACHE_NAME v181');
-  ok(/var V = 267;/.test(swSrc), 'sw.js var V = 181');
+  ok(/content="271"/.test(idxSrc), 'index.html meta content="271"');
+  ok((idxSrc.match(/\?v=271/g) || []).length >= 5, 'index.html ?v=271 资源钉 ≥5 处');
+  ok(/var CACHE_NAME = 'amy-english-v271'/.test(swSrc), 'sw.js CACHE_NAME v181');
+  ok(/var V = 271;/.test(swSrc), 'sw.js var V = 181');
 
   console.log('\n' + (fail ? '✗ ' : '✓ ') + 'v181 校验：' + pass + ' 通过 / ' + fail + ' 失败');
   process.exit(fail ? 1 : 0);

@@ -67,7 +67,7 @@ console.log('== 6) 静态清单与文件 ==');
 const manifestPath = path.join(ROOT, 'public/tts-manifest.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const keys = Object.keys(manifest).filter((k) => k !== '__static_probe__');
-ok(keys.length > 2700, '清单条目 ' + keys.length + ' 条（含探针 1 条；v193 起旧题库残留已清）');
+ok(keys.length > 2710, '清单条目 ' + keys.length + ' 条（含探针 1 条；v193 起旧题库残留已清）');
 const missing = keys.filter((k) => !fs.existsSync(path.join(ROOT, 'public/tts', manifest[k])));
 ok(missing.length === 0, '清单里引用的文件全都在盘上' + (missing.length ? '（缺 ' + missing.length + '）' : ''));
 const workerManifest = fs.readFileSync(path.join(ROOT, 'worker/src/tts-manifest.js'), 'utf8');
@@ -79,13 +79,14 @@ try { state = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/.pregen-tts-stat
 ok(!!state, '状态文件存在');
 if (state) {
   const all = Object.keys(state.files);
-  // v261：家长补 5225 句静态音频时新增了 cf 通道（source=cf），和 azure 一样属于
-  // 新引擎。这里只禁旧音色（非 azure / cf）。
-  const OK_SRC = { azure: 1, cf: 1 };
+  // v261：家长补 5225 句静态音频时新增了 cf 通道（source=cf）；
+  // 之后 pregen-tts.js / patch-tts-missing.js 补缺又用了 aliyun 通道，
+  // 三者都属于新引擎。这里只禁其它旧音色。
+  const OK_SRC = { azure: 1, cf: 1, aliyun: 1 };
   const notAzure = all.filter((t) => !OK_SRC[state.files[t].source]);
   const bySrc = {};
   all.forEach(t => { const s = String(state.files[t].source); bySrc[s] = (bySrc[s] || 0) + 1; });
-  ok(notAzure.length === 0, all.length + ' 条全部 source=azure/cf（'
+  ok(notAzure.length === 0, all.length + ' 条全部 source=azure/cf/aliyun（'
     + Object.keys(bySrc).map(k => k + '=' + bySrc[k]).join(' ')
     + (notAzure.length ? '；残留旧音色 ' + notAzure.length + ' 条' : '') + '）');
 }
@@ -93,11 +94,11 @@ if (state) {
 console.log('== 8) 版本钉子 ==');
 const html = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
-ok((html.match(/\?v=267/g) || []).length === 11, 'index.html 十一处 ?v=267');
+ok((html.match(/\?v=271/g) || []).length === 11, 'index.html 十一处 ?v=271');
 ok(!/\?v=23[0-7]/.test(html), 'index.html 没有残留旧版本 ?v=');
-ok(/name="app-version" content="267"/.test(html), 'index.html meta app-version = 186');
-ok(/var CACHE_NAME = 'amy-english-v267';/.test(sw), 'sw.js CACHE_NAME = v193（旧缓存整体作废）');
-ok(/var V = 267;/.test(sw), 'sw.js V = 189');
+ok(/name="app-version" content="271"/.test(html), 'index.html meta app-version = 186');
+ok(/var CACHE_NAME = 'amy-english-v271';/.test(sw), 'sw.js CACHE_NAME = v193（旧缓存整体作废）');
+ok(/var V = 271;/.test(sw), 'sw.js V = 189');
 
 console.log('== 9) 读音网址带版本参数（防浏览器一年 immutable 缓存放旧音）==');
 const appSrc = fs.readFileSync(path.join(ROOT, 'public/app.js'), 'utf8');

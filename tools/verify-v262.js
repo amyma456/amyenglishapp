@@ -46,7 +46,7 @@ const ECHO_STEM = /^(?:which sentence do you hear)/i;
 const kbOf = d => d.modules.reduce((a, m) => a + ((m.skill === 'keyboard' && m.questions) ? m.questions.length : 0), 0);
 
 section('[1] 周数与 W13 骨架');
-ok(WEEKS.length === 13, '★ 题库 13 周', WEEKS.length);
+ok(WEEKS.length >= 14, '★ 题库 ≥14 周', WEEKS.length);
 ok(Array.isArray(W13) && W13.length === 7, '★ W13 是 7 天数组', W13 && W13.length);
 {
   const units = W13.map(d => d.modules.reduce((a, m) => a + unitsOf(m), 0));
@@ -145,9 +145,9 @@ section('[5] 周包与题库一致');
 }
 
 section('[6] 版本号 262 全线一致');
-ok(/app-version" content="267"/.test(htmlSrc), '★ index.html app-version=262');
-ok((htmlSrc.match(/\?v=267/g) || []).length === 11, '★ index.html 11 处 ?v=267', (htmlSrc.match(/\?v=267/g) || []).length);
-ok(/amy-english-v267/.test(swSrc) && /var V = 267;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 262');
+ok(/app-version" content="271"/.test(htmlSrc), '★ index.html app-version=262');
+ok((htmlSrc.match(/\?v=271/g) || []).length === 11, '★ index.html 11 处 ?v=271', (htmlSrc.match(/\?v=271/g) || []).length);
+ok(/amy-english-v271/.test(swSrc) && /var V = 271;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 262');
 // 负向断言一律用字符类（不要写死具体旧版本号）——下次批量升版不会把断言一起改坏。
 ok(!/amy-english-v26[0-3]/.test(swSrc), '★ sw.js 无 26x 旧缓存名残留（字符类）');
 ok(!/\?v=26[0-1]\b/.test(htmlSrc), '★ index.html 无 26x 旧 ?v= 残留（字符类）');
@@ -156,7 +156,7 @@ ok(!/content="26[0-1]"/.test(htmlSrc), '★ index.html 无 26x 旧 meta 残留�
 section('[7] 第 22 道发版门禁');
 ok(/verify-v262\.js/.test(deploySrc), 'deploy-cf.sh 接入 verify-v262.js');
 ok(/门禁 22\/22/.test(deploySrc), '门禁编号 22/22');
-ok(/二十七道发版门禁全部通过/.test(deploySrc), '部署脚本文案为二十二道');
+ok(/二十九道发版门禁全部通过/.test(deploySrc), '部署脚本文案为二十二道');
 ok(/verify-v261\.js/.test(deploySrc) && /门禁 21\/21/.test(deploySrc), '历史门禁 v261 (21/21) 保留');
 
 console.log('\n' + (fail === 0

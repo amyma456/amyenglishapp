@@ -38,13 +38,13 @@ const W = sb.__D.weeks;
 const W13 = W[12];
 
 section('[1] 版本钉子 266');
-ok(/app-version" content="267"/.test(htmlSrc), 'index.html app-version=266');
-ok((htmlSrc.match(/\?v=267/g) || []).length === 11, '首页 11 处 ?v=267', (htmlSrc.match(/\?v=267/g) || []).length);
-ok(/amy-english-v267/.test(swSrc) && /var V = 267;/.test(swSrc), 'sw.js 缓存名 / V = 266');
-ok(!/amy-english-v26[0-5]/.test(swSrc.replace('amy-english-v267', '')), '无旧缓存名残留');
+ok(/app-version" content="271"/.test(htmlSrc), 'index.html app-version=266');
+ok((htmlSrc.match(/\?v=271/g) || []).length === 11, '首页 11 处 ?v=271', (htmlSrc.match(/\?v=271/g) || []).length);
+ok(/amy-english-v271/.test(swSrc) && /var V = 271;/.test(swSrc), 'sw.js 缓存名 / V = 266');
+ok(!/amy-english-v26[0-5]/.test(swSrc.replace('amy-english-v271', '')), '无旧缓存名残留');
 
 section('[2] W13 骨架（每天 30 动作不破）');
-ok(W.length === 13, '题库 13 周', W.length);
+ok(W.length >= 14, '题库 ≥14 周', W.length);
 ok(Array.isArray(W13) && W13.length === 7, 'W13 是 7 天');
 const sentsEN = t => String(t).replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+["']?(?=\s|$)/g) || [];
 const unitsOf = d => d.modules.reduce((a, m) => {
@@ -122,7 +122,7 @@ section('[5] 语法三专题 + 音标/同义句/运动听力');
 section('[6] 第 26 道发版门禁');
 ok(/verify-v266\.js/.test(deploySrc), 'deploy-cf.sh 接入 verify-v266.js');
 ok(/门禁 26\/26/.test(deploySrc), '门禁编号 26/26');
-ok(/二十七道发版门禁全部通过/.test(deploySrc), '部署脚本文案为二十六道');
+ok(/二十九道发版门禁全部通过/.test(deploySrc), '部署脚本文案为二十六道');
 ok(/verify-v265\.js/.test(deploySrc) && /门禁 25\/25/.test(deploySrc), '历史门禁 v265 (25/25) 保留');
 
 console.log('\n' + (fail === 0

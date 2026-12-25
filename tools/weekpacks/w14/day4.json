@@ -1,0 +1,259 @@
+{
+  "day_cn": "周五",
+  "day_en": "Friday",
+  "theme_cn": "校园科技节发明邀请信 · 连词与祈使句 + 听力 + KET + 写作 + 键盘拼写",
+  "grammar_name": "语法 · because / so / but / and 与祈使句",
+  "listening_name": "听力 · 校园科技节",
+  "writing_name": "背诵作文 · 写给 Lucy 的科技节邀请信",
+  "spell_name": "作文里的重点词，敲一遍",
+  "grammar": [
+    {
+      "question": "I stayed at home ___ it rained all morning.",
+      "type": "choice",
+      "options": [
+        "because",
+        "so",
+        "but",
+        "and"
+      ],
+      "answer": 0,
+      "explanation_cn": "「待在家」的原因是「下了一上午雨」，用 because 引导原因，选 A。",
+      "qtype_cn": "because 表原因"
+    },
+    {
+      "question": "The rain stopped, ___ we went out to play.",
+      "type": "choice",
+      "options": [
+        "because",
+        "but",
+        "so",
+        "or"
+      ],
+      "answer": 2,
+      "explanation_cn": "「雨停了」是原因，「出去玩」是结果，用 so 表示所以，选 C。",
+      "qtype_cn": "so 表结果"
+    },
+    {
+      "question": "My robot is small ___ it can carry a heavy book.",
+      "type": "choice",
+      "options": [
+        "so",
+        "but",
+        "because",
+        "and"
+      ],
+      "answer": 1,
+      "explanation_cn": "「小」和「能搬重书」意思转折，用 but，选 B。",
+      "qtype_cn": "but 表转折"
+    },
+    {
+      "question": "___ your name on the card before you hand it in.",
+      "type": "choice",
+      "options": [
+        "Writing",
+        "Write",
+        "To write",
+        "Writes"
+      ],
+      "answer": 1,
+      "explanation_cn": "祈使句用动词原形开头，选 B。",
+      "qtype_cn": "祈使句动词原形"
+    },
+    {
+      "question": "___ touch the machine while it is working!",
+      "type": "choice",
+      "options": [
+        "Don’t",
+        "Not",
+        "No",
+        "Doesn’t"
+      ],
+      "answer": 0,
+      "explanation_cn": "否定祈使句用 Don’t + 动词原形，选 A。",
+      "qtype_cn": "否定祈使句"
+    },
+    {
+      "question": "We worked together ___ finished the model before lunch.",
+      "type": "choice",
+      "options": [
+        "but",
+        "so",
+        "and",
+        "because"
+      ],
+      "answer": 2,
+      "explanation_cn": "「一起合作」和「午饭前完成」是顺承动作，用 and，选 C。",
+      "qtype_cn": "and 表并列"
+    },
+    {
+      "question": "___ careful with the scissors, please.",
+      "type": "choice",
+      "options": [
+        "Be",
+        "Being",
+        "To be",
+        "Is"
+      ],
+      "answer": 0,
+      "explanation_cn": "be careful 是固定搭配，祈使句用 Be 原形开头，选 A。",
+      "qtype_cn": "祈使句 be + 形容词"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. What invention will the boy show at the science fair?",
+      "audio_text": "Girl: What are you bringing to our school science fair? Boy: A small cleaning robot. It can sweep under the desks. Girl: Cool! I will bring my solar lamp.",
+      "options": [
+        "A cleaning robot",
+        "A solar lamp",
+        "A paper plane",
+        "A toy car"
+      ],
+      "answer": 0,
+      "explanation_cn": "男孩说 A small cleaning robot，要展示清洁机器人，选 A；solar lamp 是女孩带的。"
+    },
+    {
+      "question": "Listen to the dialogue. When does the science fair start?",
+      "audio_text": "Boy: Is the science fair on Friday morning? Girl: No, it starts on Saturday at nine o’clock. Boy: Great, I will be there early.",
+      "options": [
+        "Friday morning",
+        "Saturday at nine",
+        "Sunday afternoon",
+        "Monday at eight"
+      ],
+      "answer": 1,
+      "explanation_cn": "女孩说 it starts on Saturday at nine o’clock，周六九点开始，选 B。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "The students are showing their small robot to the visitors.",
+      "options": [
+        "🤖",
+        "🔭",
+        "🎨",
+        "🎸"
+      ],
+      "picture_options": true,
+      "answer": 0,
+      "explanation_cn": "句子说学生向来宾展示小机器人，选机器人 🤖。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: My robot can sweep under the ___.",
+      "audio_text": "My robot can sweep under the desks.",
+      "answer": "desks",
+      "explanation_cn": "听到 My robot can sweep under the desks，空里填 desks。"
+    }
+  ],
+  "ket_pet": [
+    {
+      "question": "KET: A place where students show their work and new ideas. → ___",
+      "type": "choice",
+      "options": [
+        "library",
+        "canteen",
+        "science fair",
+        "playground"
+      ],
+      "answer": 2,
+      "explanation_cn": "展示作品和新点子的活动是 science fair（科技节），选 C。",
+      "qtype_cn": "KET 词义"
+    },
+    {
+      "question": "KET: You use this to see things far away in the sky. → ___",
+      "type": "choice",
+      "options": [
+        "umbrella",
+        "telescope",
+        "notebook",
+        "ruler"
+      ],
+      "answer": 1,
+      "explanation_cn": "看天空远处用的是 telescope（望远镜），选 B。",
+      "qtype_cn": "KET 词义"
+    },
+    {
+      "question": "KET: It is made to do work for people, often by itself. → ___",
+      "type": "choice",
+      "options": [
+        "window",
+        "pencil",
+        "shoe",
+        "robot"
+      ],
+      "answer": 3,
+      "explanation_cn": "替人干活、常自动工作的是 robot（机器人），选 D。",
+      "qtype_cn": "KET 词义"
+    },
+    {
+      "question": "KET: Please ___ the buttons before you turn on the machine.",
+      "type": "choice",
+      "options": [
+        "check",
+        "checking",
+        "checks",
+        "checked"
+      ],
+      "answer": 0,
+      "explanation_cn": "Please 后接动词原形，祈使句用 check，选 A。",
+      "qtype_cn": "KET 祈使句"
+    },
+    {
+      "question": "KET: The small lamp gets energy ___ the sun.",
+      "type": "choice",
+      "options": [
+        "at",
+        "from",
+        "on",
+        "in"
+      ],
+      "answer": 1,
+      "explanation_cn": "get energy from… 表示「从……获得能量」，用 from，选 B。",
+      "qtype_cn": "KET 介词"
+    }
+  ],
+  "writing": {
+    "title": "Dear Lucy（校园科技节发明邀请信 · 全文背默）",
+    "requirement_cn": "先把整封邀请信读三遍，再把 5 个词填回去，最后背诵全文。注意 because 引出原因、Please come 热情邀请。",
+    "keywords": [
+      "Saturday",
+      "robot",
+      "because",
+      "bright",
+      "together"
+    ],
+    "keywords_cn": [
+      "星期六",
+      "机器人",
+      "因为",
+      "明亮的",
+      "一起"
+    ],
+    "template": "Dear Lucy, our school science fair is on {{1}}. I will show a small {{2}}. It can clean our classroom {{3}} it has smart eyes. We will also make {{4}} solar lamps for the garden. Please come and work {{5}} with us! Yours, Amy",
+    "full_text_cn": "亲爱的Lucy，我们学校的科技节在星期六。我将展示一个小小的机器人。它能打扫教室，因为它有聪明的眼睛。我们还会为花园做明亮的太阳能灯。请来和我们一起动手吧！你的，Amy",
+    "explanation_cn": "邀请信三件事：说清时间（on Saturday，具体某天用 on）、介绍发明并用 because 说原因（It can clean… because…）、最后热情邀请（Please come and work together with us）。五个空分别填时间、发明、连词、形容词和副词，全篇 5 句刚好 10 个动作。",
+    "explanation_en": "An invitation letter tells when (on Saturday), describes the invention with a because-clause, and ends with a warm invitation (Please come and work together with us)."
+  },
+  "spell": [
+    {
+      "question": "机器人：[填完整单词]",
+      "answer": "robot",
+      "explanation_cn": "robot 机器人；第一个 o 读 /əʊ/。"
+    },
+    {
+      "question": "明亮的：[填完整单词]",
+      "answer": "bright",
+      "explanation_cn": "bright 明亮的；br 连读，igh 读 /aɪ/。"
+    },
+    {
+      "question": "一起：[填完整单词]",
+      "answer": "together",
+      "explanation_cn": "to + gether → together；重音在 gether。"
+    },
+    {
+      "question": "教室：[填完整单词]",
+      "answer": "classroom",
+      "explanation_cn": "class + room → classroom；合成词。"
+    }
+  ]
+}

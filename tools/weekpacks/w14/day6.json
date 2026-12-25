@@ -1,0 +1,191 @@
+{
+  "day_cn": "周日",
+  "day_en": "Sunday",
+  "theme_cn": "社区老年食堂志愿者 · 高频词汇 + 完形填空 + 键盘拼写",
+  "cloze_name": "完形填空 · 社区食堂的周六",
+  "spell_name": "今天学的词，敲一遍（看音标写单词）",
+  "vocab": [
+    {
+      "word": "canteen",
+      "phonetic": "/kænˈtiːn/",
+      "meaning": "食堂",
+      "emoji": "🍚",
+      "example_en": "Our community canteen is clean and warm.",
+      "example_cn": "社区食堂做的饭菜又热又便宜。",
+      "hint_cn": "很多人一起吃午饭的公共饭厅",
+      "syllables": [
+        "can",
+        "teen"
+      ]
+    },
+    {
+      "word": "meal",
+      "phonetic": "/miːl/",
+      "meaning": "饭菜",
+      "emoji": "🍲",
+      "example_en": "Grandma has a hot meal every day.",
+      "example_cn": "志愿者为老人端上一顿热饭菜。",
+      "hint_cn": "一顿饭里准备的菜和主食",
+      "syllables": [
+        "meal"
+      ]
+    },
+    {
+      "word": "elder",
+      "phonetic": "/ˈeldə/",
+      "meaning": "长辈",
+      "emoji": "👵",
+      "example_en": "We help elders carry their bags.",
+      "example_cn": "我们陪长辈聊天，帮他们打饭。",
+      "hint_cn": "年纪比父母还大的家里人",
+      "syllables": [
+        "el",
+        "der"
+      ]
+    },
+    {
+      "word": "serve",
+      "phonetic": "/sɜːv/",
+      "meaning": "端上",
+      "emoji": "🍽️",
+      "example_en": "Volunteers serve rice and soup.",
+      "example_cn": "志愿者把汤一碗碗端上桌。",
+      "hint_cn": "把做好的食物摆到别人面前",
+      "syllables": [
+        "serve"
+      ]
+    },
+    {
+      "word": "kind",
+      "phonetic": "/kaɪnd/",
+      "meaning": "亲切的",
+      "emoji": "💛",
+      "example_en": "The cooks are kind to everyone.",
+      "example_cn": "食堂的阿姨是亲切的，总是笑着打招呼。",
+      "hint_cn": "待人温和、让人觉得暖暖的",
+      "syllables": [
+        "kind"
+      ]
+    }
+  ],
+  "cloze": {
+    "passage": "Every Saturday, our class visits the community 1___ near the park. Many 2___ live alone, so this warm place is very important to them. Before lunch, we wash the vegetables and clean the tables 3___. Then we 4___ rice, soup and fish to each grandma and grandpa. My friend Lily sits beside an old lady and listens to her 5___ stories. After the 6___, some elders teach us to make dumplings. We go home tired but happy, because a small act of kindness makes the whole street warmer.",
+    "passage_cn": "每周六，我们班都会去公园旁的社区食堂。许多长辈独自生活，所以这个温暖的地方对他们很重要。午饭前，我们一起洗菜、擦桌子。然后我们把米饭、汤和鱼端给每位爷爷奶奶。我的朋友莉莉坐在一位老奶奶身边，听她讲亲切的故事。饭后，一些长辈教我们包饺子。我们回家时又累又开心，因为一个小小的善举让整条街都更暖了。",
+    "sentences_cn": [
+      "每周六，我们班都会去公园旁的社区食堂。",
+      "许多长辈独自生活，所以这个温暖的地方对他们很重要。",
+      "午饭前，我们一起洗菜、擦桌子。",
+      "然后我们把米饭、汤和鱼端给每位爷爷奶奶。",
+      "我的朋友莉莉坐在一位老奶奶身边，听她讲亲切的故事。",
+      "饭后，一些长辈教我们包饺子。",
+      "我们回家时又累又开心，因为一个小小的善举让整条街都更暖了。"
+    ],
+    "questions": [
+      {
+        "question": "1___",
+        "qtype_cn": "上下文线索",
+        "options": [
+          "canteen",
+          "cinema",
+          "bookshop",
+          "station"
+        ],
+        "answer": 0,
+        "explanation_cn": "后文说 wash the vegetables、rice soup and fish，是社区食堂，选 canteen。",
+        "explanation_en": "Our class visits the community canteen."
+      },
+      {
+        "question": "2___",
+        "qtype_cn": "上下文线索",
+        "options": [
+          "children",
+          "elders",
+          "drivers",
+          "teachers"
+        ],
+        "answer": 1,
+        "explanation_cn": "后文 each grandma and grandpa 说明是长辈 elders，选 B。",
+        "explanation_en": "Many elders live alone."
+      },
+      {
+        "question": "3___",
+        "qtype_cn": "语义搭配",
+        "options": [
+          "slowly",
+          "again",
+          "together",
+          "early"
+        ],
+        "answer": 2,
+        "explanation_cn": "「我们」一起洗菜擦桌子，用 together 最合，选 C。",
+        "explanation_en": "We wash the vegetables and clean the tables together."
+      },
+      {
+        "question": "4___",
+        "qtype_cn": "固定搭配",
+        "options": [
+          "serve",
+          "carry",
+          "buy",
+          "wash"
+        ],
+        "answer": 0,
+        "explanation_cn": "把米饭、汤和鱼端给老人，serve sth to sb 是固定搭配，选 A。",
+        "explanation_en": "We serve rice, soup and fish to them."
+      },
+      {
+        "question": "5___",
+        "qtype_cn": "词义理解",
+        "options": [
+          "busy",
+          "cold",
+          "new",
+          "kind"
+        ],
+        "answer": 3,
+        "explanation_cn": "老奶奶讲的故事温暖又和善，用 kind stories，选 D；与结尾 kindness 呼应。",
+        "explanation_en": "She tells kind stories."
+      },
+      {
+        "question": "6___",
+        "qtype_cn": "上下文线索",
+        "options": [
+          "game",
+          "meal",
+          "film",
+          "lesson"
+        ],
+        "answer": 1,
+        "explanation_cn": "前面端饭、后面教包饺子，是「饭后」after the meal，选 B。",
+        "explanation_en": "After the meal, some elders teach us to make dumplings."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "/kænˈtiːn/ 食堂 [填完整单词]",
+      "answer": "canteen",
+      "explanation_cn": "音标 /kænˈtiːn/ → canteen；can + teen。"
+    },
+    {
+      "question": "/miːl/ 饭菜 [填完整单词]",
+      "answer": "meal",
+      "explanation_cn": "音标 /miːl/ → meal；ea 读长音 /iː/。"
+    },
+    {
+      "question": "/ˈeldə/ 长辈 [填完整单词]",
+      "answer": "elder",
+      "explanation_cn": "音标 /ˈeldə/ → elder；el + der。"
+    },
+    {
+      "question": "/sɜːv/ 端上 [填完整单词]",
+      "answer": "serve",
+      "explanation_cn": "音标 /sɜːv/ → serve；er 读 /ɜː/。"
+    },
+    {
+      "question": "/kaɪnd/ 亲切的 [填完整单词]",
+      "answer": "kind",
+      "explanation_cn": "音标 /kaɪnd/ → kind；i 读 /aɪ/。"
+    }
+  ]
+}

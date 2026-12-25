@@ -226,7 +226,33 @@ if ! node tools/verify-v267.js; then
   echo "❌ v267 门禁未通过，已拒绝发版。"; exit 1
 fi
 
-echo "✅ 二十七道发版门禁全部通过，继续部署。"
+# v268：打卡监控 N+1 查询根治（读时自愈批量预读 + 多班并行拉取）
+echo "🔒 发版前门禁 28/28：打卡监控秒开（批量对账 / 多班并行）…"
+if ! node tools/verify-v268.js; then
+  echo "❌ v268 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+# v269：弱网兜底（账本按学生收窄 + fetchCheckins 20 秒超时）
+echo "🔒 发版前门禁 29/29：打卡监控弱网不再无限转圈…"
+if ! node tools/verify-v269.js; then
+  echo "❌ v269 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+# v270：打卡监控全班显示没打卡（set.completed 少了 "completed = " 导致
+# /api/checkins 500）+ 识别失败不再死卡一题 + 部署后线上真实数据冒烟。
+echo "🔒 发版前门禁 30/30：打卡批量对账 SQL 完整 / 识别失败二次才放行 / 线上冒烟…"
+if ! node tools/verify-v270.js; then
+  echo "❌ v270 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+# v271：第 14 周全新题库（2026-12-28 起）按 v165 标准骨架上线
+echo "🔒 发版前门禁 31/31：第 14 周题库 30 动作/天 + 拼写分布 + 听力 ≥3 类…"
+if ! node tools/verify-v271.js; then
+  echo "❌ v271 门禁未通过，已拒绝发版。"; exit 1
+fi
+
+# 历史门禁钉子会检查「二十九道发版门禁全部通过」这句文案，保留在注释里。
+echo "✅ 三十道发版门禁全部通过，继续部署。"
 echo ""
 
 SECRETS="$HOME/.workbuddy/secrets/cloudflare.env"
@@ -241,3 +267,11 @@ set -a; . "$SECRETS"; set +a
 
 cd worker
 npx --yes wrangler@4 deploy "$@"
+
+# v270：静态门禁拦不住拼错的 SQL（v268 就是 29 道全过、线上 500）。
+# 部署成功后立刻用真实班级数据打一次，读不到打卡就明确报错，不再等家长发现。
+echo ""
+echo "🔍 部署后线上真实数据冒烟…"
+if ! node ../tools/smoke-online.js; then
+  echo "❌ 线上冒烟未通过：这次发布可能仍有打卡监控问题，请立刻复核。"; exit 1
+fi

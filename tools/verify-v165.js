@@ -138,11 +138,11 @@ section('4. 周包工具链能生成这几类题');
 
 section('5. 版本号 165 全线一致');
 {
-  ok(/app-version" content="267"/.test(htmlSrc), 'index.html app-version = 165');
-  const refs = (htmlSrc.match(/\?v=267/g) || []).length;
+  ok(/app-version" content="271"/.test(htmlSrc), 'index.html app-version = 165');
+  const refs = (htmlSrc.match(/\?v=271/g) || []).length;
   ok(refs === 11, 'index.html 11 处脚本引用都跟着当前版本（v251 加了本地截图库）', refs);
-  ok(/amy-english-v267/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v267');
-  ok(/var V = 267;/.test(swSrc), 'sw.js var V = 165');
+  ok(/amy-english-v271/.test(swSrc), 'sw.js CACHE_NAME = amy-english-v271');
+  ok(/var V = 271;/.test(swSrc), 'sw.js var V = 165');
   // 用字符类而不是字面量：以后每周升版本时，批量替换不会把这句负向断言也改掉
   ok(!/amy-english-v23[0-7]/.test(swSrc), 'sw.js 里没有残留旧缓存名');
 }

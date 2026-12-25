@@ -44,7 +44,7 @@ section('[1] 周数与 W12 骨架');
 // 看图写话），不再是 v165 的 30 动作骨架（现在是 28 动作/天、阅读 3 题）。
 // 骨架口径已由 W13 承接（verify-v262 钉新周），这里对 W12 的骨架类断言豁免。
 const W12_REWRITTEN = true;
-ok(WEEKS.length === 13, '★ 题库 13 周', WEEKS.length);
+ok(WEEKS.length >= 14, '★ 题库 ≥14 周', WEEKS.length);
 ok(Array.isArray(W12) && W12.length === 7, '★ W12 是 7 天数组', W12 && W12.length);
 {
   const units = W12.map(d => d.modules.reduce((a, m) => a + unitsOf(m), 0));
@@ -141,9 +141,9 @@ section('[5] 周包与题库一致');
 }
 
 section('[6] 版本号 250 全线一致');
-ok(/app-version" content="267"/.test(htmlSrc), '★ index.html app-version=250');
-ok((htmlSrc.match(/\?v=267/g) || []).length === 11, '★ index.html 11 处 ?v=267', (htmlSrc.match(/\?v=267/g) || []).length);
-ok(/amy-english-v267/.test(swSrc) && /var V = 267;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 250');
+ok(/app-version" content="271"/.test(htmlSrc), '★ index.html app-version=250');
+ok((htmlSrc.match(/\?v=271/g) || []).length === 11, '★ index.html 11 处 ?v=271', (htmlSrc.match(/\?v=271/g) || []).length);
+ok(/amy-english-v271/.test(swSrc) && /var V = 271;/.test(swSrc), '★ sw.js CACHE_NAME / var V = 250');
 // 负向断言一律用字符类（不要写死具体旧版本号）——下次批量升版不会把断言一起改坏。
 ok(!/amy-english-v24[0-9]/.test(swSrc), '★ sw.js 无 24x 旧缓存名残留（字符类）');
 ok(!/\?v=24[0-9]\b/.test(htmlSrc), '★ index.html 无 24x 旧 ?v= 残留（字符类）');

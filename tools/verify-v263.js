@@ -34,13 +34,13 @@ function section(s) { console.log('\n' + s); }
 
 // ── 把 Worker 里的自愈函数单独拎出来真跑一遍（不 stub 掉被测代码）─────────
 function loadReconciler() {
-  const start = workerSrc.indexOf('async function reconcileCheckinFromProgress(db, row) {');
+  const start = workerSrc.indexOf('async function reconcileCheckinFromProgress(db, row, ledger) {');
   const end = workerSrc.indexOf('\nfunction intOr(', start);
   const m = start >= 0 && end > start ? [workerSrc.slice(start, end)] : null;
   if (!m) return null;
   const answers = [[1,0,1],[1,1,1],[1,2,1],[1,3,1],[1,4,1],[3,0,1],[3,1,1],[3,2,1],[4,0,1],[4,1,1],[4,2,1]];
   const ctx = {
-    JSON, Math, String, Object, Array,
+    JSON, Math, String, Object, Array, Map,
     ensureSupportTables: async () => {},
     intOr: (v, d) => { const n = parseInt(v, 10); return Number.isFinite(n) && n >= 0 ? n : d; },
     __answers: answers,
@@ -101,7 +101,23 @@ section('[1] 后台自愈：进度账本 → 打卡（真跑函数）');
         c3.__fn(c3.__db, none).then(out3 => {
           ok(out3.done === false && out3.answered === 0 && c3.__updates.length === 0,
             '没有真实答案绝不造打卡');
-          finish();
+
+          // v268：传批量账本时零 SELECT，UPDATE 攒进 pending 由调用方并发写回
+          const c4 = loadReconciler();
+          const batchAnswers = [[1,0,1],[1,1,1],[1,2,1],[1,3,1],[1,4,1],[3,0,1],[3,1,1],[3,2,1],[4,0,1],[4,1,1],[4,2,1]];
+          const ledger = {
+            byId: new Map([['s4:0', { answers_json: JSON.stringify(batchAnswers) }]]),
+            byName: new Map(), pending: [],
+          };
+          const row4 = { student_id: 's4', student_name: 'z', week_idx: 11, day_idx: 0,
+                         done: false, completed: 'partial', answered: 9, total: 11,
+                         correct_rate: 100, wrong_count: 0 };
+          c4.__fn(c4.__db, row4, ledger).then(out4 => {
+            ok(out4.answered === 11 && out4.done === true, '批量账本路径同样把 9/11 升到 11/11');
+            ok(c4.__updates.length === 0 && ledger.pending.length === 1,
+              '批量账本路径零 SELECT，UPDATE 攒进 pending 并发写回');
+            finish();
+          });
         });
       });
     });
@@ -109,10 +125,14 @@ section('[1] 后台自愈：进度账本 → 打卡（真跑函数）');
 }
 
 function finish() {
-  section('[2] GET /api/checkins 必须读时自愈');
-  ok(/fresh\.push\(await reconcileCheckinFromProgress\(db, row\)\)/.test(workerSrc),
-    '读取每一行都先对账（历史周五/昨天自动修好）');
+  section('[2] GET /api/checkins 必须读时自愈（v268 批量预读，不再逐行串行查库）');
+  ok(/const ledger = await loadProgressLedgerMap\(db, week, \(r && r\.results\) \|\| \[\], cls\)/.test(workerSrc)
+    && /reconcileCheckinFromProgress\(db, row, ledger\)/.test(workerSrc)
+    && /Promise\.all\(ledger\.pending\.map/.test(workerSrc),
+    '一次预读本周账本 + 并发写回，读取每一行照样对账（历史周五/昨天自动修好）');
   ok(/const rows = fresh\.map/.test(workerSrc), '对账后再映射成 API 返回体');
+  ok(/SELECT student_id, student_name, day_idx, answers_json, updated_at[\s\S]{0,120}FROM student_progress WHERE week_idx = \?1/.test(workerSrc),
+    '批量账本按周一次查出');
   ok(/student_name = \?1 AND week_idx = \?2 AND day_idx = \?3/.test(workerSrc),
     '编号换了也能按姓名找到进度账本');
 
@@ -141,9 +161,9 @@ function finish() {
   ok(/if \(reallyPlaying\)[\s\S]{0,200}finishTTS\(\)/.test(appSrc), '误报分支提前收工');
 
   section('[6] 版本与门禁');
-  ok(/app-version" content="267"/.test(htmlSrc), 'index.html app-version=263');
-  ok((htmlSrc.match(/\?v=267/g) || []).length === 11, '首页 11 处 ?v=267');
-  ok(/amy-english-v267/.test(swSrc) && /var V = 267;/.test(swSrc), 'sw.js 缓存名 / V = 263');
+  ok(/app-version" content="271"/.test(htmlSrc), 'index.html app-version=263');
+  ok((htmlSrc.match(/\?v=271/g) || []).length === 11, '首页 11 处 ?v=271');
+  ok(/amy-english-v271/.test(swSrc) && /var V = 271;/.test(swSrc), 'sw.js 缓存名 / V = 263');
   ok(!/amy-english-v26[0-3]/.test(swSrc), '无 26x 旧缓存名残留');
   ok(/verify-v263\.js/.test(deploySrc) && /门禁 23\/23/.test(deploySrc), 'deploy-cf.sh 接入第 23 道门禁');
   ok(/verify-v262\.js/.test(deploySrc), 'v262 门禁保留');

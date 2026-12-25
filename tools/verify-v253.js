@@ -37,16 +37,16 @@ function section(s) { console.log('\n' + s); }
 section('[1] 版本钉子 261');
 const meta = (html.match(/name="app-version" content="(\d+)"/) || [])[1];
 const swV = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '267' && swV === '267', 'index.html / sw.js 都是 v261', meta + '/' + swV);
-ok(/CACHE_NAME = 'amy-english-v267'/.test(sw), 'SW 缓存名 v261');
+ok(meta === '271' && swV === '271', 'index.html / sw.js 都是 v261', meta + '/' + swV);
+ok(/CACHE_NAME = 'amy-english-v271'/.test(sw), 'SW 缓存名 v261');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '267'),
-  '首页 11 处脚本/预加载 ?v=267', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '271'),
+  '首页 11 处脚本/预加载 ?v=271', refs.length + ' 处');
 ok(!/\?v=252\b/.test(html) && !/\?v=25[0-1]\b/.test(html), '没有旧版本脚本引用');
 ok(/门禁 13\/17/.test(deploy) && /node tools\/verify-v255\.js/.test(deploy),
   'v255 已接入发版门禁 13/17');
-ok(/二十七道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
+ok(/二十九道发版门禁全部通过/.test(deploy), '部署脚本文案为十八道');
 
 section('[2] 服务端：prefer=cf 命中静态表');
 ok(/import TTS_STATIC_CF from '\.\/tts-manifest-cf\.js'/.test(worker),

@@ -38,10 +38,10 @@ function method(src, sig) {
 }
 
 section('[1] 版本钉子 265');
-ok(/app-version" content="267"/.test(htmlSrc), 'index.html app-version=266');
-ok((htmlSrc.match(/\?v=267/g) || []).length === 11, '首页 11 处 ?v=267');
-ok(/amy-english-v267/.test(swSrc) && /var V = 267;/.test(swSrc), 'sw.js 缓存名 / V = 266');
-ok(!/amy-english-v26[0-3]/.test(swSrc.replace('amy-english-v267', '')), '无旧缓存名残留');
+ok(/app-version" content="271"/.test(htmlSrc), 'index.html app-version=266');
+ok((htmlSrc.match(/\?v=271/g) || []).length === 11, '首页 11 处 ?v=271');
+ok(/amy-english-v271/.test(swSrc) && /var V = 271;/.test(swSrc), 'sw.js 缓存名 / V = 266');
+ok(!/amy-english-v26[0-3]/.test(swSrc.replace('amy-english-v271', '')), '无旧缓存名残留');
 
 section('[2] 老师判过即时生效（不再只在登录读一次）');
 const sync = method(appSrc, '  startAutoSync() {');
@@ -62,11 +62,15 @@ ok(/this\._savePos\(day\)/.test(apply) && /this\.renderContent\(\)/.test(apply),
 ok(/target > this\.state\.stepIdx && target <= steps\.length/.test(apply), '只前进不后退');
 
 section('[3] 真卡住自愈：只放行真过不去的题，设备/网络不误跳');
-ok(/_AUTO_HEAL_KINDS: \{ read_stuck: 1, gate_stuck: 1, mic_failed: 1 \}/.test(appSrc),
-  '★ 只有 read_stuck/gate_stuck/mic_failed 自动自愈');
-ok(!/tts_no_sound: 1|transcribe_failed: 1|sync_failed: 1/.test(
+// v271：识别接口超时会把孩子死卡在一题（12-24 SEAN、12-25 Matt）。
+// 名单里加 transcribe_failed，但必须连续两次才放行；没声音/同步失败仍绝不跳题。
+ok(/_AUTO_HEAL_KINDS: \{ read_stuck: 1, gate_stuck: 1, mic_failed: 1, transcribe_failed: 1 \}/.test(appSrc),
+  '★ 自愈名单：读不过/过不去/麦克风 + 识别失败（v271 二次节流）');
+ok(!/tts_no_sound: 1|sync_failed: 1/.test(
   (appSrc.match(/_AUTO_HEAL_KINDS: \{[^}]*\}/) || [''])[0]),
-  '★ 没声音/识别失败/同步失败不在自愈名单（守 v258）');
+  '★ 没声音/同步失败仍不在自愈名单（守 v258）');
+ok(/if \(type === 'transcribe_failed'\) \{[\s\S]{0,400}this\._tfFail\[key\]\.n < 2\) return;/.test(appSrc),
+  '★ 识别失败连续两次才放行，单次绝不跳题（守 v258）');
 const issue = method(appSrc, '  _issue(type, detail, extra) {');
 ok(/_autoHealStuck\(type, \{ moduleIdx: mi, qIdx: qi/.test(issue), '★ 上报异常时触发自愈');
 const heal = method(appSrc, '  _autoHealStuck(type, extra) {');
@@ -96,7 +100,7 @@ ok((appSrc.match(/self_skip:/g) || []).length >= 3, 'self_skip 标签仍齐全')
 section('[6] 发版门禁接入');
 ok(/verify-v264\.js/.test(deploySrc) && /门禁 24\/24/.test(deploySrc), '★ deploy-cf.sh 接入第 24 道门禁');
 ok(/verify-v263\.js/.test(deploySrc), 'v263 门禁保留');
-ok(/二十七道发版门禁全部通过/.test(deploySrc), '部署脚本文案为二十四道');
+ok(/二十九道发版门禁全部通过/.test(deploySrc), '部署脚本文案为二十四道');
 
 console.log('\n' + (fail === 0
   ? '✅ v264 门禁 ' + pass + ' 项全部通过'

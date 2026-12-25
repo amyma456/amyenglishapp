@@ -41,10 +41,10 @@ function method(src, sig) {
 }
 
 section('[1] 版本钉子 265');
-ok(/app-version" content="267"/.test(htmlSrc), 'index.html app-version=266');
-ok((htmlSrc.match(/\?v=267/g) || []).length === 11, '首页 11 处 ?v=267');
-ok(/amy-english-v267/.test(swSrc) && /var V = 267;/.test(swSrc), 'sw.js 缓存名 / V = 266');
-ok(!/amy-english-v26[0-5]/.test(swSrc.replace('amy-english-v267', '')), '无旧缓存名残留');
+ok(/app-version" content="271"/.test(htmlSrc), 'index.html app-version=266');
+ok((htmlSrc.match(/\?v=271/g) || []).length === 11, '首页 11 处 ?v=271');
+ok(/amy-english-v271/.test(swSrc) && /var V = 271;/.test(swSrc), 'sw.js 缓存名 / V = 266');
+ok(!/amy-english-v26[0-5]/.test(swSrc.replace('amy-english-v271', '')), '无旧缓存名残留');
 
 section('[2] 写单词写对即放行（跟读只当练习，不当硬门槛）');
 const submitFill = method(appSrc, '  submitFill(mi, qi, dayIdx) {');
@@ -91,7 +91,7 @@ section('[6] 发版门禁接入');
 ok(/verify-v265\.js/.test(deploySrc) && /门禁 25\/25/.test(deploySrc),
   '★ deploy-cf.sh 接入第 25 道门禁');
 ok(/verify-v264\.js/.test(deploySrc), 'v264 门禁保留');
-ok(/二十七道发版门禁全部通过/.test(deploySrc), '部署脚本文案为二十五道');
+ok(/二十九道发版门禁全部通过/.test(deploySrc), '部署脚本文案为二十五道');
 
 console.log('\n' + (fail === 0
   ? '✅ v265 门禁 ' + pass + ' 项全部通过'

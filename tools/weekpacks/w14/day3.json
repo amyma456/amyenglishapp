@@ -1,0 +1,215 @@
+{
+  "day_cn": "周四",
+  "day_en": "Thursday",
+  "theme_cn": "海南自贸港 · 阅读理解 + some/any/much/many + 听力 + 键盘拼写",
+  "reading_name": "阅读理解 · 椰风里的洋浦港",
+  "grammar_name": "语法 · some / any / much / many",
+  "listening_name": "听力 · 海南的一天",
+  "spell_name": "阅读里的重点词，敲一遍",
+  "reading": {
+    "passage": "Hainan is a warm island in the south of China, with blue sea and tall coconut trees. At Yangpu Port, huge ships come and go every day, bringing goods from many countries. Because Hainan is a free trade port, some goods can enter with little or no tax. Workers check the boxes quickly with computers, so fruit and fish stay fresh. Visitors also enjoy the clean beaches, and many families ride bikes along the coast. In the evening, people share sweet coconut water and watch the sun go down over the sea.",
+    "passage_cn": "海南是中国南方一座温暖的岛，有蔚蓝的大海和高高的椰子树。在洋浦港，巨大的货船每天来来往往，运来许多国家的货物。因为海南是自由贸易港，一些货物进关时只需很少税甚至免税。工作人员用电脑快速查验货箱，水果和海鲜就能保持新鲜。游客也喜欢干净的海滩，许多家庭沿着海岸骑车。傍晚，人们分享甜甜的椰子水，看太阳从海面落下。",
+    "questions": [
+      {
+        "question": "What is Hainan?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "A cold mountain city",
+          "A warm island in the south of China",
+          "A desert in the west",
+          "A long river"
+        ],
+        "answer": 1,
+        "explanation_cn": "第一句 Hainan is a warm island in the south of China，选 B。",
+        "explanation_en": "Hainan is a warm island in the south of China."
+      },
+      {
+        "question": "What do huge ships bring to Yangpu Port?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Goods from many countries",
+          "Only sand and stones",
+          "Snow for winter",
+          "Old wooden houses"
+        ],
+        "answer": 0,
+        "explanation_cn": "第二句 bringing goods from many countries，运来各国货物，选 A。",
+        "explanation_en": "They bring goods from many countries."
+      },
+      {
+        "question": "Why do workers check boxes quickly with computers?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "To make the boxes heavier",
+          "To close the port early",
+          "To paint the ships",
+          "To keep fruit and fish fresh"
+        ],
+        "answer": 3,
+        "explanation_cn": "第四句 so fruit and fish stay fresh，为了水果和鱼保持新鲜，选 D。",
+        "explanation_en": "So fruit and fish stay fresh."
+      },
+      {
+        "question": "What do people do in the evening?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Climb the coconut trees",
+          "Watch the sun go down over the sea",
+          "Take a train north",
+          "Fly kites on the beach"
+        ],
+        "answer": 1,
+        "explanation_cn": "最后一句 share sweet coconut water and watch the sun go down over the sea，看海上日落，选 B。",
+        "explanation_en": "They watch the sun go down over the sea."
+      }
+    ]
+  },
+  "grammar": [
+    {
+      "question": "There are ___ tall coconut trees along the road.",
+      "type": "choice",
+      "options": [
+        "much",
+        "some",
+        "any",
+        "a little"
+      ],
+      "answer": 1,
+      "explanation_cn": "肯定句里修饰可数复数 trees 用 some，选 B。",
+      "qtype_cn": "some 用于肯定句"
+    },
+    {
+      "question": "Are there ___ big ships at the port today?",
+      "type": "choice",
+      "options": [
+        "some",
+        "much",
+        "any",
+        "a lot"
+      ],
+      "answer": 2,
+      "explanation_cn": "一般疑问句里修饰可数复数 ships 用 any，选 C。",
+      "qtype_cn": "any 用于疑问句"
+    },
+    {
+      "question": "We don’t need ___ tax on these books.",
+      "type": "choice",
+      "options": [
+        "many",
+        "some",
+        "any",
+        "a few"
+      ],
+      "answer": 2,
+      "explanation_cn": "否定句里不可数名词 tax 前用 any，选 C。",
+      "qtype_cn": "any 用于否定句"
+    },
+    {
+      "question": "How ___ water do you drink after a walk in the sun?",
+      "type": "choice",
+      "options": [
+        "much",
+        "many",
+        "a few",
+        "some"
+      ],
+      "answer": 0,
+      "explanation_cn": "water 是不可数名词，问数量用 How much，选 A。",
+      "qtype_cn": "much 修饰不可数名词"
+    },
+    {
+      "question": "There isn’t ___ milk in the fridge.",
+      "type": "choice",
+      "options": [
+        "many",
+        "few",
+        "some",
+        "any"
+      ],
+      "answer": 3,
+      "explanation_cn": "否定句里不可数名词 milk 前用 any，选 D。",
+      "qtype_cn": "any 用于否定句"
+    },
+    {
+      "question": "___ people visit Hainan in winter because it is warm.",
+      "type": "choice",
+      "options": [
+        "Much",
+        "Any",
+        "Lots of",
+        "A little"
+      ],
+      "answer": 2,
+      "explanation_cn": "肯定句中修饰可数复数 people 用 Lots of；much/a little 只能修饰不可数名词，选 C。",
+      "qtype_cn": "lots of 修饰可数复数"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. What does the girl want to buy at the port shop?",
+      "audio_text": "Man: Can I help you, little girl? Girl: Yes, I would like a box of sweet mangoes. Man: They are fresh from Hainan. Girl: Great, I will take one.",
+      "options": [
+        "A box of sweet mangoes",
+        "A coconut tree",
+        "A toy ship",
+        "A pair of shoes"
+      ],
+      "answer": 0,
+      "explanation_cn": "女孩说 I would like a box of sweet mangoes，想买一箱甜芒果，选 A。"
+    },
+    {
+      "question": "Listen to the dialogue. How will the boy and his mum get to the beach?",
+      "audio_text": "Boy: Mum, is the beach far from our hotel? Mum: Not very. Let us ride bikes along the coast. Boy: Sounds fun! I can see the sea the whole way.",
+      "options": [
+        "By bike",
+        "By train",
+        "By plane",
+        "By bus"
+      ],
+      "answer": 0,
+      "explanation_cn": "妈妈说 Let us ride bikes along the coast，骑车去海滩，选 A。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "A big ship is carrying boxes at Yangpu Port.",
+      "options": [
+        "🚢",
+        "✈️",
+        "🚂",
+        "🛵"
+      ],
+      "picture_options": true,
+      "answer": 0,
+      "explanation_cn": "句子说大货船在洋浦港装运货箱，选货船 🚢。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: People share sweet ___ water in the evening.",
+      "audio_text": "People share sweet coconut water in the evening.",
+      "answer": "coconut",
+      "explanation_cn": "听到 People share sweet coconut water，空里填 coconut。"
+    }
+  ],
+  "spell": [
+    {
+      "question": "/pɔːt/ 港口 [填完整单词]",
+      "answer": "port",
+      "explanation_cn": "音标 /pɔːt/ → port；or 读 /ɔː/。"
+    },
+    {
+      "question": "/ˈkəʊkəʊnʌt/ 椰子 [填完整单词]",
+      "answer": "coconut",
+      "explanation_cn": "音标 /ˈkəʊkəʊnʌt/ → coconut；co + co + nut。"
+    },
+    {
+      "question": "/ʃɪp/ 船 [填完整单词]",
+      "answer": "ship",
+      "explanation_cn": "音标 /ʃɪp/ → ship；sh 读 /ʃ/，i 读短音 /ɪ/。"
+    },
+    {
+      "question": "/freʃ/ 新鲜的 [填完整单词]",
+      "answer": "fresh",
+      "explanation_cn": "音标 /freʃ/ → fresh；e 读短音 /e/，sh 读 /ʃ/。"
+    }
+  ]
+}

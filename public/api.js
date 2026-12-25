@@ -2591,12 +2591,23 @@ const Api = {
       ? opts.week
       : ((typeof HOMEWORK_WEEK_IDX === 'number') ? HOMEWORK_WEEK_IDX : 0);
     q.push('week=' + week);
+    let timer = null;
+    let ctl = null;
     try {
-      const res = await fetch(this._classUrl('/api/checkins?' + q.join('&')), { cache: 'no-store' });
+      // v269：弱网/代理抖动时绝不让「打卡监控」一直转圈，20 秒无回应就干脆失败，
+      // 由调用方按「没读到」处理（不把全班抹成未打卡，也不无限等待）。
+      if (typeof AbortController === 'function') {
+        ctl = new AbortController();
+        timer = setTimeout(function () { ctl.abort(); }, 20000);
+      }
+      const res = await fetch(this._classUrl('/api/checkins?' + q.join('&')), {
+        cache: 'no-store', signal: ctl ? ctl.signal : undefined,
+      });
       if (!res.ok) return null;
       const data = await res.json();
       return (data && Array.isArray(data.rows)) ? data.rows : null;
     } catch (e) { console.warn('fetchCheckins failed:', e); return null; }
+    finally { if (timer) clearTimeout(timer); }
   },
 
   async getCheckin(studentId, dayIdx) {

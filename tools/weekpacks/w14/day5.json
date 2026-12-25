@@ -1,0 +1,258 @@
+{
+  "day_cn": "周六",
+  "day_en": "Saturday",
+  "theme_cn": "快递骑手的一天 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 黄色头盔与智能快递柜",
+  "spell_name": "今天学的词，敲一遍（看音标写单词）",
+  "speaking": [
+    {
+      "sentence": "What does Lin put on at seven in the morning?",
+      "sentence_cn": "早上七点林叔叔戴上什么？",
+      "options": [
+        "His yellow helmet",
+        "A pair of glasses",
+        "A red scarf",
+        "A raincoat"
+      ],
+      "options_cn": [
+        "黄色头盔",
+        "一副眼镜",
+        "一条红围巾",
+        "一件雨衣"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "helmet 重音在 hel /ˈhelmɪt/；yellow 里 ow 读 /əʊ/",
+      "explanation_cn": "第一句 puts on his yellow helmet，戴上黄色头盔，选 A。",
+      "answer_cn_hint": "用 He puts on… 说出他戴上黄色头盔。"
+    },
+    {
+      "sentence": "How many parcels are waiting at the station?",
+      "sentence_cn": "站点有多少个包裹等着送？",
+      "options": [
+        "Five",
+        "Ten",
+        "Twenty",
+        "Thirty"
+      ],
+      "options_cn": [
+        "五个",
+        "十个",
+        "二十个",
+        "三十个"
+      ],
+      "answer": 2,
+      "pronunciation_tips": "twenty 重音在 twen /ˈtwenti/；parcels 结尾 s 读 /z/",
+      "explanation_cn": "第二句 sees twenty parcels waiting，有二十个包裹，选 C。",
+      "answer_cn_hint": "用 There are… 说出有二十个包裹。"
+    },
+    {
+      "sentence": "What does Lin ride to the nearest community?",
+      "sentence_cn": "林叔叔骑什么去最近的社区？",
+      "options": [
+        "A bicycle",
+        "An electric bike",
+        "A bus",
+        "A train"
+      ],
+      "options_cn": [
+        "自行车",
+        "电动车",
+        "公共汽车",
+        "火车"
+      ],
+      "answer": 1,
+      "pronunciation_tips": "electric 重音在 tric /ɪˈlektrɪk/；community 重音在 mu /kəˈmjuːnəti/",
+      "explanation_cn": "第三句 puts the heavy boxes on his electric bike，骑电动车，选 B。",
+      "answer_cn_hint": "用 He rides… 说出他骑电动车。"
+    },
+    {
+      "sentence": "What does Lin do when nobody is at home?",
+      "sentence_cn": "家里没人时林叔叔怎么做？",
+      "options": [
+        "He takes the parcel back",
+        "He leaves it in a smart locker",
+        "He gives it to a neighbour",
+        "He opens the door"
+      ],
+      "options_cn": [
+        "把包裹带回站点",
+        "放进智能快递柜",
+        "交给邻居",
+        "把门打开"
+      ],
+      "answer": 1,
+      "pronunciation_tips": "locker 里 ck 读 /k/，er 弱读 /ə/；smart 里 ar 读 /ɑː/",
+      "explanation_cn": "第四句 leaves the parcel in a smart locker and sends a code，放进智能快递柜并发取件码，选 B。",
+      "answer_cn_hint": "用 He leaves it in… 说出放进智能柜。"
+    },
+    {
+      "sentence": "Why does Lin smile at the end of the day?",
+      "sentence_cn": "一天结束时林叔叔为什么微笑？",
+      "options": [
+        "Because his work helps many families",
+        "Because he gets a new bike",
+        "Because it never rains",
+        "Because the station is closed"
+      ],
+      "options_cn": [
+        "因为他的工作帮助了许多家庭",
+        "因为他买了新车",
+        "因为从不下雨",
+        "因为站点关门了"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "because 里 be 弱读 /bɪˈkɒz/；families 重音在 fa /ˈfæməliz/",
+      "explanation_cn": "最后一句 he smiles because his work helps many families，因为帮到了很多家庭，选 A。",
+      "answer_cn_hint": "用 Because his work… 说出他的工作帮助了很多家庭。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "delivery",
+      "phonetic": "/dɪˈlɪvəri/",
+      "meaning": "配送",
+      "emoji": "📦",
+      "example_en": "The delivery is fast in our city.",
+      "example_cn": "城里的配送很快，上午下单下午就到。",
+      "hint_cn": "把买好的东西送到家门口的服务",
+      "syllables": [
+        "de",
+        "liv",
+        "er",
+        "y"
+      ]
+    },
+    {
+      "word": "rider",
+      "phonetic": "/ˈraɪdə/",
+      "meaning": "骑手",
+      "emoji": "🛵",
+      "example_en": "The rider wears a yellow helmet.",
+      "example_cn": "骑手戴着黄色头盔，稳稳地骑车。",
+      "hint_cn": "骑着电动车送东西的人",
+      "syllables": [
+        "rid",
+        "er"
+      ]
+    },
+    {
+      "word": "parcel",
+      "phonetic": "/ˈpɑːsl/",
+      "meaning": "包裹",
+      "emoji": "🎁",
+      "example_en": "She carries a parcel to the third floor.",
+      "example_cn": "这个包裹是妈妈从网上买的书。",
+      "hint_cn": "用纸箱包好、写着地址的东西",
+      "syllables": [
+        "par",
+        "cel"
+      ]
+    },
+    {
+      "word": "locker",
+      "phonetic": "/ˈlɒkə/",
+      "meaning": "储物柜",
+      "emoji": "🗄️",
+      "example_en": "Put the parcel in the smart locker.",
+      "example_cn": "小区门口的储物柜一天都在亮着灯。",
+      "hint_cn": "输入取件码就能打开的小格子柜",
+      "syllables": [
+        "lock",
+        "er"
+      ]
+    },
+    {
+      "word": "helmet",
+      "phonetic": "/ˈhelmɪt/",
+      "meaning": "头盔",
+      "emoji": "🪖",
+      "example_en": "Always wear a helmet when you ride.",
+      "example_cn": "出门前骑手戴好头盔，安全最重要。",
+      "hint_cn": "骑车时护住脑袋的硬帽子",
+      "syllables": [
+        "hel",
+        "met"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": "At seven in the morning, a delivery rider named Lin puts on his yellow helmet. He checks his phone and sees twenty parcels waiting at the small station. He puts the heavy boxes on his electric bike and rides to the nearest community. When nobody is at home, he leaves the parcel in a smart locker and sends a code. At noon, he eats a quick lunch and drinks water under a big tree. Lin is tired at the end of the day, but he smiles because his work helps many families.",
+    "passage_cn": "早上七点，一位姓林的快递骑手戴上黄色头盔。他查看手机，看到小站点里有二十个包裹等着送。他把沉重的箱子放上电动车，骑往最近的社区。家里没人时，他把包裹放进智能快递柜，并发送取件码。中午，他在大树下匆匆吃了一顿简单的午饭、喝了点水。一天结束时林叔叔很累，却微笑着，因为他的工作帮助了许多家庭。",
+    "questions": [
+      {
+        "question": "What does Lin do first in the morning?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "He puts on his helmet",
+          "He drinks water",
+          "He eats lunch",
+          "He sends a code"
+        ],
+        "answer": 0,
+        "explanation_cn": "第一句 puts on his yellow helmet，先戴头盔，选 A。",
+        "explanation_en": "He puts on his yellow helmet first."
+      },
+      {
+        "question": "How many parcels are waiting at the station?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Five",
+          "Ten",
+          "Twenty",
+          "Thirty"
+        ],
+        "answer": 2,
+        "explanation_cn": "第二句 sees twenty parcels waiting，二十个包裹，选 C。",
+        "explanation_en": "There are twenty parcels waiting."
+      },
+      {
+        "question": "What does Lin do when nobody is at home?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "He takes the parcel back",
+          "He leaves it in a smart locker",
+          "He gives it to a neighbour",
+          "He opens the door"
+        ],
+        "answer": 1,
+        "explanation_cn": "第四句 leaves the parcel in a smart locker，放进智能快递柜，选 B。",
+        "explanation_en": "He leaves it in a smart locker."
+      },
+      {
+        "question": "Why does Lin smile at the end of the day?",
+        "qtype_cn": "推理判断",
+        "options": [
+          "Because his work helps many families",
+          "Because it rains",
+          "Because he gets a new bike",
+          "Because the locker is empty"
+        ],
+        "answer": 0,
+        "explanation_cn": "最后一句 he smiles because his work helps many families，因为工作帮到大家，选 A。",
+        "explanation_en": "Because his work helps many families."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "/dɪˈlɪvəri/ 配送 [填完整单词]",
+      "answer": "delivery",
+      "explanation_cn": "音标 /dɪˈlɪvəri/ → delivery；de + liv + er + y。"
+    },
+    {
+      "question": "/ˈraɪdə/ 骑手 [填完整单词]",
+      "answer": "rider",
+      "explanation_cn": "音标 /ˈraɪdə/ → rider；ride + r，i_e 读 /aɪ/。"
+    },
+    {
+      "question": "/ˈpɑːsl/ 包裹 [填完整单词]",
+      "answer": "parcel",
+      "explanation_cn": "音标 /ˈpɑːsl/ → parcel；par + cel。"
+    },
+    {
+      "question": "/ˈhelmɪt/ 头盔 [填完整单词]",
+      "answer": "helmet",
+      "explanation_cn": "音标 /ˈhelmɪt/ → helmet；hel + met。"
+    }
+  ]
+}

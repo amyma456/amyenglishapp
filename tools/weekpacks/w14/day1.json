@@ -1,0 +1,215 @@
+{
+  "day_cn": "周二",
+  "day_en": "Tuesday",
+  "theme_cn": "敦煌莫高窟数字保护 · 阅读理解 + 情态动词 must/should + 听力 + 键盘拼写",
+  "reading_name": "阅读理解 · 数字敦煌留住千年壁画",
+  "grammar_name": "语法 · must / mustn’t / should 表规则与建议",
+  "listening_name": "听力 · 走进莫高窟",
+  "spell_name": "阅读里的重点词，敲一遍",
+  "reading": {
+    "passage": "The Mogao Caves in Dunhuang hold more than two thousand years of wall paintings. Every year, millions of visitors used to walk into the caves with cameras and bright lights. To protect the old murals, workers now make high-resolution digital pictures of every wall. With a computer screen, people can see the paintings clearly without entering the caves. Experts also copy small colours and lines by hand so nothing is lost over time. In this way, ancient art stays safe while children around the world can enjoy it online.",
+    "passage_cn": "敦煌莫高窟保存着两千多年的壁画。过去每年有上百万游客带着相机和明亮的灯光走进洞窟。为了保护古老壁画，工作人员现在为每一面墙制作高清数字图像。通过电脑屏幕，人们不用进洞窟也能清楚看到壁画。专家还手工临摹细小的颜色和线条，让它们不随时间流失。就这样，古老艺术安全地留存下来，世界各地的孩子也能在网上欣赏。",
+    "questions": [
+      {
+        "question": "Where are the Mogao Caves?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "In Dunhuang",
+          "In Inner Mongolia",
+          "In Hainan",
+          "Near Tianjin"
+        ],
+        "answer": 0,
+        "explanation_cn": "第一句 The Mogao Caves in Dunhuang，在敦煌，选 A。",
+        "explanation_en": "The Mogao Caves are in Dunhuang."
+      },
+      {
+        "question": "Why do workers make digital pictures of the walls?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "To sell tickets online",
+          "To protect the old murals",
+          "To build new caves",
+          "To train young guides"
+        ],
+        "answer": 1,
+        "explanation_cn": "第三句 To protect the old murals，是为了保护古老壁画，选 B。",
+        "explanation_en": "They do it to protect the old murals."
+      },
+      {
+        "question": "How can people see the paintings without entering the caves?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "By reading a storybook",
+          "By looking through a window",
+          "By visiting a museum in Beijing",
+          "By using a computer screen"
+        ],
+        "answer": 3,
+        "explanation_cn": "第四句 With a computer screen, people can see the paintings clearly，用电脑屏幕看，选 D。",
+        "explanation_en": "They can see them on a computer screen."
+      },
+      {
+        "question": "What does the word 'ancient' mean in the last sentence?",
+        "qtype_cn": "词义猜测",
+        "options": [
+          "Very old",
+          "Very new",
+          "Very bright",
+          "Very small"
+        ],
+        "answer": 0,
+        "explanation_cn": "前文说 two thousand years of wall paintings，有两千多年历史，所以 ancient 是「古老的」，选 A。",
+        "explanation_en": "Ancient means very old."
+      }
+    ]
+  },
+  "grammar": [
+    {
+      "question": "Visitors ___ touch the old murals. It is against the rules.",
+      "type": "choice",
+      "options": [
+        "mustn’t",
+        "must",
+        "should",
+        "can"
+      ],
+      "answer": 0,
+      "explanation_cn": "禁止碰壁画，用 mustn’t（不许、禁止），选 A。",
+      "qtype_cn": "must / mustn’t"
+    },
+    {
+      "question": "We ___ keep our voices low inside the caves.",
+      "type": "choice",
+      "options": [
+        "mustn’t",
+        "can’t",
+        "should",
+        "won’t"
+      ],
+      "answer": 2,
+      "explanation_cn": "在洞窟里「应该」小声说话，是建议，用 should，选 C。",
+      "qtype_cn": "should 表建议"
+    },
+    {
+      "question": "You ___ take photos with a bright flash in the cave.",
+      "type": "choice",
+      "options": [
+        "must",
+        "should",
+        "mustn’t",
+        "will"
+      ],
+      "answer": 2,
+      "explanation_cn": "闪光灯会伤壁画，所以「禁止」开闪光灯，用 mustn’t，选 C。",
+      "qtype_cn": "mustn’t 表禁止"
+    },
+    {
+      "question": "Experts ___ copy the small colours carefully; it takes many years.",
+      "type": "choice",
+      "options": [
+        "must",
+        "mustn’t",
+        "can’t",
+        "needn’t"
+      ],
+      "answer": 0,
+      "explanation_cn": "为了不丢失细节，专家「必须」仔细临摹，用 must，选 A。",
+      "qtype_cn": "must 表必须"
+    },
+    {
+      "question": "— Must we finish the digital copy today? — No, you ___. You can do it tomorrow.",
+      "type": "choice",
+      "options": [
+        "mustn’t",
+        "don’t have to",
+        "can’t",
+        "shouldn’t"
+      ],
+      "answer": 1,
+      "explanation_cn": "Must I…? 的否定回答用 don’t have to（不必），不是 mustn’t（禁止），选 B。",
+      "qtype_cn": "Must 疑问句答语"
+    },
+    {
+      "question": "It is raining outside. You ___ bring an umbrella.",
+      "type": "choice",
+      "options": [
+        "shouldn’t",
+        "mustn’t",
+        "should",
+        "were"
+      ],
+      "answer": 2,
+      "explanation_cn": "下雨时「应该」带伞，是建议，用 should，选 C。",
+      "qtype_cn": "should 表建议"
+    }
+  ],
+  "listening": [
+    {
+      "question": "Listen to the dialogue. Why can’t the boy take a photo inside the cave?",
+      "audio_text": "Girl: Look at these old wall paintings! Boy: They are amazing. Can I take a photo? Girl: No flash, please. Bright light hurts the colours. Boy: OK, I will put my camera away.",
+      "options": [
+        "Bright light hurts the colours",
+        "The cave is too dark",
+        "Photos cost too much",
+        "Cameras are not allowed at all"
+      ],
+      "answer": 0,
+      "explanation_cn": "女孩说 No flash, please. Bright light hurts the colours，强光会伤颜色，选 A。"
+    },
+    {
+      "question": "Listen to the dialogue. What are the two speakers going to do first?",
+      "audio_text": "Boy: The digital Dunhuang show opens at ten. Girl: Great! Shall we watch the short film first? Boy: Yes, and then we can look at the paintings on the big screen.",
+      "options": [
+        "Watch a short film",
+        "Draw a mural",
+        "Enter a real cave",
+        "Buy a postcard"
+      ],
+      "answer": 0,
+      "explanation_cn": "女孩说 Shall we watch the short film first? 男孩答应，先观看短片，选 A。"
+    },
+    {
+      "question": "Which picture matches the sentence you hear?",
+      "audio_text": "The guide asks visitors to speak quietly in the cave.",
+      "options": [
+        "🤫",
+        "📸",
+        "🔦",
+        "🎒"
+      ],
+      "picture_options": true,
+      "answer": 0,
+      "explanation_cn": "句子说讲解员请游客小声说话，对应安静的图标 🤫。"
+    },
+    {
+      "type": "fill",
+      "question": "Listen and fill in the blank: Workers make digital pictures of every ___.",
+      "audio_text": "Workers make digital pictures of every wall.",
+      "answer": "wall",
+      "explanation_cn": "听到 Workers make digital pictures of every wall，空里填 wall。"
+    }
+  ],
+  "spell": [
+    {
+      "question": "/ˈdɪdʒɪtl/ 数字的 [填完整单词]",
+      "answer": "digital",
+      "explanation_cn": "音标 /ˈdɪdʒɪtl/ → digital；dig + i + tal。"
+    },
+    {
+      "question": "/keɪv/ 洞窟 [填完整单词]",
+      "answer": "cave",
+      "explanation_cn": "音标 /keɪv/ → cave；a_e 读 /eɪ/。"
+    },
+    {
+      "question": "/ˈmɜːrəl/ 壁画 [填完整单词]",
+      "answer": "mural",
+      "explanation_cn": "音标 /ˈmɜːrəl/ → mural；mu + ral。"
+    },
+    {
+      "question": "/skriːn/ 屏幕 [填完整单词]",
+      "answer": "screen",
+      "explanation_cn": "音标 /skriːn/ → screen；ee 读长音 /iː/。"
+    }
+  ]
+}

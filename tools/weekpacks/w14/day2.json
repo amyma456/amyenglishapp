@@ -1,0 +1,253 @@
+{
+  "day_cn": "周三",
+  "day_en": "Wednesday",
+  "theme_cn": "杨柳青木版年画 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 门上的年画",
+  "spell_name": "今天学的词，敲一遍（看音标写单词）",
+  "speaking": [
+    {
+      "sentence": "Where do people make Yangliuqing New Year pictures?",
+      "sentence_cn": "杨柳青年画产自哪里？",
+      "options": [
+        "Near Tianjin",
+        "In Dunhuang",
+        "In Hainan",
+        "In the Kubuqi Desert"
+      ],
+      "options_cn": [
+        "在天津附近",
+        "在敦煌",
+        "在海南",
+        "在库布其沙漠"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "Yangliuqing 是地名，重音在 Yang /ˈjɑːŋliʊtʃɪŋ/；Tianjin 重音在第二个音节",
+      "explanation_cn": "第一句 In Yangliuqing, a town near Tianjin，在天津附近，选 A。",
+      "answer_cn_hint": "用 People make them in… 说出在天津附近的杨柳青。"
+    },
+    {
+      "sentence": "What does the artist carve the lines into?",
+      "sentence_cn": "艺人把线条刻在什么上面？",
+      "options": [
+        "A sheet of paper",
+        "A block of wood",
+        "A wall of stone",
+        "A piece of cloth"
+      ],
+      "options_cn": [
+        "一张纸",
+        "一块木版",
+        "一面石墙",
+        "一块布"
+      ],
+      "answer": 1,
+      "pronunciation_tips": "carve 读 /kɑːv/；wood 里 oo 读短音 /ʊ/",
+      "explanation_cn": "第二句 carves the lines into a block of wood，刻在木版上，选 B。",
+      "answer_cn_hint": "用 He carves them into… 说出刻在木版上。"
+    },
+    {
+      "sentence": "What colours are used in the pictures?",
+      "sentence_cn": "年画里用了哪些颜色？",
+      "options": [
+        "Only black and white",
+        "Blue and grey",
+        "Red, green and yellow",
+        "Pink and brown"
+      ],
+      "options_cn": [
+        "只有黑白色",
+        "蓝色和灰色",
+        "红、绿、黄三色",
+        "粉色和棕色"
+      ],
+      "answer": 2,
+      "pronunciation_tips": "yellow 重音在 ye /ˈjeləʊ/；green 里 ee 读 /iː/",
+      "explanation_cn": "第三句 puts red, green and yellow ink on the block，用红、绿、黄三色，选 C。",
+      "answer_cn_hint": "用 Red, … and… 说出三种颜色。"
+    },
+    {
+      "sentence": "Why do the pictures show fat fish and lotus flowers?",
+      "sentence_cn": "年画为什么画大鱼和莲花？",
+      "options": [
+        "They are easy to carve",
+        "They stand for good luck",
+        "They grow in every garden",
+        "They are the artist’s favourite food"
+      ],
+      "options_cn": [
+        "容易刻",
+        "代表好运",
+        "长在每家花园里",
+        "是艺人最爱吃的食物"
+      ],
+      "answer": 1,
+      "pronunciation_tips": "lotus 重音在 lo /ˈləʊtəs/；luck 里 u 读短音 /ʌ/",
+      "explanation_cn": "第四句 because they stand for good luck，代表好运，选 B。stand for 是「代表」。",
+      "answer_cn_hint": "用 They stand for… 说出代表好运。"
+    },
+    {
+      "sentence": "Where do families put the pictures before the Spring Festival?",
+      "sentence_cn": "春节前家家把年画贴在哪里？",
+      "options": [
+        "On their doors and windows",
+        "Inside their schoolbags",
+        "Under their beds",
+        "On the roof only"
+      ],
+      "options_cn": [
+        "贴在门窗上",
+        "放进书包里",
+        "放在床底下",
+        "只贴在屋顶上"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "Spring Festival 重音在 Spring /sprɪŋ/；windows 里 ow 读 /əʊ/",
+      "explanation_cn": "第五句 put these pictures on their doors and windows，贴在门窗上，选 A。",
+      "answer_cn_hint": "用 They put them on… 说出贴在门窗上。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "wood",
+      "phonetic": "/wʊd/",
+      "meaning": "木头",
+      "emoji": "🪵",
+      "example_en": "The artist chooses a piece of wood.",
+      "example_cn": "老艺人先挑一块结实的木头。",
+      "hint_cn": "树木砍下来做成板子的材料",
+      "syllables": [
+        "wood"
+      ]
+    },
+    {
+      "word": "print",
+      "phonetic": "/prɪnt/",
+      "meaning": "印刷",
+      "emoji": "🖨️",
+      "example_en": "They print the picture with a wooden block.",
+      "example_cn": "他们用木版印刷出红红的年画。",
+      "hint_cn": "把图案一批一批印到纸上",
+      "syllables": [
+        "print"
+      ]
+    },
+    {
+      "word": "carve",
+      "phonetic": "/kɑːv/",
+      "meaning": "雕刻",
+      "emoji": "🔨",
+      "example_en": "Grandpa can carve a dragon in wood.",
+      "example_cn": "师傅仔细地雕刻出一条小龙。",
+      "hint_cn": "用小刀在木头上刻出花纹",
+      "syllables": [
+        "carve"
+      ]
+    },
+    {
+      "word": "ink",
+      "phonetic": "/ɪŋk/",
+      "meaning": "油墨",
+      "emoji": "🖌️",
+      "example_en": "The red ink makes the fish look alive.",
+      "example_cn": "红色油墨让年画里的鲤鱼活了起来。",
+      "hint_cn": "印画时涂在木板上的彩色颜料",
+      "syllables": [
+        "ink"
+      ]
+    },
+    {
+      "word": "festival",
+      "phonetic": "/ˈfestɪvl/",
+      "meaning": "节日",
+      "emoji": "🏮",
+      "example_en": "New Year pictures are popular at the Spring Festival.",
+      "example_cn": "春节是最重要的节日，家家贴年画。",
+      "hint_cn": "大家一起庆祝、挂灯笼的日子",
+      "syllables": [
+        "fes",
+        "ti",
+        "val"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": "In Yangliuqing, a town near Tianjin, people have made New Year woodblock pictures for hundreds of years. An artist first draws a bright picture on paper, and then carves the lines into a block of wood. Next, he puts red, green and yellow ink on the block and presses paper onto it. The pictures often show fat fish, lotus flowers and smiling children, because they stand for good luck. Before the Spring Festival, families put these pictures on their doors and windows. Today, young designers also print small cards and bags so the old art feels new again.",
+    "passage_cn": "在天津附近的小镇杨柳青，人们制作木版年画已有几百年。艺人先把鲜亮的画稿画在纸上，再把线条刻到木版上。接着，他在木版上涂红、绿、黄三色油墨，把纸压上去。年画常画胖胖的鲤鱼、莲花和笑脸娃娃，因为它们代表好运。春节前，家家把这些画贴在门窗上。如今，年轻设计师还印出小卡片和帆布袋，让老手艺有了新样子。",
+    "questions": [
+      {
+        "question": "Where is Yangliuqing?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Near Tianjin",
+          "Near Dunhuang",
+          "Near Hainan",
+          "Near Inner Mongolia"
+        ],
+        "answer": 0,
+        "explanation_cn": "第一句 a town near Tianjin，在天津附近，选 A。",
+        "explanation_en": "Yangliuqing is a town near Tianjin."
+      },
+      {
+        "question": "What does the artist carve the lines into?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "A piece of paper",
+          "A block of wood",
+          "A stone wall",
+          "A metal plate"
+        ],
+        "answer": 1,
+        "explanation_cn": "第二句 carves the lines into a block of wood，刻在木版上，选 B。",
+        "explanation_en": "He carves the lines into a block of wood."
+      },
+      {
+        "question": "Why do the pictures show fish and lotus flowers?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "They are easy to draw",
+          "They grow near Tianjin",
+          "They stand for good luck",
+          "They are the artist’s favourites"
+        ],
+        "answer": 2,
+        "explanation_cn": "第四句 because they stand for good luck，因为代表好运，选 C。",
+        "explanation_en": "They stand for good luck."
+      },
+      {
+        "question": "What does 'designers' mean in the last sentence?",
+        "qtype_cn": "词义猜测",
+        "options": [
+          "People who make new looks for things",
+          "People who sell fish",
+          "People who clean doors",
+          "People who write letters"
+        ],
+        "answer": 0,
+        "explanation_cn": "最后一句说年轻设计师把年画印到小卡片和袋子上，让老艺术变新，designers 是「设计师」，选 A。",
+        "explanation_en": "Designers make new looks for things."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "/wʊd/ 木头 [填完整单词]",
+      "answer": "wood",
+      "explanation_cn": "音标 /wʊd/ → wood；oo 读短音 /ʊ/。"
+    },
+    {
+      "question": "/prɪnt/ 印刷 [填完整单词]",
+      "answer": "print",
+      "explanation_cn": "音标 /prɪnt/ → print；i 读短音 /ɪ/。"
+    },
+    {
+      "question": "/kɑːv/ 雕刻 [填完整单词]",
+      "answer": "carve",
+      "explanation_cn": "音标 /kɑːv/ → carve；ar 读 /ɑː/，结尾 e 不发音。"
+    },
+    {
+      "question": "/ɪŋk/ 油墨 [填完整单词]",
+      "answer": "ink",
+      "explanation_cn": "音标 /ɪŋk/ → ink；i 读短音 /ɪ/，nk 读 /ŋk/。"
+    }
+  ]
+}

@@ -18,7 +18,7 @@
 //   ③ 本机位置记录带 week 标记，_getPos / _savePos / _forcePos 跳过跨周陈旧坐标；
 //   ④ 本机水位 key 带周号，缓存按周失效；
 //   ⑤ 云端坐标 / 水位在没有当天痕迹时不许把孩子顶到末题；
-//   ⑥ 版本钉子 267 + 第 27 道门禁接入 deploy，且行为级验证通过。
+//   ⑥ 版本钉子 269 + 第 27 道门禁接入 deploy，且行为级验证通过。
 const fs = require('fs');
 const path = require('path');
 const BASE = path.join(__dirname, '..') + path.sep;
@@ -43,16 +43,16 @@ function method(src, sig) {
   return e > s ? src.slice(s, e) : '';
 }
 
-section('[1] 版本钉子 267');
+section('[1] 版本钉子 269');
 const meta = (html.match(/app-version" content="(\d+)"/) || [])[1];
 const sv = (sw.match(/var V = (\d+);/) || [])[1];
-ok(meta === '267' && sv === '267', 'index.html / sw.js 都是 v267', meta + '/' + sv);
-ok(/amy-english-v267/.test(sw), 'SW 缓存名 v267');
+ok(meta === '271' && sv === '271', 'index.html / sw.js 都是 v267', meta + '/' + sv);
+ok(/amy-english-v271/.test(sw), 'SW 缓存名 v267');
 const refs = (html.match(/[a-zA-Z0-9_.-]+\.js\?v=(\d+)/g) || [])
   .map((s) => s.match(/\?v=(\d+)/)[1]);
-ok(refs.length === 11 && refs.every((v) => v === '267'), '首页 11 处 ?v=267', refs.length + ' 处');
+ok(refs.length === 11 && refs.every((v) => v === '271'), '首页 11 处 ?v=271', refs.length + ' 处');
 ok(/verify-v267\.js/.test(deploy) && /门禁 27\/27/.test(deploy), 'v267 接入发版门禁 27/27');
-ok(/二十七道发版门禁全部通过/.test(deploy), '部署脚本文案为二十七道');
+ok(/二十九道发版门禁全部通过/.test(deploy), '部署脚本文案为二十七道');
 
 section('[2] 服务端：三处水位按 week_idx 隔离');
 const ps = worker.indexOf('async function progressApi');

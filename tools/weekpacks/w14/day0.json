@@ -1,0 +1,253 @@
+{
+  "day_cn": "周一",
+  "day_en": "Monday",
+  "theme_cn": "库布其光伏治沙 · 高频词汇 + 阅读理解 + 键盘拼写",
+  "reading_name": "阅读理解 · 沙漠里的蓝色海洋",
+  "spell_name": "今天学的词，敲一遍（看音标写单词）",
+  "speaking": [
+    {
+      "sentence": "What can you see in the Kubuqi Desert now?",
+      "sentence_cn": "现在库布其沙漠里能看到什么？",
+      "options": [
+        "Thousands of blue solar panels",
+        "A big blue lake",
+        "Tall green buildings",
+        "A long wooden bridge"
+      ],
+      "options_cn": [
+        "成千上万块蓝色太阳能板",
+        "一个大蓝湖",
+        "高高的绿色楼房",
+        "一座长长的木桥"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "solar 重音在 so /ˈsəʊlə/；panels 里 pa 轻读，结尾 s 读 /z/",
+      "explanation_cn": "第二句 thousands of blue solar panels stand in rows，选 A；库布其没有蓝湖和高楼。",
+      "answer_cn_hint": "用 There are thousands of… 说出成片的蓝色太阳能板。"
+    },
+    {
+      "sentence": "What do the panels give to the ground?",
+      "sentence_cn": "太阳能板给地面带来了什么？",
+      "options": [
+        "Hot sand",
+        "More wind",
+        "Shade",
+        "Heavy rain"
+      ],
+      "options_cn": [
+        "滚烫的沙子",
+        "更大的风",
+        "阴凉",
+        "大雨"
+      ],
+      "answer": 2,
+      "pronunciation_tips": "shade 读 /ʃeɪd/，sh 读 /ʃ/，a_e 读长音 /eɪ/",
+      "explanation_cn": "第四句 The panels also give shade to the ground，给地面遮阴，选 C。",
+      "answer_cn_hint": "用 They give… to… 说出板子给地面带来阴凉。"
+    },
+    {
+      "sentence": "How do grass roots help the desert?",
+      "sentence_cn": "草的根部怎样帮助沙漠？",
+      "options": [
+        "They make the sand hotter",
+        "They hold the sand together",
+        "They turn into blue panels",
+        "They bring more visitors"
+      ],
+      "options_cn": [
+        "它们让沙子更热",
+        "它们把沙子固定在一起",
+        "它们变成蓝色板子",
+        "它们带来更多游客"
+      ],
+      "answer": 1,
+      "pronunciation_tips": "roots 读 /ruːts/，oo 读长音 /uː/；hold 读 /həʊld/，结尾 ld 轻轻带过",
+      "explanation_cn": "第五句 their roots hold the sand together，根部抓牢沙子，选 B。",
+      "answer_cn_hint": "用 Their roots… 说出根部把沙子抓住。"
+    },
+    {
+      "sentence": "Where does the electricity from the panels go?",
+      "sentence_cn": "板子发出来的电送到哪里？",
+      "options": [
+        "Only to the desert",
+        "To ships at sea",
+        "Into the clouds",
+        "To homes and schools nearby"
+      ],
+      "options_cn": [
+        "只送到沙漠里",
+        "送到海上的船",
+        "送进云里",
+        "送到附近的家和学校"
+      ],
+      "answer": 3,
+      "pronunciation_tips": "electricity 重音在 tric /ɪˌlekˈtrɪsəti/；nearby 重音在 by /ˌnɪəˈbaɪ/",
+      "explanation_cn": "第三句 for homes and schools nearby，电供给附近的 homes 和 schools，选 D。",
+      "answer_cn_hint": "用 It goes to… 说出电送到附近的家和学校。"
+    },
+    {
+      "sentence": "Why do sheep sometimes rest under the panels?",
+      "sentence_cn": "羊为什么有时在板子下面休息？",
+      "options": [
+        "Because it is cool and shady there",
+        "Because the panels are made of grass",
+        "Because they want to climb the panels",
+        "Because there is no sand left"
+      ],
+      "options_cn": [
+        "因为那里凉快又有阴凉",
+        "因为板子是草做的",
+        "因为羊想爬上板子",
+        "因为沙子全没了"
+      ],
+      "answer": 0,
+      "pronunciation_tips": "cool 里 oo 读 /uː/；shady 里 a 读 /eɪ/，重音在 sha /ˈʃeɪdi/",
+      "explanation_cn": "第六句 Sheep sometimes rest in the cool shade，板子下有阴凉，羊来乘凉，选 A。",
+      "answer_cn_hint": "用 Because it is… 说出板子下凉快、有阴凉。"
+    }
+  ],
+  "vocab": [
+    {
+      "word": "panel",
+      "phonetic": "/ˈpænl/",
+      "meaning": "太阳能板",
+      "emoji": "🔲",
+      "example_en": "A blue solar panel sits on the sand.",
+      "example_cn": "一块蓝色太阳能板立在沙地上。",
+      "hint_cn": "把阳光变成电的蓝色板子",
+      "syllables": [
+        "pan",
+        "el"
+      ]
+    },
+    {
+      "word": "solar",
+      "phonetic": "/ˈsəʊlə/",
+      "meaning": "太阳的",
+      "emoji": "☀️",
+      "example_en": "Solar energy comes from the sun.",
+      "example_cn": "太阳的能量来自天上那颗大火球。",
+      "hint_cn": "和天上那颗大火球有关的",
+      "syllables": [
+        "so",
+        "lar"
+      ]
+    },
+    {
+      "word": "root",
+      "phonetic": "/ruːt/",
+      "meaning": "根部",
+      "emoji": "🌱",
+      "example_en": "The root of the grass holds the sand.",
+      "example_cn": "小草的根部牢牢抓住沙子。",
+      "hint_cn": "植物埋在土里、吸水固定身体的部分",
+      "syllables": [
+        "root"
+      ]
+    },
+    {
+      "word": "shade",
+      "phonetic": "/ʃeɪd/",
+      "meaning": "阴凉处",
+      "emoji": "⛱️",
+      "example_en": "The panels give shade to small plants.",
+      "example_cn": "板子下面形成一片阴凉处，小苗长得更好。",
+      "hint_cn": "挡住太阳光、比较凉快的地方",
+      "syllables": [
+        "shade"
+      ]
+    },
+    {
+      "word": "bright",
+      "phonetic": "/braɪt/",
+      "meaning": "明亮的",
+      "emoji": "✨",
+      "example_en": "The desert sun is bright in the morning.",
+      "example_cn": "沙漠里的阳光是明亮的，很适合发电。",
+      "hint_cn": "光线很足、看着发亮的",
+      "syllables": [
+        "bright"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": "In the Kubuqi Desert of Inner Mongolia, people once saw only sand and wind. Now thousands of blue solar panels stand in rows like a quiet blue sea. They turn sunlight into electricity for homes and schools nearby. The panels also give shade to the ground, so the sand does not move so easily. Under the panels, farmers grow grass and small trees, and their roots hold the sand together. Sheep sometimes rest in the cool shade, and the desert is slowly turning green.",
+    "passage_cn": "在内蒙古的库布其沙漠，人们从前只看见沙子和风。如今成千上万块蓝色太阳能板排成行，像一片安静的蓝色海洋。它们把阳光变成电，送给附近的家和学校。太阳能板也给地面遮阴，沙子就不那么容易移动了。板子下面，农民种下小草和小树，它们的根部把沙子固定在一起。羊有时在凉爽的阴凉处休息，沙漠正慢慢变绿。",
+    "questions": [
+      {
+        "question": "What did people see in Kubuqi many years ago?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "A blue sea",
+          "Only sand and wind",
+          "Green forests",
+          "Big lakes"
+        ],
+        "answer": 1,
+        "explanation_cn": "第一句 people once saw only sand and wind，从前只有沙子和风，选 B。",
+        "explanation_en": "People once saw only sand and wind."
+      },
+      {
+        "question": "What do the blue panels make?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "Water for sheep",
+          "Wood for houses",
+          "Electricity from sunlight",
+          "Warm clothes"
+        ],
+        "answer": 2,
+        "explanation_cn": "第三句 turn sunlight into electricity，把阳光变成电，选 C。",
+        "explanation_en": "They turn sunlight into electricity."
+      },
+      {
+        "question": "How do the panels help the sand stay still?",
+        "qtype_cn": "细节定位",
+        "options": [
+          "They give shade to the ground",
+          "They make the wind stronger",
+          "They carry water every day",
+          "They cover the grass"
+        ],
+        "answer": 0,
+        "explanation_cn": "第四句 give shade to the ground, so the sand does not move so easily，靠遮阴固沙，选 A。",
+        "explanation_en": "They give shade to the ground."
+      },
+      {
+        "question": "What does the word 'roots' mean in sentence five?",
+        "qtype_cn": "词义猜测",
+        "options": [
+          "The blue panels",
+          "The sheep's feet",
+          "The parts of plants under the ground",
+          "Long lines of sand"
+        ],
+        "answer": 2,
+        "explanation_cn": "第五句 grass and small trees, and their roots hold the sand，roots 是草和树的「根部」，选 C。方法：看前面的 grass and trees 猜词义。",
+        "explanation_en": "Roots are the parts of plants under the ground."
+      }
+    ]
+  },
+  "spell": [
+    {
+      "question": "/ˈpænl/ 太阳能板 [填完整单词]",
+      "answer": "panel",
+      "explanation_cn": "音标 /ˈpænl/ → panel；pan + el。"
+    },
+    {
+      "question": "/ˈsəʊlə/ 太阳的 [填完整单词]",
+      "answer": "solar",
+      "explanation_cn": "音标 /ˈsəʊlə/ → solar；o 读 /əʊ/。"
+    },
+    {
+      "question": "/ʃeɪd/ 阴凉处 [填完整单词]",
+      "answer": "shade",
+      "explanation_cn": "音标 /ʃeɪd/ → shade；sh 读 /ʃ/，a_e 读 /eɪ/。"
+    },
+    {
+      "question": "/ruːt/ 根部 [填完整单词]",
+      "answer": "root",
+      "explanation_cn": "音标 /ruːt/ → root；oo 读长音 /uː/。"
+    }
+  ]
+}
